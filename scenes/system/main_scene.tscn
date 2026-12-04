@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://diwv71kivk8vb"]
+
+[ext_resource type="Script" uid="uid://brp4n05hekeu5" path="res://assets/scripts/system/game_manager.gd" id="1_mgb3u"]
+[ext_resource type="PackedScene" uid="uid://dy1y36piaxfr3" path="res://prototype_level.tscn" id="1_rtgv3"]
+[ext_resource type="Script" uid="uid://d3sy3vlgijuoa" path="res://assets/scripts/system/weapon_manager.gd" id="2_i0w0i"]
+[ext_resource type="PackedScene" uid="uid://c4g0s565c0uc5" path="res://scenes/player/player_controller.tscn" id="3_qoi2i"]
+[ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="3_w0y2p"]
+[ext_resource type="PackedScene" uid="uid://c36uhkbmleyx6" path="res://scenes/user_interface.tscn" id="4_bvk2m"]
+[ext_resource type="Resource" uid="uid://uj6ay43vaqtq" path="res://assets/weapons/resources/pistol_data.tres" id="4_rc0n7"]
+[ext_resource type="Resource" uid="uid://djvwhwkftwx7u" path="res://assets/weapons/resources/shotgun_data.tres" id="5_w0y2p"]
+[ext_resource type="Resource" uid="uid://cyl5otpusvfru" path="res://assets/weapons/resources/knife_data.tres" id="6_tpgha"]
+[ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="10_tpgha"]
+[ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="11_u4ui1"]
+[ext_resource type="PackedScene" uid="uid://cncvqrpt2pkre" path="res://destructible_box.tscn" id="12_7r8fc"]
+[ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_eel2d"]
+[ext_resource type="PackedScene" uid="uid://dp1h5dgdho4m7" path="res://assets/models/enemy/simple_enemy.tscn" id="13_ufluw"]
+[ext_resource type="PackedScene" uid="uid://c0yh0wo0rc3le" path="res://scenes/enemy/box_target_template.tscn" id="15_ftai4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
+
+[sub_resource type="Sky" id="Sky_yf5fn"]
+sky_material = SubResource("ProceduralSkyMaterial_57qmd")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_energy_multiplier = 3.25
+sky = SubResource("Sky_yf5fn")
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
+vertices = PackedVector3Array(-8, -0.49368906, -15, -6.25, -0.49368906, -15.25, -6.5, -0.49368906, -124.5, -124.5, -0.49368906, -124.5, -124.5, -0.49368906, -13, -8, -0.49368906, -13, -4.5, -0.49368906, -15.25, -4.25, -0.49368906, -124.5, -3, -0.49368906, -8, -4.75, -0.49368906, -7.75, -4.5, -0.49368906, -6, 2.5, -0.49368906, -6, 2.75, -0.49368906, -5, 124.5, -0.49368906, -5, 124.5, -0.49368906, -124.5, -2.75, -0.49368906, -10.75, -2.75, -0.49368906, -15, -6.25, 9.506311, -31.25, -6.25, 9.256311, -30.5, -3, 9.256311, -30.5, -3, 9.506311, -31.25, -6.25, 8.756311, -29.5, -6.25, 8.506311, -28.75, -3, 8.506311, -28.75, -3, 8.756311, -29.5, -6.5, 8.006311, -27.75, -6.5, 7.756311, -27, -3.25, 7.756311, -27, -3.25, 8.006311, -27.75, -6.5, 7.256311, -26, -6.5, 7.006311, -25.25, -3.25, 7.006311, -25.25, -3.25, 7.256311, -26, -6.5, 6.506311, -24.25, -6.5, 6.256311, -23.5, -3.25, 6.256311, -23.5, -3.25, 6.506311, -24.25, -6.75, 5.756311, -22.5, -6.75, 5.506311, -21.75, -3.5, 5.506311, -21.75, -3.5, 5.756311, -22.5, -6.75, 5.006311, -20.75, -6.75, 4.756311, -20.25, -3.5, 4.756311, -20.25, -3.5, 5.006311, -20.75, -6.75, 4.256311, -19.25, -6.75, 4.006311, -18.5, -3.5, 4.006311, -18.5, -3.5, 4.256311, -19.25, -7, 3.506311, -17.25, -7, 3.256311, -16.75, -3.75, 3.256311, -16.75, -3.5, 3.506311, -17.25, -7, 2.756311, -15.75, -7, 2.506311, -15, -3.75, 2.506311, -15, -3.75, 2.756311, -15.75, -7, 2.006311, -14, -7, 1.7563109, -13.25, -3.75, 1.7563109, -13.25, -3.75, 2.006311, -14, -8.25, -0.49368906, -9.5, -124.5, -0.49368906, -9.25, -7, 1.2563109, -12.25, -7, 1.0063109, -11.5, -3.75, 1.0063109, -11.5, -3.75, 1.2563109, -12.25, -7.25, 0.50631094, -10.5, -7.25, 0.00631094, -8.75, -4, 0.00631094, -8.75, -4, 0.50631094, -10.5, -6, -0.49368906, -5.75, -8, -0.49368906, -7.75, -4.25, -0.49368906, -3.75, -6, -0.49368906, -4, -124.5, -0.49368906, 124.5, -4.5, -0.49368906, 124.5, 2.25, -0.49368906, -3.75, 1, -0.49368906, 124.5, 124.5, -0.49368906, 124.5, 0.75, -0.49368906, -3.75)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(0, 5, 4), PackedInt32Array(1, 2, 6), PackedInt32Array(6, 2, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 7, 12), PackedInt32Array(12, 7, 13), PackedInt32Array(13, 7, 14), PackedInt32Array(8, 15, 11), PackedInt32Array(15, 16, 11), PackedInt32Array(16, 6, 7), PackedInt32Array(7, 11, 16), PackedInt32Array(20, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(28, 27, 25), PackedInt32Array(25, 27, 26), PackedInt32Array(32, 31, 29), PackedInt32Array(29, 31, 30), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(40, 39, 37), PackedInt32Array(37, 39, 38), PackedInt32Array(44, 43, 41), PackedInt32Array(41, 43, 42), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 52), PackedInt32Array(56, 55, 53), PackedInt32Array(53, 55, 54), PackedInt32Array(60, 59, 57), PackedInt32Array(57, 59, 58), PackedInt32Array(62, 4, 61), PackedInt32Array(61, 4, 5), PackedInt32Array(66, 65, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(70, 69, 67), PackedInt32Array(67, 69, 68), PackedInt32Array(10, 71, 9), PackedInt32Array(9, 71, 72), PackedInt32Array(74, 73, 62), PackedInt32Array(62, 73, 76), PackedInt32Array(62, 76, 75), PackedInt32Array(71, 74, 72), PackedInt32Array(72, 74, 62), PackedInt32Array(62, 61, 72), PackedInt32Array(12, 13, 77), PackedInt32Array(77, 13, 79), PackedInt32Array(77, 79, 78), PackedInt32Array(78, 80, 77), PackedInt32Array(73, 80, 76), PackedInt32Array(76, 80, 78)]
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"geometry"
+
+[node name="MainScene" type="Node" unique_id=1894255368]
+
+[node name="Managers" type="Node" parent="." unique_id=136840592]
+
+[node name="GameManager" type="Node" parent="Managers" unique_id=346189392]
+script = ExtResource("1_mgb3u")
+
+[node name="WeaponManager" type="Node" parent="Managers" unique_id=22381062 node_paths=PackedStringArray("player")]
+script = ExtResource("2_i0w0i")
+weapons = Dictionary[int, ExtResource("3_w0y2p")]({
+1: ExtResource("6_tpgha"),
+2: ExtResource("4_rc0n7"),
+3: ExtResource("5_w0y2p")
+})
+player = NodePath("../../PlayerController")
+metadata/_custom_type_script = "uid://d3sy3vlgijuoa"
+
+[node name="CurrentLevel" type="Node3D" parent="." unique_id=581324948]
+
+[node name="PrototypeLevel" parent="CurrentLevel" unique_id=1413944196 instance=ExtResource("1_rtgv3")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1655506247]
+environment = SubResource("Environment_g4v7s")
+
+[node name="PlayerController" parent="." unique_id=357868362 instance=ExtResource("3_qoi2i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
+
+[node name="UserInterface" parent="." unique_id=1020789444 instance=ExtResource("4_bvk2m")]
+
+[node name="WeaponPickup" parent="." unique_id=959797598 instance=ExtResource("10_tpgha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.736268, 1.411958, -1.7730863)
+weapon_slot = 3
+weapon_resource = ExtResource("11_u4ui1")
+
+[node name="WeaponPickup2" parent="." unique_id=1816005096 instance=ExtResource("10_tpgha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5963411, 2.618937, -4.9630938)
+weapon_slot = 3
+weapon_resource = ExtResource("11_u4ui1")
+
+[node name="WeaponPickup3" parent="." unique_id=952474543 instance=ExtResource("10_tpgha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.374312, 1.2120552, -3.5461726)
+weapon_slot = 2
+weapon_resource = ExtResource("12_eel2d")
+
+[node name="Destructible_box" parent="." unique_id=1641466202 instance=ExtResource("12_7r8fc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.540392, 0.75, -3.3606815)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=683949472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1178045, 0)
+visible = false
+navigation_mesh = SubResource("NavigationMesh_g4v7s")
+
+[node name="Node" type="Node" parent="." unique_id=533993224]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node" unique_id=263470762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6645575, 4.3928394, 0.34567642)
+light_energy = 5.0
+shadow_enabled = true
+omni_range = 89.973
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Node" unique_id=893201362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2096024, 10.5834255, -19.88166)
+light_energy = 15.509
+light_indirect_energy = 0.0
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 13.414
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Node" unique_id=125131079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.008058, 12.068253, -29.807648)
+shadow_enabled = true
+omni_range = 19.082
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Node" unique_id=735668380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8492584, 6.901519, -10.531706)
+light_energy = 5.0
+shadow_enabled = true
+omni_range = 11.65
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Node" unique_id=667350329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.934072, 2.46281, 1.7666621)
+light_indirect_energy = 1.695
+omni_range = 11.932
+omni_attenuation = -1.0
+
+[node name="ai_spawn_1" type="Node" parent="." unique_id=1626633711]
+
+[node name="SimpleEnemy3" parent="ai_spawn_1" unique_id=111145374 instance=ExtResource("13_ufluw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.05142, 0.6963794, -0.30677605)
+
+[node name="Skeleton3D" parent="ai_spawn_1/SimpleEnemy3/simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(111145374, 178003865, 1512241098) index="0" unique_id=1016855715]
+bones/1/position = Vector3(-0.015113473, 0.07348504, 0.8515625)
+bones/1/rotation = Quaternion(0.7291491, 0.30298227, 0.23380286, 0.56734437)
+bones/6/rotation = Quaternion(0.25639206, -0.5014634, 0.63556236, -0.5280701)
+bones/7/rotation = Quaternion(0.7951725, 0.00015258788, -0.24756171, 0.55354655)
+bones/8/rotation = Quaternion(0.2002681, -0.06918526, -0.09916378, 0.9722514)
+bones/30/rotation = Quaternion(0.24045567, 0.627121, -0.59474885, -0.44178542)
+bones/31/rotation = Quaternion(0.66458565, -0.00021362674, 0.20692766, 0.717988)
+bones/32/rotation = Quaternion(-0.06946455, -0.18522054, 0.06474486, 0.9780983)
+bones/56/rotation = Quaternion(0.96322507, 0.15150298, -0.19329797, 0.1089965)
+bones/57/rotation = Quaternion(0.17846228, -0.00012207702, -3.051926e-05, 0.9839468)
+bones/58/rotation = Quaternion(-0.64059424, -0.067872904, 0.15825222, 0.7483238)
+bones/61/rotation = Quaternion(0.8931956, -0.094341815, 0.26031888, 0.35430962)
+bones/62/rotation = Quaternion(0.35399157, 0.00012207542, 3.0518855e-05, 0.9352487)
+bones/63/rotation = Quaternion(-0.5888697, 0.11486022, -0.008741539, 0.79997706)
+
+[node name="SimpleEnemy2" parent="ai_spawn_1" unique_id=1040258108 instance=ExtResource("13_ufluw")]
+transform = Transform3D(-0.03503754, 0, 0.999386, 0, 1, 0, -0.999386, 0, -0.03503754, -25.026077, 0.70310545, 2.5581217)
+
+[node name="SimpleEnemy" parent="ai_spawn_1" unique_id=1157864997 instance=ExtResource("13_ufluw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.773998, 0, 7.0864983)
+
+[node name="Box_Target_template" parent="." unique_id=2015068609 instance=ExtResource("15_ftai4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.863327, 46)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Box_Target_template" unique_id=992484017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.959669, -5.398678)
+light_energy = 16.0
+omni_range = 434.152
+
+[editable path="ai_spawn_1/SimpleEnemy3"]
+[editable path="ai_spawn_1/SimpleEnemy3/simple-enemy-model"]

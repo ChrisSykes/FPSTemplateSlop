@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b3o4nxo7eyssd"]
+
+[ext_resource type="PackedScene" uid="uid://dxmoqfy2axspm" path="res://addons/godot-fps-hands/fps-knife/resources/knife_animated.glb" id="1_s64op"]
+
+[node name="Sketchfab_Scene" unique_id=1249002074 instance=ExtResource("1_s64op")]
+
+[node name="knife" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4/R_wrist_Goal" parent_id_path=PackedInt32Array(722343056) index="0" unique_id=731840873]
+transform = Transform3D(-0.60702825, 0.7857297, -0.11893833, 0.7879348, 0.57563615, -0.21863726, -0.10332469, -0.22643459, -0.9685311, -5.488926, 4.1467915, -7.150318)
+
+[node name="knife_knife_0" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4/R_wrist_Goal/knife" index="0" unique_id=1439434798]
+transform = Transform3D(0.9955486, -0.0926918, -0.01703921, 0.09253159, 0.99565935, -0.009966731, 0.01788912, 0.008345842, 0.9998047, 1.1565115, 6.425437, 0.97833633)

@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://dp1h5dgdho4m7"]
+
+[ext_resource type="Script" uid="uid://c53ffg1reann2" path="res://assets/scripts/enemy/simple_enemy.gd" id="1_rqvfm"]
+[ext_resource type="PackedScene" uid="uid://dddl38ljm083n" path="res://assets/models/enemy/simple-enemy-model.glb" id="2_81d2e"]
+[ext_resource type="PackedScene" uid="uid://b03vh6lk3i1ru" path="res://scenes/ai_state_chart_debugger.tscn" id="2_cw061"]
+[ext_resource type="Script" uid="uid://cjadynrdn8bk1" path="res://assets/scripts/components/health_component.gd" id="2_dmoso"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_db87j"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_qc8jy"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_trapw"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_k8uwx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_g4v7s")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+radius = 0.6582031
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 10.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w27el"]
+animation = &"Fighting_Left_Jab"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_81d2e"]
+animation = &"Fighting_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cw061"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_w27el"]
+min_space = 0.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_81d2e")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"Fighting_Idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_cw061")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"Walk"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_w27el"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_edkx6"]
+graph_offset = Vector2(-206.05563, -23.306671)
+nodes/output/position = Vector2(480, 100)
+nodes/IdleChaseBlend/node = SubResource("AnimationNodeBlendSpace1D_w27el")
+nodes/IdleChaseBlend/position = Vector2(-60, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_w27el")
+nodes/TimeSeek/position = Vector2(269.74423, 193.06023)
+node_connections = [&"output", 0, &"TimeSeek", &"TimeSeek", 0, &"IdleChaseBlend"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_edkx6"]
+animation = &"Fighting_Right_Jab"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vac82"]
+animation = &"Fighting_Idle"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_umxfp"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0opvt"]
+graph_offset = Vector2(-145.8591, 30.722153)
+nodes/output/position = Vector2(560, 180)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_vac82")
+nodes/Animation/position = Vector2(20, 160)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_umxfp")
+nodes/TimeSeek/position = Vector2(300, 180)
+node_connections = [&"output", 0, &"TimeSeek", &"TimeSeek", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i70hu"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eq0wq"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wp35k"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_81d2e"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cw061"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w27el"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_edkx6"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g4v7s"]
+states/Attack/node = SubResource("AnimationNodeAnimation_w27el")
+states/Attack/position = Vector2(558, 242)
+states/Chase/node = SubResource("AnimationNodeBlendTree_edkx6")
+states/Chase/position = Vector2(558, 117)
+states/Fighting_Right_Jab/node = SubResource("AnimationNodeAnimation_edkx6")
+states/Fighting_Right_Jab/position = Vector2(756, 117)
+states/Idle/node = SubResource("AnimationNodeBlendTree_0opvt")
+states/Idle/position = Vector2(373, 117)
+states/Start/position = Vector2(141, 128)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_i70hu"), "Idle", "Chase", SubResource("AnimationNodeStateMachineTransition_eq0wq"), "Chase", "Idle", SubResource("AnimationNodeStateMachineTransition_wp35k"), "Chase", "Attack", SubResource("AnimationNodeStateMachineTransition_81d2e"), "Attack", "Chase", SubResource("AnimationNodeStateMachineTransition_cw061"), "Chase", "Fighting_Right_Jab", SubResource("AnimationNodeStateMachineTransition_w27el"), "Fighting_Right_Jab", "Chase", SubResource("AnimationNodeStateMachineTransition_edkx6")]
+graph_offset = Vector2(-19, 77)
+
+[node name="SimpleEnemy" type="CharacterBody3D" unique_id=1040258108 groups=["enemy"]]
+script = ExtResource("1_rqvfm")
+chase_speed = 2.0
+melee_range = 2.0
+
+[node name="HealthComponent" type="Node" parent="." unique_id=223817167]
+script = ExtResource("2_dmoso")
+max_health = 500.0
+metadata/_custom_type_script = "uid://cjadynrdn8bk1"
+
+[node name="StateChartDebugger" parent="." unique_id=791667453 instance=ExtResource("2_cw061")]
+offset_top = 1007.0
+offset_right = -1757.0
+initial_node_to_watch = NodePath("../StateChart")
+
+[node name="simple-enemy-model" parent="." unique_id=178003865 instance=ExtResource("2_81d2e")]
+
+[node name="Skeleton3D" parent="simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(178003865, 1512241098) index="0" unique_id=1016855715]
+bones/0/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
+bones/1/position = Vector3(0.033361074, 0.119212516, 0.8510742)
+bones/1/rotation = Quaternion(0.7040702, 0.31274977, 0.22054413, 0.5981915)
+bones/2/rotation = Quaternion(-0.030518692, -0.0026551266, 0.009308202, 0.99948734)
+bones/3/rotation = Quaternion(-0.044983957, -0.063722186, 0.019745333, 0.9967578)
+bones/4/rotation = Quaternion(-0.06271576, -0.06338716, 0.014282713, 0.9959141)
+bones/5/rotation = Quaternion(-0.53080857, -0.2881558, -0.3146459, 0.73226124)
+bones/6/rotation = Quaternion(0.33438754, -0.5735209, 0.5553484, -0.50084627)
+bones/7/rotation = Quaternion(0.8200734, 0.00015260284, -0.25532845, 0.5121396)
+bones/8/rotation = Quaternion(0.18313748, -0.035274573, -0.18093753, 0.96564907)
+bones/9/rotation = Quaternion(0.51857364, 0.55382264, -0.39741436, 0.5161626)
+bones/10/rotation = Quaternion(0.64611036, -0.03125109, -0.05063044, 0.7609215)
+bones/11/rotation = Quaternion(0.63287115, -0.097843714, -0.09228927, 0.7624851)
+bones/13/rotation = Quaternion(0.4864094, 0.55046844, -0.4300106, 0.5248632)
+bones/14/rotation = Quaternion(0.6468432, -0.008209524, -0.057161465, 0.7604335)
+bones/15/rotation = Quaternion(0.6375636, -0.059846923, -0.082125485, 0.7636664)
+bones/17/rotation = Quaternion(0.4512162, 0.5301981, -0.4654073, 0.5465255)
+bones/18/rotation = Quaternion(0.6468743, -0.002746679, -0.06939953, 0.7594273)
+bones/19/rotation = Quaternion(0.6381366, -0.05359005, -0.09070025, 0.7626817)
+bones/21/rotation = Quaternion(0.46262982, 0.52562, -0.45377946, 0.55116385)
+bones/22/rotation = Quaternion(0.6468666, -0.0024109483, -0.04379381, 0.76134086)
+bones/23/rotation = Quaternion(0.63558304, -0.07828054, -0.09750733, 0.76183903)
+bones/25/rotation = Quaternion(0.43842164, 0.8656126, 0.21139818, -0.11752482)
+bones/26/rotation = Quaternion(0.72808105, 0.10632663, 0.05731383, 0.67476505)
+bones/27/rotation = Quaternion(0.32892856, 0.0636311, -0.10446487, 0.93639964)
+bones/29/rotation = Quaternion(-0.53080857, 0.28815582, 0.31464592, 0.73226124)
+bones/30/rotation = Quaternion(0.1818086, 0.68924165, -0.51720965, -0.47369394)
+bones/31/rotation = Quaternion(0.68907684, -0.00018311292, 0.21455404, 0.6921991)
+bones/32/rotation = Quaternion(-0.01679343, -0.050260812, 0.073099785, 0.99591583)
+bones/33/rotation = Quaternion(0.51857364, -0.55382264, 0.39741436, 0.5161626)
+bones/34/rotation = Quaternion(0.64611036, 0.03125109, 0.05063044, 0.7609215)
+bones/35/rotation = Quaternion(0.63287115, 0.097843714, 0.09228927, 0.7624851)
+bones/37/rotation = Quaternion(0.4864094, -0.55046844, 0.4300106, 0.5248632)
+bones/38/rotation = Quaternion(0.6468432, 0.008209524, 0.057161465, 0.7604335)
+bones/39/rotation = Quaternion(0.6375636, 0.059846923, 0.082125485, 0.7636664)
+bones/41/rotation = Quaternion(0.4512162, -0.5301981, 0.4654073, 0.5465255)
+bones/42/rotation = Quaternion(0.6468743, 0.002746679, 0.06939953, 0.7594273)
+bones/43/rotation = Quaternion(0.6381366, 0.05359005, 0.09070025, 0.7626817)
+bones/45/rotation = Quaternion(0.46262982, -0.52562, 0.45377946, 0.55116385)
+bones/46/rotation = Quaternion(0.6468666, 0.0024109483, 0.04379381, 0.76134086)
+bones/47/rotation = Quaternion(0.63558304, 0.07828054, 0.09750733, 0.76183903)
+bones/49/rotation = Quaternion(-0.43842164, 0.8656126, 0.21139818, 0.11752482)
+bones/50/rotation = Quaternion(0.72808105, -0.10632663, -0.05731383, 0.67476505)
+bones/51/rotation = Quaternion(0.32892856, -0.0636311, 0.10446487, 0.93639964)
+bones/53/rotation = Quaternion(0.33435637, -0.08334495, 0.016174598, 0.93861485)
+bones/54/rotation = Quaternion(-0.21686488, -0.079897575, 0.02865693, 0.97250444)
+bones/56/rotation = Quaternion(0.96829593, 0.15250836, -0.15847108, 0.1184531)
+bones/57/rotation = Quaternion(0.26943082, -0.0001220752, -3.05188e-05, 0.9630197)
+bones/58/rotation = Quaternion(-0.6928705, -0.07128304, 0.114016905, 0.70841336)
+bones/59/rotation = Quaternion(0.0001220734, 0.97674096, -0.21442218, 0.00048829406)
+bones/61/rotation = Quaternion(0.90554875, -0.09944623, 0.29609925, 0.2870837)
+bones/62/rotation = Quaternion(0.2703779, 0.00012207453, 3.051863e-05, 0.96275425)
+bones/63/rotation = Quaternion(-0.53331614, 0.09330985, -0.04501095, 0.83954823)
+bones/64/rotation = Quaternion(-0.00012207366, 0.97674096, -0.2144222, -0.0004882942)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1204835259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9489223, 0)
+visible = false
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1283393476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9571388, 0)
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="StateChart" type="Node" parent="." unique_id=162355682]
+script = ExtResource("3_db87j")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="CompoundState" type="Node" parent="StateChart" unique_id=353050188]
+script = ExtResource("4_qc8jy")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateChart/CompoundState" unique_id=1206301252]
+script = ExtResource("5_trapw")
+
+[node name="ChaseState" type="Node" parent="StateChart/CompoundState" unique_id=218715924]
+script = ExtResource("5_trapw")
+
+[node name="AttackState" type="Node" parent="StateChart/CompoundState" unique_id=1019984476]
+script = ExtResource("5_trapw")
+
+[node name="ToChase" type="Node" parent="StateChart/CompoundState" unique_id=753493708]
+script = ExtResource("6_k8uwx")
+to = NodePath("../ChaseState")
+event = &"toChase"
+delay_in_seconds = "0.0"
+
+[node name="ToIdle" type="Node" parent="StateChart/CompoundState" unique_id=1200425776]
+script = ExtResource("6_k8uwx")
+to = NodePath("../IdleState")
+event = &"toIdle"
+delay_in_seconds = "0.0"
+
+[node name="ToAttack" type="Node" parent="StateChart/CompoundState" unique_id=454178365]
+script = ExtResource("6_k8uwx")
+to = NodePath("../AttackState")
+event = &"toAttack"
+delay_in_seconds = "0.0"
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=376995851]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=359367884]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=697328090]
+target_desired_distance = 1.8
+path_height_offset = 0.25
+avoidance_enabled = true
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1894842672]
+root_node = NodePath("../simple-enemy-model")
+tree_root = SubResource("AnimationNodeStateMachine_g4v7s")
+anim_player = NodePath("../simple-enemy-model/AnimationPlayer")
+parameters/Chase/IdleChaseBlend/blend_position = 1.0
+parameters/Chase/TimeSeek/seek_request = -1.0
+parameters/Idle/TimeSeek/seek_request = -1.0
+
+[connection signal="state_physics_processing" from="StateChart/CompoundState/ChaseState" to="." method="_on_chase_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/CompoundState/AttackState" to="." method="_on_attack_state_state_entered"]
+[connection signal="state_exited" from="StateChart/CompoundState/AttackState" to="." method="_on_attack_state_state_exited"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+
+[editable path="simple-enemy-model"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://p3lag8hh5f51"]
+
+[ext_resource type="PackedScene" uid="uid://bvjm5wtwvt5e5" path="res://scenes/environment/pickups/base_pickup.tscn" id="1_urris"]
+[ext_resource type="Script" uid="uid://bnob4ko12bvqm" path="res://assets/scripts/envirement/pickups/weapon_pickup.gd" id="2_6c8sy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+size = Vector3(0.25, 0.25, 0.25)
+
+[node name="WeaponPickup" unique_id=959797598 instance=ExtResource("1_urris")]
+script = ExtResource("2_6c8sy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=759259365]
+mesh = SubResource("BoxMesh_g4v7s")

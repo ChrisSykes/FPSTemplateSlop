@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c0yh0wo0rc3le"]
+
+[ext_resource type="Texture2D" uid="uid://d3lky6jns43kw" path="res://icon.svg" id="1_04fs6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_texture = ExtResource("1_04fs6")
+normal_scale = -14.35
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+lightmap_size_hint = Vector2i(59, 156)
+material = SubResource("StandardMaterial3D_57qmd")
+size = Vector3(10, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(10, 10, 1)
+
+[node name="Box_Target_template" type="Node3D" unique_id=2015068609]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1514721065]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=690407530]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1801095590]
+shape = SubResource("BoxShape3D_yf5fn")

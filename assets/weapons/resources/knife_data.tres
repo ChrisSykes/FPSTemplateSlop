@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="weaponData" format=3 uid="uid://cyl5otpusvfru"]
+
+[ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="1_nnyr8"]
+[ext_resource type="Resource" uid="uid://chgcwep8sq53" path="res://assets/weapons/resources/knife.tres" id="2_06jh5"]
+
+[resource]
+script = ExtResource("1_nnyr8")
+weapon = ExtResource("2_06jh5")
+unlocked = true
+ammo = 999
+metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"

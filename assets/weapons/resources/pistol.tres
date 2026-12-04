@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bshwg3bfjps4w"]
+
+[ext_resource type="Script" uid="uid://dvtiatfbwsjm5" path="res://assets/weapons/script/weapons.gd" id="1_580d7"]
+[ext_resource type="PackedScene" uid="uid://brmkni2mgo7th" path="res://scenes/Weapons/projectile.tscn" id="1_pk8vl"]
+[ext_resource type="PackedScene" uid="uid://gwvboi3tch0d" path="res://addons/godot-fps-hands/fps-c19/fps-c19.tscn" id="2_wt4ci"]
+
+[resource]
+script = ExtResource("1_580d7")
+max_ammo = 50
+fire_rate = 20.0
+weapon_model = ExtResource("2_wt4ci")
+projectile_scene = ExtResource("1_pk8vl")
+pellet_count = 1
+weapon_position = Vector3(0.2, -0.3, -0.3)

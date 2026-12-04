@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dgdx283tqg73"]
+
+[ext_resource type="Script" uid="uid://c6rrjk4vm0e3g" path="res://assets/scripts/envirement/pickups/ammo_pickup.gd" id="1_e701s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[node name="AmmoPickup" type="Area3D" unique_id=117807640]
+script = ExtResource("1_e701s")
+metadata/_custom_type_script = "uid://bk36q2up7w6x0"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1794068308]
+shape = SubResource("SphereShape3D_g4v7s")

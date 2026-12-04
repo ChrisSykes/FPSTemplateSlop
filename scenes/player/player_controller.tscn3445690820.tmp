@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://c4g0s565c0uc5"]
+
+[ext_resource type="Script" uid="uid://b8ls4nooyn516" path="res://assets/scripts/player/player_controller.gd" id="1_0cfoe"]
+[ext_resource type="Script" uid="uid://c0up8qr22kbgo" path="res://assets/scripts/player/mouse_capture.gd" id="1_4q5nu"]
+[ext_resource type="Script" uid="uid://bb0ht0nhpbqux" path="res://assets/scripts/player/camera_controller.gd" id="1_iivv4"]
+[ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="2_y4pjd"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="4_2k8ub"]
+[ext_resource type="Script" uid="uid://dyi6oeefuf2ad" path="res://assets/scripts/player/interaction_raycast.gd" id="4_cv1cy"]
+[ext_resource type="Script" uid="uid://cqg27h3ikymf" path="res://assets/scripts/player/camera_effects.gd" id="5_0l0yx"]
+[ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="5_rkuj1"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="6_ers80"]
+[ext_resource type="Script" uid="uid://bwad7dbpvxkbc" path="res://assets/weapons/script/weapon_controller.gd" id="7_aoka8"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="7_nwn0c"]
+[ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="8_2xfig"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="8_y4pjd"]
+[ext_resource type="Script" uid="uid://cmqsli8un6pgo" path="res://assets/scripts/player/components/state_machine.gd" id="9_rkuj1"]
+[ext_resource type="Script" uid="uid://dqajvhhnub5v3" path="res://assets/scripts/player/components/base_state.gd" id="10_ers80"]
+[ext_resource type="Script" uid="uid://c6tak5gyski88" path="res://assets/scripts/player/components/idle_state.gd" id="11_nwn0c"]
+[ext_resource type="Script" uid="uid://i3m5bfgkoal5" path="res://assets/scripts/player/grounded_state.gd" id="12_kqh78"]
+[ext_resource type="Script" uid="uid://bebmfydd4485t" path="res://assets/scripts/player/components/moving_state.gd" id="13_mxnws"]
+[ext_resource type="Script" uid="uid://ds48jituph1fk" path="res://assets/scripts/player/components/walking_state.gd" id="14_3y0ka"]
+[ext_resource type="Script" uid="uid://pqg2qigxfaeb" path="res://scenes/player/sprinting_state.gd" id="15_m6lbn"]
+[ext_resource type="Script" uid="uid://dc6qpo7vkw2fc" path="res://scenes/player/standing_state.gd" id="16_rgtnl"]
+[ext_resource type="Script" uid="uid://cqf7wd0ws7it2" path="res://assets/scripts/player/airborne_state.gd" id="17_cv1cy"]
+[ext_resource type="Script" uid="uid://cqui2knv6tja3" path="res://scenes/player/crouching_state.gd" id="17_ggkdx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+
+[node name="PlayerController" type="CharacterBody3D" unique_id=357868362 node_paths=PackedStringArray("camera", "camera_effects", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast")]
+script = ExtResource("1_0cfoe")
+camera = NodePath("CameraController")
+camera_effects = NodePath("CameraController/Camera3D")
+state_chart = NodePath("StateChart")
+standing_collision = NodePath("StandingCollision")
+crouching_collision = NodePath("CrouchingCollision")
+crouch_check = NodePath("ShapeCast3D")
+interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
+default_speed = 8.0
+
+[node name="StateChartDebugger" parent="." unique_id=1867735325 instance=ExtResource("2_y4pjd")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 331.0
+offset_bottom = 335.0
+grow_horizontal = 1
+grow_vertical = 1
+accessibility_region = true
+initial_node_to_watch = NodePath("../StateChart")
+
+[node name="PlaceholderMesh" type="MeshInstance3D" parent="." unique_id=736019558]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=668136064]
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="." unique_id=1541118999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1569655819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("SphereShape3D_yf5fn")
+target_position = Vector3(0, 0.5, 0)
+
+[node name="CameraController" type="Node3D" parent="." unique_id=1686588137 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("1_iivv4")
+player_controller = NodePath("..")
+component_mouse_capture = NodePath("../Components/MouseCapture")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=199343769 node_paths=PackedStringArray("player")]
+script = ExtResource("5_0l0yx")
+player = NodePath("../..")
+max_pitch = 0.25
+max_roll = 0.25
+
+[node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1708174701]
+target_position = Vector3(0, 0, -3)
+script = ExtResource("4_cv1cy")
+
+[node name="Components" type="Node" parent="." unique_id=387722578]
+
+[node name="MouseCapture" type="Node" parent="Components" unique_id=1937983088]
+script = ExtResource("1_4q5nu")
+debug = true
+mouse_sensitivity = 0.001
+
+[node name="WeaponContrtoller" type="Node" parent="Components" unique_id=991839441 node_paths=PackedStringArray("weapon_model_parent")]
+script = ExtResource("7_aoka8")
+current_weapon = ExtResource("8_2xfig")
+weapon_model_parent = NodePath("../../CameraController/Camera3D")
+metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
+
+[node name="StateChart" type="Node" parent="." unique_id=1314209628]
+script = ExtResource("4_2k8ub")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Root" type="Node" parent="StateChart" unique_id=581850265]
+script = ExtResource("5_rkuj1")
+metadata/_custom_type_script = "uid://c1vp0ojjvaby1"
+
+[node name="Movement" type="Node" parent="StateChart/Root" unique_id=859450201]
+script = ExtResource("6_ers80")
+initial_state = NodePath("Grounded")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Grounded" type="Node" parent="StateChart/Root/Movement" unique_id=1578864575]
+script = ExtResource("6_ers80")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Idle" type="Node" parent="StateChart/Root/Movement/Grounded" unique_id=1706354636]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnMoving" type="Node" parent="StateChart/Root/Movement/Grounded/Idle" unique_id=1332385338]
+script = ExtResource("8_y4pjd")
+to = NodePath("../../Moving")
+event = &"onMoving"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Moving" type="Node" parent="StateChart/Root/Movement/Grounded" unique_id=1825799731]
+script = ExtResource("6_ers80")
+initial_state = NodePath("Walking")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Walking" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=1019044132]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="Sprinting" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=101496982]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnIdle" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=2124036301]
+script = ExtResource("8_y4pjd")
+to = NodePath("../../Idle")
+event = &"onIdle"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="OnWalking" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=1921223237]
+script = ExtResource("8_y4pjd")
+to = NodePath("../Walking")
+event = &"onWalking"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="OnSprinting" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=1548657742]
+script = ExtResource("8_y4pjd")
+to = NodePath("../Sprinting")
+event = &"onSprinting"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="OnAirborne" type="Node" parent="StateChart/Root/Movement/Grounded/Moving" unique_id=1641996032]
+script = ExtResource("8_y4pjd")
+to = NodePath("../../../Airborne/Jumping")
+event = &"onAirborne"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Airborne" type="Node" parent="StateChart/Root/Movement" unique_id=1013029074]
+script = ExtResource("6_ers80")
+initial_state = NodePath("Jumping")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Jumping" type="Node" parent="StateChart/Root/Movement/Airborne" unique_id=1644391907]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnGrounded" type="Node" parent="StateChart/Root/Movement/Airborne" unique_id=1531039961]
+script = ExtResource("8_y4pjd")
+to = NodePath("../../Grounded")
+event = &"onGrounded"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Posture" type="Node" parent="StateChart/Root" unique_id=1195385552]
+script = ExtResource("6_ers80")
+initial_state = NodePath("Standing")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Standing" type="Node" parent="StateChart/Root/Posture" unique_id=1150957234]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="Crouching" type="Node" parent="StateChart/Root/Posture" unique_id=646851449]
+script = ExtResource("7_nwn0c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnStanding" type="Node" parent="StateChart/Root/Posture" unique_id=2146040366]
+script = ExtResource("8_y4pjd")
+to = NodePath("../Standing")
+event = &"onStanding"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="OnCrouching" type="Node" parent="StateChart/Root/Posture" unique_id=983845122]
+script = ExtResource("8_y4pjd")
+to = NodePath("../Crouching")
+event = &"onCrouching"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="StateMachine" type="Node" parent="." unique_id=2097127761 node_paths=PackedStringArray("player_controller")]
+unique_name_in_owner = true
+script = ExtResource("9_rkuj1")
+debug = null
+player_controller = NodePath("..")
+
+[node name="MovementState" type="Node" parent="StateMachine" unique_id=1973165542]
+script = ExtResource("10_ers80")
+
+[node name="GroundedState" type="Node" parent="StateMachine/MovementState" unique_id=251891384]
+script = ExtResource("12_kqh78")
+
+[node name="IdleState" type="Node" parent="StateMachine/MovementState/GroundedState" unique_id=1219661909]
+script = ExtResource("11_nwn0c")
+
+[node name="MovingState" type="Node" parent="StateMachine/MovementState/GroundedState" unique_id=769719511]
+script = ExtResource("13_mxnws")
+
+[node name="WalkingState" type="Node" parent="StateMachine/MovementState/GroundedState/MovingState" unique_id=432128334]
+script = ExtResource("14_3y0ka")
+
+[node name="SprintingState" type="Node" parent="StateMachine/MovementState/GroundedState/MovingState" unique_id=414553514]
+script = ExtResource("15_m6lbn")
+
+[node name="AirborneState" type="Node" parent="StateMachine/MovementState" unique_id=1888130595]
+script = ExtResource("17_cv1cy")
+
+[node name="PostrureState" type="Node" parent="StateMachine" unique_id=997788266]
+
+[node name="StandingState" type="Node" parent="StateMachine/PostrureState" unique_id=1344344707]
+script = ExtResource("16_rgtnl")
+
+[node name="CrouchingState" type="Node" parent="StateMachine/PostrureState" unique_id=598562462]
+script = ExtResource("17_ggkdx")
+
+[connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded" to="StateMachine/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded/Idle" to="StateMachine/MovementState/GroundedState/IdleState" method="_on_idle_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded/Moving" to="StateMachine/MovementState/GroundedState/MovingState" method="_on_moving_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Movement/Grounded/Moving/Walking" to="StateMachine/MovementState/GroundedState/MovingState/WalkingState" method="_on_walking_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Moving/Walking" to="StateMachine/MovementState/GroundedState/MovingState/WalkingState" method="_on_walking_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Movement/Grounded/Moving/Sprinting" to="StateMachine/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Moving/Sprinting" to="StateMachine/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_processing"]
+[connection signal="state_physics_processing" from="StateChart/Root/Movement/Airborne" to="StateMachine/MovementState/AirborneState" method="_on_airborne_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Posture/Standing" to="StateMachine/PostrureState/StandingState" method="_on_standing_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Posture/Standing" to="StateMachine/PostrureState/StandingState" method="_on_standing_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostrureState/CrouchingState" method="_on_crouching_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostrureState/CrouchingState" method="_on_crouching_state_processing"]

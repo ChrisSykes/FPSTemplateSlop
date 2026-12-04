@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="weaponData" format=3 uid="uid://djvwhwkftwx7u"]
+
+[ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="1_pko2c"]
+[ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="2_m6d6y"]
+
+[resource]
+script = ExtResource("1_pko2c")
+weapon = ExtResource("2_m6d6y")
+ammo = 12
+metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"

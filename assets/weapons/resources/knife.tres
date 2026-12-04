@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://chgcwep8sq53"]
+
+[ext_resource type="Script" uid="uid://dvtiatfbwsjm5" path="res://assets/weapons/script/weapons.gd" id="1_l5nl5"]
+[ext_resource type="PackedScene" uid="uid://cn01a4w7ehcf5" path="res://addons/godot-fps-hands/fps-knife/fps-knife.tscn" id="2_po7fg"]
+
+[resource]
+script = ExtResource("1_l5nl5")
+weapon_name = "Knife"
+damage = 100.0
+max_ammo = 999
+fire_rate = 1.0
+range = 2.0
+weapon_model = ExtResource("2_po7fg")
+pellet_count = 1
+metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"

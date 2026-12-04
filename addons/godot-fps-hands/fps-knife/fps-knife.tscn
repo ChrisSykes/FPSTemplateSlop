@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cn01a4w7ehcf5"]
+
+[ext_resource type="PackedScene" uid="uid://dxmoqfy2axspm" path="res://addons/godot-fps-hands/fps-knife/resources/knife_animated.glb" id="1_qstvf"]
+[ext_resource type="Animation" uid="uid://c5tfc1lhvwdg" path="res://addons/godot-fps-hands/fps-knife/resources/animations/fire.res" id="2_3r5a1"]
+[ext_resource type="Animation" uid="uid://dd3xjaw2ihjks" path="res://addons/godot-fps-hands/fps-knife/resources/animations/hide.res" id="3_32p51"]
+[ext_resource type="Animation" uid="uid://bi128ckyfv8ml" path="res://addons/godot-fps-hands/fps-knife/resources/animations/idle.res" id="4_57qfb"]
+[ext_resource type="Animation" uid="uid://d2aadwpsyije8" path="res://addons/godot-fps-hands/fps-knife/resources/animations/melee.res" id="5_5tpt7"]
+[ext_resource type="Animation" uid="uid://bxt8cvf5c7nqj" path="res://addons/godot-fps-hands/fps-knife/resources/animations/take.res" id="6_flf1l"]
+[ext_resource type="AudioStream" uid="uid://i02sj6k1hi4h" path="res://addons/godot-fps-hands/fps-knife/resources/sounds/fire.wav" id="7_60wvk"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s5yhy"]
+_data = {
+&"fire": ExtResource("2_3r5a1"),
+&"hide": ExtResource("3_32p51"),
+&"idle": ExtResource("4_57qfb"),
+&"melee": ExtResource("5_5tpt7"),
+&"take": ExtResource("6_flf1l")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1v157"]
+animation = &"Animations/fire"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fp0g7"]
+animation = &"Animations/idle"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_g4v7s"]
+graph_offset = Vector2(-409.0016, -154.23999)
+nodes/output/position = Vector2(500, 80)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_fp0g7")
+nodes/Animation/position = Vector2(-440, -40)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_1v157")
+"nodes/Animation 2/position" = Vector2(-60, -20)
+
+[node name="Sketchfab_Scene" unique_id=1303422229 instance=ExtResource("1_qstvf")]
+
+[node name="Sketchfab_model" parent="." index="0" unique_id=879000389]
+transform = Transform3D(-0.015, 1.3113416e-09, 5.7320566e-17, 0, -6.556708e-10, 0.015, 1.3113416e-09, 0.015, 6.556708e-10, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="0" unique_id=405724343]
+bones/2/rotation = Quaternion(-0.60358906, 0.70860034, 0.36544964, 0.0035486908)
+bones/3/rotation = Quaternion(0.22153847, 0.47222587, -0.43229786, 0.7355556)
+bones/4/rotation = Quaternion(-0.11203417, -0.06348721, 0.024788417, 0.99136436)
+bones/6/rotation = Quaternion(0.023809802, -0.15411286, -0.07921375, 0.9845849)
+bones/7/rotation = Quaternion(0.027227886, -0.07161284, -0.04793758, 0.99590784)
+bones/9/rotation = Quaternion(0.05099646, -0.1439887, 0.3862858, 0.90964276)
+bones/10/rotation = Quaternion(-0.009624358, -0.020114422, -0.0064401305, 0.9997307)
+bones/14/rotation = Quaternion(0.023917705, -0.0053226226, 0.024900159, 0.9993896)
+bones/26/rotation = Quaternion(0.6850809, 0.5940303, 0.3839447, 0.17429455)
+bones/27/rotation = Quaternion(0.4070763, -0.36416432, 0.1077477, 0.83070076)
+bones/28/rotation = Quaternion(0.05020959, 0.04515799, -0.012563732, 0.99763817)
+bones/29/rotation = Quaternion(0.19129047, -0.14885435, 0.40021136, 0.883788)
+bones/31/rotation = Quaternion(0.029896088, 0.56529987, 0.13170871, 0.8137537)
+bones/34/rotation = Quaternion(-0.0027879192, 0.56518, -0.030858219, 0.8243856)
+bones/35/rotation = Quaternion(0.003167604, 0.28689083, -0.017913274, 0.95779055)
+bones/37/rotation = Quaternion(0.13942045, 0.5348574, -0.4618178, 0.6936958)
+bones/38/rotation = Quaternion(-0.028243072, 0.516979, 0.0024820813, 0.8555285)
+bones/39/rotation = Quaternion(-0.011709021, 0.38261423, -0.0013530886, 0.923833)
+bones/42/rotation = Quaternion(0.04309011, -0.8055482, -0.12292659, 0.57803494)
+bones/43/rotation = Quaternion(0.025798112, 0.5558589, -0.007461128, 0.83084273)
+bones/46/rotation = Quaternion(0.051937774, -0.80534923, -0.07507832, 0.5857289)
+
+[node name="L_wrist_Goal" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="2" unique_id=1376176725]
+transform = Transform3D(0.6917254, -0.720431, 0.049949974, -0.6843983, -0.67605823, -0.2730275, 0.23046659, 0.15467437, -0.96070856, 20.05826, 0.19721156, 10.196679)
+
+[node name="R_wrist_Goal" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="3" unique_id=775162178]
+transform = Transform3D(0.4277638, 0.864089, -0.2652701, 0.87921584, -0.4658686, -0.09972946, -0.20975614, -0.19056901, -0.9590025, -19.629303, 5.1096325, 11.823161)
+
+[node name="knife" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4/R_wrist_Goal" index="0" unique_id=1257765144]
+transform = Transform3D(-0.60702777, 0.78572947, -0.118938334, 0.7879346, 0.5756358, -0.21863723, -0.10332454, -0.22643459, -0.96853036, -1.6690712, -0.31901154, -8.565339)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1845110419]
+libraries/Animations = SubResource("AnimationLibrary_s5yhy")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=197377047]
+tree_root = SubResource("AnimationNodeBlendTree_g4v7s")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="3" unique_id=776386069]
+stream = ExtResource("7_60wvk")

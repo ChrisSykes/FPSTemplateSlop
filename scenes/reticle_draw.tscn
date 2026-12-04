@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://haet8k6pnmeq"]
+
+[ext_resource type="Script" uid="uid://dt67uoar4vsnr" path="res://assets/scripts/ui/reticle_draw.gd" id="1_nnaan"]
+
+[node name="ReticleDraw" type="Control" unique_id=1801689488]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_nnaan")
+radius = 50.99
+thickness = 11.475
+gap_angle = 50.0
+segments = 3

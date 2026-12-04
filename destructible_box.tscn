@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cncvqrpt2pkre"]
+
+[ext_resource type="Script" uid="uid://df8cdfvmjlp61" path="res://destructible_box.gd" id="1_77i0n"]
+[ext_resource type="Script" uid="uid://cjadynrdn8bk1" path="res://assets/scripts/components/health_component.gd" id="1_spff8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Destructible_box" type="StaticBody3D" unique_id=1641466202]
+script = ExtResource("1_77i0n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=764901071]
+shape = SubResource("BoxShape3D_57qmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1019475480]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1433812669]
+script = ExtResource("1_spff8")
+metadata/_custom_type_script = "uid://cjadynrdn8bk1"
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

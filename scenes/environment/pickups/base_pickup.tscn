@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bvjm5wtwvt5e5"]
+
+[ext_resource type="Script" uid="uid://bk36q2up7w6x0" path="res://assets/scripts/envirement/pickups/base_pickup.gd" id="1_2r3l6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+
+[node name="BasePickup" type="Area3D" unique_id=959797598]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_2r3l6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1067404631]
+shape = SubResource("SphereShape3D_yf5fn")
