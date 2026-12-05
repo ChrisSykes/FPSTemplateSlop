@@ -9,6 +9,8 @@
 [ext_resource type="Resource" uid="uid://uj6ay43vaqtq" path="res://assets/weapons/resources/pistol_data.tres" id="4_rc0n7"]
 [ext_resource type="Resource" uid="uid://djvwhwkftwx7u" path="res://assets/weapons/resources/shotgun_data.tres" id="5_w0y2p"]
 [ext_resource type="Resource" uid="uid://cyl5otpusvfru" path="res://assets/weapons/resources/knife_data.tres" id="6_tpgha"]
+[ext_resource type="Script" uid="uid://ccg2f2vf4ww12" path="res://assets/scripts/system/respawn_manger.gd" id="7_tyrqu"]
+[ext_resource type="Script" uid="uid://b50o2cj82ypdd" path="res://assets/scripts/system/respawn_spot.gd" id="8_0qtr7"]
 [ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="10_tpgha"]
 [ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="11_u4ui1"]
 [ext_resource type="PackedScene" uid="uid://cncvqrpt2pkre" path="res://destructible_box.tscn" id="12_7r8fc"]
@@ -50,6 +52,27 @@ weapons = Dictionary[int, ExtResource("3_w0y2p")]({
 player = NodePath("../../PlayerController")
 metadata/_custom_type_script = "uid://d3sy3vlgijuoa"
 
+[node name="RespawnManger" type="Node" parent="Managers" unique_id=709139625]
+script = ExtResource("7_tyrqu")
+
+[node name="RespawnSpot" type="Marker3D" parent="Managers/RespawnManger" unique_id=227759272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.320028, 0, 25.212097)
+script = ExtResource("8_0qtr7")
+
+[node name="SimpleEnemy2" parent="Managers/RespawnManger/RespawnSpot" unique_id=230838691 instance=ExtResource("13_ufluw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.320028, 0, -0.21209717)
+
+[node name="SimpleEnemy" parent="Managers/RespawnManger/RespawnSpot" unique_id=1040258108 instance=ExtResource("13_ufluw")]
+
+[node name="AmmoRespawnSpot" type="Marker3D" parent="Managers/RespawnManger" unique_id=1101004654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.838249, 0.7468691, 12.462084)
+script = ExtResource("8_0qtr7")
+metadata/_custom_type_script = "uid://b50o2cj82ypdd"
+
+[node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("10_tpgha")]
+weapon_slot = 2
+weapon_resource = ExtResource("12_eel2d")
+
 [node name="CurrentLevel" type="Node3D" parent="." unique_id=581324948]
 
 [node name="PrototypeLevel" parent="CurrentLevel" unique_id=1413944196 instance=ExtResource("1_rtgv3")]
@@ -62,8 +85,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
 
 [node name="UserInterface" parent="." unique_id=1020789444 instance=ExtResource("4_bvk2m")]
 
-[node name="WeaponPickup" parent="." unique_id=959797598 instance=ExtResource("10_tpgha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.736268, 1.411958, -1.7730863)
+[node name="WeaponPickup" parent="." unique_id=808737480 instance=ExtResource("10_tpgha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.736268, 1.411958, -1.7730865)
 weapon_slot = 3
 weapon_resource = ExtResource("11_u4ui1")
 rotation_speed = 0.01
@@ -122,31 +145,6 @@ omni_attenuation = -1.0
 
 [node name="ai_spawn_1" type="Node" parent="." unique_id=1626633711]
 
-[node name="SimpleEnemy3" parent="ai_spawn_1" unique_id=111145374 instance=ExtResource("13_ufluw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.05142, 0.6963794, -0.30677605)
-
-[node name="Skeleton3D" parent="ai_spawn_1/SimpleEnemy3/simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(111145374, 178003865, 1512241098) index="0" unique_id=1016855715]
-bones/1/position = Vector3(0.020517714, 0.066489235, 0.8515625)
-bones/1/rotation = Quaternion(0.72818816, 0.303367, 0.23326413, 0.56859344)
-bones/6/rotation = Quaternion(0.29369345, -0.5147328, 0.65178406, -0.47325674)
-bones/7/rotation = Quaternion(0.8170759, 0.00015259556, -0.25440457, 0.5173638)
-bones/8/rotation = Quaternion(0.16279015, -0.008816504, -0.1156576, 0.9798189)
-bones/30/rotation = Quaternion(0.22136186, 0.6530765, -0.5583054, -0.4612864)
-bones/31/rotation = Quaternion(0.6695555, -0.00020393009, 0.20847042, 0.71290636)
-bones/32/rotation = Quaternion(-0.0397657, -0.15207233, 0.07019753, 0.9850711)
-bones/56/rotation = Quaternion(0.96767235, 0.14170144, -0.19401953, 0.07672956)
-bones/57/rotation = Quaternion(0.15681474, -0.00012207558, -3.0518895e-05, 0.9876281)
-bones/58/rotation = Quaternion(-0.649791, -0.067595646, 0.15254235, 0.7415749)
-bones/61/rotation = Quaternion(0.8925565, -0.10927126, 0.28312066, 0.33353466)
-bones/62/rotation = Quaternion(0.34582198, 0.00012207474, 3.0518677e-05, 0.93830025)
-bones/63/rotation = Quaternion(-0.59117824, 0.09916796, -0.03590206, 0.7996156)
-
-[node name="SimpleEnemy2" parent="ai_spawn_1" unique_id=1040258108 instance=ExtResource("13_ufluw")]
-transform = Transform3D(-0.03503754, 0, 0.999386, 0, 1, 0, -0.999386, 0, -0.03503754, -25.026077, 0.70310545, 2.5581217)
-
-[node name="SimpleEnemy" parent="ai_spawn_1" unique_id=1157864997 instance=ExtResource("13_ufluw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.773998, 0, 7.0864983)
-
 [node name="Box_Target_template" parent="." unique_id=2015068609 instance=ExtResource("15_ftai4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.863327, 46)
 
@@ -157,6 +155,3 @@ omni_range = 434.152
 
 [node name="AmmoPickup" parent="." unique_id=117807640 instance=ExtResource("16_dilm7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.02007, 1.8855848, 0)
-
-[editable path="ai_spawn_1/SimpleEnemy3"]
-[editable path="ai_spawn_1/SimpleEnemy3/simple-enemy-model"]
