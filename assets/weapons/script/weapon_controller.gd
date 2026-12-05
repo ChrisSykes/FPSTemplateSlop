@@ -128,12 +128,30 @@ func _perform_hitscan() -> void:
 			
 		var to = from + direction * current_weapon.range	
 		var query = PhysicsRayQueryParameters3D.create(from, to)
+		query.collide_with_areas = true
 		var result = space_state.intersect_ray(query)	
 		if result: 
-			print("Hit: ", result.collider.name, " at ", result.position)
+			print("RAY HIT: ", result.collider.name, 
+			" | class: ", result.collider.get_class(), 
+			" | is Hitbox: ", 
+			result.collider is Hitbox
+			)
+			#print("Hit: ", result.collider.name, " at ", result.position)
 			_spawn_impact_marker(result.position)
 			_apply_damage_to_target(result.collider)
-
+			
+func _apply_hitscan_damage(collider: Object) -> void:
+	if collider is Hitbox:
+		var zone = collider.take_hit(current_weapon.damage)
+		match zone:
+			Hitbox.Zone.HEAD:
+				print("Headshot!")
+				# crosshair.show_hit_marker(true)
+			Hitbox.Zone.TORSO:
+				print("Torso hit")
+				# crosshair.show_hit_marker()
+	else:
+		_apply_damage_to_target(collider) 
 # old marker with mesh box 
 #func _spawn_impact_marker(position: Vector3):
 	#var marker = MeshInstance3D.new()
@@ -201,12 +219,37 @@ func switch_weapon(weapon_data: weaponData) -> void:
 func has_ammo() -> bool:
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
 	return weapon_data.ammo > 0
-	
-func _apply_damage_to_target(target: Node3D) -> void: 
+
+func _apply_damage_to_target(target: Object) -> void:
+	# Enemy body part: hitbox handles zone, multiplier and instant kill
+	if target is Hitbox:
+		var zone = target.take_hit(current_weapon.damage, owner)
+		_on_hit_zone(zone)
+		return
+
+	# Anything else with a health component (props, turrets, etc.)
 	var health_component = target.get_node_or_null("HealthComponent")
-	
 	if health_component and health_component.has_method("take_damage"):
 		health_component.take_damage(current_weapon.damage, owner)
+		_on_hit_zone(Hitbox.Zone.TORSO)
+		
+func _on_hit_zone(zone: Hitbox.Zone) -> void:
+	match zone:
+		Hitbox.Zone.HEAD:
+			print("Headshot!")
+			# crosshair.show_hit_marker(true)
+		Hitbox.Zone.TORSO:
+			print("TORSO!")
+			# crosshair.show_hit_marker()
+			pass
+#old way: 	
+#func _apply_damage_to_target(target: Node3D) -> void: 
+	#var health_component = target.get_node_or_null("HealthComponent")
+	#
+	#if health_component and health_component.has_method("take_damage"):
+		#
+		#health_component.take_damage(current_weapon.damage, owner)
+		
 
 func _update_idle_sway(delta: float) -> Vector3:  
 	if not current_weapon_model:

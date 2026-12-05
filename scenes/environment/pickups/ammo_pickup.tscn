@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgdx283tqg73"]
 
 [ext_resource type="Script" uid="uid://c6rrjk4vm0e3g" path="res://assets/scripts/envirement/pickups/ammo_pickup.gd" id="1_e701s"]
+[ext_resource type="PackedScene" uid="uid://cmkl34spp84ig" path="res://assets/objects/ammo_pack_mech_white_federal.tscn" id="2_bp42o"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 
@@ -9,6 +10,9 @@ script = ExtResource("1_e701s")
 rotation_speed = 0.0
 float_height = 0.0
 metadata/_custom_type_script = "uid://bk36q2up7w6x0"
+
+[node name="ammo_pack_mech_white_federal" parent="." unique_id=306759747 instance=ExtResource("2_bp42o")]
+transform = Transform3D(2.242292, 0, 0, 0, 2.242292, 0, 0, 0, 1, 0.35538572, 0, -0.30730832)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1794068308]
 shape = SubResource("SphereShape3D_g4v7s")
