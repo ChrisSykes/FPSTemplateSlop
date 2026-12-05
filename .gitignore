@@ -29,3 +29,5 @@ mono_crash.*.json
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
 >>>>>>> 8e032c83947a4c067a04883bc6443e3c151cfe6c
+addons/
+assets/

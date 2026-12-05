@@ -23,6 +23,8 @@ var animation_tree_state: AnimationNodeStateMachinePlayback
 func _ready() -> void:
 	#not overide _ready from BaseEnemy but use what is in base enemy and use everything before:
 	super._ready()
+	print("simple enemy health: ", health_component.current_health)
+	health_component.current_health = health_component.max_health
 	
 	target = get_tree().get_first_node_in_group("player")
 	

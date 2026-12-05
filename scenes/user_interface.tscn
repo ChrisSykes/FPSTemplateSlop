@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c36uhkbmleyx6"]
 
-[ext_resource type="Script" uid="uid://dt67uoar4vsnr" path="res://assets/scripts/ui/reticle_draw.gd" id="1_syvep"]
+[ext_resource type="Script" uid="uid://biirpgod7hu42" path="res://scenes/crosshair_draw.gd" id="2_l2bgj"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=1020789444]
 process_mode = 3
@@ -14,10 +14,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ReticleDraw" type="Control" parent="Reticle" unique_id=1215209664]
+[node name="CrosshairDraw" type="Control" parent="Reticle" unique_id=1063525492]
 layout_mode = 2
-script = ExtResource("1_syvep")
-radius = 11.57
-thickness = 3.885
-gap_angle = 30.0
-segments = 2
+script = ExtResource("2_l2bgj")

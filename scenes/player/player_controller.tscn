@@ -108,10 +108,11 @@ script = ExtResource("4_cv1cy")
 script = ExtResource("1_4q5nu")
 mouse_sensitivity = 0.001
 
-[node name="WeaponController" type="Node" parent="Components" unique_id=991839441 node_paths=PackedStringArray("player", "camera", "weapon_model_parent", "weapon_state_chart")]
+[node name="WeaponController" type="Node" parent="Components" unique_id=991839441 node_paths=PackedStringArray("player", "camera", "audio_player", "weapon_model_parent", "weapon_state_chart")]
 script = ExtResource("7_aoka8")
 player = NodePath("../..")
 camera = NodePath("../../CameraController/Camera3D")
+audio_player = NodePath("AudioPlayer")
 weapon_model_parent = NodePath("../../CameraController/Camera3D")
 weapon_state_chart = NodePath("../../WeaponStateChart")
 bullet_hole_scene = ExtResource("10_4e2q6")
@@ -125,11 +126,11 @@ look_lag_rotation_max = 30.0
 look_lag_position_scale = 0.2
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
+
 [node name="StepHandler" type="Node" parent="Components" unique_id=573014307 node_paths=PackedStringArray("player")]
 script = ExtResource("9_rm031")
 player = NodePath("../..")
-surface_threshold = null
-step_height = null
 
 [node name="MantleHandler" type="Node" parent="Components" unique_id=57078749]
 
@@ -250,7 +251,6 @@ metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 [node name="StateMachine" type="Node" parent="." unique_id=2097127761 node_paths=PackedStringArray("player_controller")]
 unique_name_in_owner = true
 script = ExtResource("9_rkuj1")
-debug = null
 player_controller = NodePath("..")
 
 [node name="MovementState" type="Node" parent="StateMachine" unique_id=1973165542]

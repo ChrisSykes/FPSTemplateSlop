@@ -1,12 +1,16 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://cwt4gijjrxqnb"]
 
+[ext_resource type="AudioStream" uid="uid://cedmex5y0axkm" path="res://addons/godot-fps-hands/fps-ak/reasources/sounds/dryfire.wav" id="1_gwusk"]
 [ext_resource type="Script" uid="uid://dvtiatfbwsjm5" path="res://assets/weapons/script/weapons.gd" id="1_u2qcu"]
+[ext_resource type="AudioStream" uid="uid://80teka2f5gu8" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/fire.wav" id="2_cuk58"]
 [ext_resource type="PackedScene" uid="uid://f3wbdts18wdb" path="res://addons/godot-fps-hands/fps-sawnoff/fps-sawnoff.tscn" id="2_vdv7n"]
+[ext_resource type="AudioStream" uid="uid://chmf187ojrq68" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/reload.wav" id="3_5g1ne"]
+[ext_resource type="AudioStream" uid="uid://didruf5sx7y10" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/hide.wav" id="5_blwyy"]
 
 [resource]
 script = ExtResource("1_u2qcu")
 weapon_name = "Shotgun"
-damage = 5.0
+damage = 1.0
 max_ammo = 8
 fire_rate = 1.0
 range = 35.0
@@ -14,4 +18,8 @@ accuracy = 80
 weapon_model = ExtResource("2_vdv7n")
 pellet_count = 8
 spread_angle = 0.1
+fire_sound = ExtResource("2_cuk58")
+empty_sound = ExtResource("1_gwusk")
+switching_sound = ExtResource("5_blwyy")
+reload_sound = ExtResource("3_5g1ne")
 metadata/_custom_type_script = "uid://dvtiatfbwsjm5"

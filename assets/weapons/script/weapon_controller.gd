@@ -2,6 +2,7 @@ class_name WeaponController extends Node
 
 @export var player: PlayerController
 @export var camera : Camera3D
+@export var audio_player: AudioStreamPlayer
 
 @export var weapon_model_parent: Node3D
 @export var weapon_state_chart: StateChart
@@ -71,11 +72,14 @@ func spawn_weapon_model():
 	if current_weapon.weapon_model:
 		current_weapon_model = current_weapon.weapon_model.instantiate()
 		weapon_model_parent.add_child(current_weapon_model)
+		
+		#Store the rotation the scene was authored with
+		base_weapon_rotation = current_weapon_model.rotation
 		current_weapon_model.position = current_weapon.weapon_position
 		
 		#Store base position for offset calculations
 		base_weapon_position = current_weapon.weapon_position
-		base_weapon_rotation = Vector3.ZERO
+		#base_weapon_rotation = Vector3.ZERO
 
 func can_fire () -> bool: 
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
@@ -84,6 +88,8 @@ func can_fire () -> bool:
 func fire_weapon() -> void: 
 	if can_fire(): 
 		Managers.weapon_manager.use_ammo(Managers.weapon_manager.current_slot)
+		_play_sound(current_weapon.fire_sound)
+		_play_weapon_animation(current_weapon.fire_animation)
 
 		#fire cooldown
 		can_fire_next = false
@@ -93,6 +99,8 @@ func fire_weapon() -> void:
 			_perform_hitscan()
 		else: 
 			_spawn_projectile()
+	#elif not has_ammo():
+		#_play_sound(current_weapon.empty_sound)
 
 func _perform_hitscan() -> void: 
 	if not camera: 
@@ -312,3 +320,17 @@ func apply_offsets(delta) -> void:
 	
 	current_weapon_model.position = base_weapon_position + idle_offset + look_offset
 	current_weapon_model.rotation = base_weapon_rotation  + strafe_tilt
+
+func _play_sound(stream: AudioStream, pitch_variation: float = 0.05) -> void:
+	if not stream or not audio_player:
+		return
+	audio_player.stream = stream
+	audio_player.pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
+	audio_player.play()
+	
+func _play_weapon_animation(anim_name: StringName) -> void:
+	if not current_weapon_model:
+		return
+	var anim_player := current_weapon_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim_player and anim_player.has_animation(anim_name):
+		anim_player.play(anim_name)

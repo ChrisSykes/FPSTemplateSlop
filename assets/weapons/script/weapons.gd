@@ -1,7 +1,7 @@
 class_name Weapon extends Resource
 
 
-@export var weapon_name: String = "Pistol"
+@export var weapon_name: String = ""
 
 @export var damage: float = 25 
 @export var max_ammo: int = 12
@@ -10,6 +10,8 @@ class_name Weapon extends Resource
 @export var range : float = 25
 
 @export_range(0, 100) var accuracy: int = 100
+
+
 
 @export var projectile_speed: float = 50.0 
 @export var is_hitscan: bool = true
@@ -20,3 +22,14 @@ class_name Weapon extends Resource
 @export var spread_angle: float = 0.0 
 
 @export var weapon_position = Vector3(0.2, -0.2, -0.3)
+
+@export_group("Audio")
+@export var fire_sound: AudioStream
+@export var empty_sound: AudioStream
+@export var switching_sound: AudioStream
+@export var reload_sound: AudioStream
+
+@export_group("Animation")
+@export var fire_animation: StringName = &"Animations/fire"
+@export var reload_animation: StringName = &"Animations/reload"
+@export var idle_animation: StringName = &"Animations/idle"

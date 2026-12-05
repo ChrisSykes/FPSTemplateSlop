@@ -65,6 +65,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.736268, 1.411958, -1.7730863)
 weapon_slot = 3
 weapon_resource = ExtResource("11_u4ui1")
+rotation_speed = 0.01
+float_height = 0.5
 
 [node name="WeaponPickup2" parent="." unique_id=1816005096 instance=ExtResource("10_tpgha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5963411, 2.618937, -4.9630938)
@@ -123,20 +125,20 @@ omni_attenuation = -1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.05142, 0.6963794, -0.30677605)
 
 [node name="Skeleton3D" parent="ai_spawn_1/SimpleEnemy3/simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(111145374, 178003865, 1512241098) index="0" unique_id=1016855715]
-bones/1/position = Vector3(-0.015113473, 0.07348504, 0.8515625)
-bones/1/rotation = Quaternion(0.7291491, 0.30298227, 0.23380286, 0.56734437)
-bones/6/rotation = Quaternion(0.25639206, -0.5014634, 0.63556236, -0.5280701)
-bones/7/rotation = Quaternion(0.7951725, 0.00015258788, -0.24756171, 0.55354655)
-bones/8/rotation = Quaternion(0.2002681, -0.06918526, -0.09916378, 0.9722514)
-bones/30/rotation = Quaternion(0.24045567, 0.627121, -0.59474885, -0.44178542)
-bones/31/rotation = Quaternion(0.66458565, -0.00021362674, 0.20692766, 0.717988)
-bones/32/rotation = Quaternion(-0.06946455, -0.18522054, 0.06474486, 0.9780983)
-bones/56/rotation = Quaternion(0.96322507, 0.15150298, -0.19329797, 0.1089965)
-bones/57/rotation = Quaternion(0.17846228, -0.00012207702, -3.051926e-05, 0.9839468)
-bones/58/rotation = Quaternion(-0.64059424, -0.067872904, 0.15825222, 0.7483238)
-bones/61/rotation = Quaternion(0.8931956, -0.094341815, 0.26031888, 0.35430962)
-bones/62/rotation = Quaternion(0.35399157, 0.00012207542, 3.0518855e-05, 0.9352487)
-bones/63/rotation = Quaternion(-0.5888697, 0.11486022, -0.008741539, 0.79997706)
+bones/1/position = Vector3(-0.0069997683, 0.14970703, 0.8510742)
+bones/1/rotation = Quaternion(0.7087079, 0.31102175, 0.2229551, 0.5926969)
+bones/6/rotation = Quaternion(0.2898464, -0.57047445, 0.51600975, -0.5694576)
+bones/7/rotation = Quaternion(0.7904945, 0.00017109512, -0.24612582, 0.56083924)
+bones/8/rotation = Quaternion(0.25002533, -0.11183549, -0.17502008, 0.9456999)
+bones/30/rotation = Quaternion(0.19307193, 0.6694653, -0.5489582, -0.4617189)
+bones/31/rotation = Quaternion(0.7046087, -0.00018310922, 0.21937715, 0.67483354)
+bones/32/rotation = Quaternion(-0.059302147, -0.065773204, 0.059378035, 0.99429953)
+bones/56/rotation = Quaternion(0.96235335, 0.14912249, -0.14736792, 0.1729778)
+bones/57/rotation = Quaternion(0.30716383, -0.00012207424, -3.0518564e-05, 0.95165664)
+bones/58/rotation = Quaternion(-0.68584055, -0.07410346, 0.107080534, 0.71600646)
+bones/61/rotation = Quaternion(0.9035287, -0.0892348, 0.27524757, 0.31608862)
+bones/62/rotation = Quaternion(0.26161072, 0.00012207398, 3.0518506e-05, 0.96517354)
+bones/63/rotation = Quaternion(-0.5124271, 0.10653067, -0.016795902, 0.85193175)
 
 [node name="SimpleEnemy2" parent="ai_spawn_1" unique_id=1040258108 instance=ExtResource("13_ufluw")]
 transform = Transform3D(-0.03503754, 0, 0.999386, 0, 1, 0, -0.999386, 0, -0.03503754, -25.026077, 0.70310545, 2.5581217)
