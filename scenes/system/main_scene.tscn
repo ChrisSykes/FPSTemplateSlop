@@ -60,9 +60,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.320028, 0, 25.212097)
 script = ExtResource("8_0qtr7")
 
 [node name="SimpleEnemy2" parent="Managers/RespawnManger/RespawnSpot" unique_id=230838691 instance=ExtResource("13_ufluw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.320028, 0, -0.21209717)
+transform = Transform3D(0.42829165, 0, 0.90364057, 0, 1, 0, -0.90364057, 0, 0.42829165, 12.258859, 0, 2.6608047)
 
 [node name="SimpleEnemy" parent="Managers/RespawnManger/RespawnSpot" unique_id=1040258108 instance=ExtResource("13_ufluw")]
+transform = Transform3D(-0.32292685, 0, 0.94642395, 0, 1, 0, -0.94642395, 0, -0.32292685, 0.52375126, 0, 2.4942627)
+
+[node name="SimpleEnemy3" parent="Managers/RespawnManger/RespawnSpot" unique_id=1455036950 instance=ExtResource("13_ufluw")]
+transform = Transform3D(-0.82044417, 0, -0.5717267, 0, 1, 0, 0.5717267, 0, -0.82044417, 3.6532545, 0, 3.7616253)
+
+[node name="SimpleEnemy4" parent="Managers/RespawnManger/RespawnSpot" unique_id=1931587584 instance=ExtResource("13_ufluw")]
+transform = Transform3D(-0.79921633, 0, 0.60104346, 0, 1, 0, -0.60104346, 0, -0.79921633, 6.6306944, 0, -3.744625)
 
 [node name="AmmoRespawnSpot" type="Marker3D" parent="Managers/RespawnManger" unique_id=1101004654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.838249, 0.7468691, 12.462084)
