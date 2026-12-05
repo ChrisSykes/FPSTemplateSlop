@@ -130,7 +130,7 @@ func _perform_hitscan() -> void:
 		var query = PhysicsRayQueryParameters3D.create(from, to)
 		var result = space_state.intersect_ray(query)	
 		if result: 
-			print("Hit: ", result.collider.name, " at ", result.position)
+			#print("Hit: ", result.collider.name, " at ", result.position)
 			_spawn_impact_marker(result.position)
 			_apply_damage_to_target(result.collider)
 

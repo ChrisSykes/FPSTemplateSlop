@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_eel2d"]
 [ext_resource type="PackedScene" uid="uid://dp1h5dgdho4m7" path="res://assets/models/enemy/simple_enemy.tscn" id="13_ufluw"]
 [ext_resource type="PackedScene" uid="uid://c0yh0wo0rc3le" path="res://scenes/enemy/box_target_template.tscn" id="15_ftai4"]
+[ext_resource type="PackedScene" uid="uid://dgdx283tqg73" path="res://scenes/environment/pickups/ammo_pickup.tscn" id="16_dilm7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
 
@@ -125,20 +126,20 @@ omni_attenuation = -1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.05142, 0.6963794, -0.30677605)
 
 [node name="Skeleton3D" parent="ai_spawn_1/SimpleEnemy3/simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(111145374, 178003865, 1512241098) index="0" unique_id=1016855715]
-bones/1/position = Vector3(-0.0069997683, 0.14970703, 0.8510742)
-bones/1/rotation = Quaternion(0.7087079, 0.31102175, 0.2229551, 0.5926969)
-bones/6/rotation = Quaternion(0.2898464, -0.57047445, 0.51600975, -0.5694576)
-bones/7/rotation = Quaternion(0.7904945, 0.00017109512, -0.24612582, 0.56083924)
-bones/8/rotation = Quaternion(0.25002533, -0.11183549, -0.17502008, 0.9456999)
-bones/30/rotation = Quaternion(0.19307193, 0.6694653, -0.5489582, -0.4617189)
-bones/31/rotation = Quaternion(0.7046087, -0.00018310922, 0.21937715, 0.67483354)
-bones/32/rotation = Quaternion(-0.059302147, -0.065773204, 0.059378035, 0.99429953)
-bones/56/rotation = Quaternion(0.96235335, 0.14912249, -0.14736792, 0.1729778)
-bones/57/rotation = Quaternion(0.30716383, -0.00012207424, -3.0518564e-05, 0.95165664)
-bones/58/rotation = Quaternion(-0.68584055, -0.07410346, 0.107080534, 0.71600646)
-bones/61/rotation = Quaternion(0.9035287, -0.0892348, 0.27524757, 0.31608862)
-bones/62/rotation = Quaternion(0.26161072, 0.00012207398, 3.0518506e-05, 0.96517354)
-bones/63/rotation = Quaternion(-0.5124271, 0.10653067, -0.016795902, 0.85193175)
+bones/1/position = Vector3(0.020517714, 0.066489235, 0.8515625)
+bones/1/rotation = Quaternion(0.72818816, 0.303367, 0.23326413, 0.56859344)
+bones/6/rotation = Quaternion(0.29369345, -0.5147328, 0.65178406, -0.47325674)
+bones/7/rotation = Quaternion(0.8170759, 0.00015259556, -0.25440457, 0.5173638)
+bones/8/rotation = Quaternion(0.16279015, -0.008816504, -0.1156576, 0.9798189)
+bones/30/rotation = Quaternion(0.22136186, 0.6530765, -0.5583054, -0.4612864)
+bones/31/rotation = Quaternion(0.6695555, -0.00020393009, 0.20847042, 0.71290636)
+bones/32/rotation = Quaternion(-0.0397657, -0.15207233, 0.07019753, 0.9850711)
+bones/56/rotation = Quaternion(0.96767235, 0.14170144, -0.19401953, 0.07672956)
+bones/57/rotation = Quaternion(0.15681474, -0.00012207558, -3.0518895e-05, 0.9876281)
+bones/58/rotation = Quaternion(-0.649791, -0.067595646, 0.15254235, 0.7415749)
+bones/61/rotation = Quaternion(0.8925565, -0.10927126, 0.28312066, 0.33353466)
+bones/62/rotation = Quaternion(0.34582198, 0.00012207474, 3.0518677e-05, 0.93830025)
+bones/63/rotation = Quaternion(-0.59117824, 0.09916796, -0.03590206, 0.7996156)
 
 [node name="SimpleEnemy2" parent="ai_spawn_1" unique_id=1040258108 instance=ExtResource("13_ufluw")]
 transform = Transform3D(-0.03503754, 0, 0.999386, 0, 1, 0, -0.999386, 0, -0.03503754, -25.026077, 0.70310545, 2.5581217)
@@ -153,6 +154,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.863327, 46)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.959669, -5.398678)
 light_energy = 16.0
 omni_range = 434.152
+
+[node name="AmmoPickup" parent="." unique_id=117807640 instance=ExtResource("16_dilm7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.02007, 1.8855848, 0)
 
 [editable path="ai_spawn_1/SimpleEnemy3"]
 [editable path="ai_spawn_1/SimpleEnemy3/simple-enemy-model"]

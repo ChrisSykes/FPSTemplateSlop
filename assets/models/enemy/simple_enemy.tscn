@@ -16,8 +16,12 @@ albedo_color = Color(1, 0, 0, 1)
 material = SubResource("StandardMaterial3D_g4v7s")
 size = Vector3(1, 2, 1)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 0.2
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
-radius = 0.6582031
+radius = 0.38476563
+height = 1.5131836
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 radius = 10.0
@@ -115,15 +119,15 @@ initial_node_to_watch = NodePath("../StateChart")
 
 [node name="Skeleton3D" parent="simple-enemy-model/Skinned Mesh 0" parent_id_path=PackedInt32Array(178003865, 1512241098) index="0" unique_id=1016855715]
 bones/0/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
-bones/1/position = Vector3(0.035586625, 0.088191, 0.8512479)
-bones/1/rotation = Quaternion(0.71817285, 0.3073891, 0.2279543, 0.58118546)
+bones/1/position = Vector3(0.03555237, 0.08490262, 0.85135067)
+bones/1/rotation = Quaternion(0.7197043, 0.30678523, 0.22876461, 0.5792888)
 bones/2/rotation = Quaternion(-0.030518692, -0.0026551266, 0.009308202, 0.99948734)
 bones/3/rotation = Quaternion(-0.044983957, -0.063722186, 0.019745333, 0.9967578)
 bones/4/rotation = Quaternion(-0.06271576, -0.06338716, 0.014282713, 0.9959141)
 bones/5/rotation = Quaternion(-0.53080857, -0.2881558, -0.3146459, 0.73226124)
-bones/6/rotation = Quaternion(0.31624037, -0.5430444, 0.62253433, -0.4664182)
-bones/7/rotation = Quaternion(0.8225252, 0.00015258789, -0.25610787, 0.5078002)
-bones/8/rotation = Quaternion(0.16059366, -0.00013311394, -0.14203759, 0.9767472)
+bones/6/rotation = Quaternion(0.31448624, -0.5394116, 0.6282496, -0.46415094)
+bones/7/rotation = Quaternion(0.8223869, 0.0001525879, -0.25606024, 0.50804824)
+bones/8/rotation = Quaternion(0.15917669, 0.0020592425, -0.1388222, 0.9774389)
 bones/9/rotation = Quaternion(0.51857364, 0.55382264, -0.39741436, 0.5161626)
 bones/10/rotation = Quaternion(0.64611036, -0.03125109, -0.05063044, 0.7609215)
 bones/11/rotation = Quaternion(0.63287115, -0.097843714, -0.09228927, 0.7624851)
@@ -140,9 +144,9 @@ bones/25/rotation = Quaternion(0.43842164, 0.8656126, 0.21139818, -0.11752482)
 bones/26/rotation = Quaternion(0.72808105, 0.10632663, 0.05731383, 0.67476505)
 bones/27/rotation = Quaternion(0.32892856, 0.0636311, -0.10446487, 0.93639964)
 bones/29/rotation = Quaternion(-0.53080857, 0.28815582, 0.31464592, 0.73226124)
-bones/30/rotation = Quaternion(0.19882682, 0.67173725, -0.5342633, -0.47307485)
-bones/31/rotation = Quaternion(0.6747522, -0.00018311296, 0.21007197, 0.70751625)
-bones/32/rotation = Quaternion(-0.021304198, -0.10106607, 0.07484346, 0.99183184)
+bones/30/rotation = Quaternion(0.20104864, 0.6698944, -0.5362016, -0.4725556)
+bones/31/rotation = Quaternion(0.67387486, -0.00018310922, 0.20979808, 0.7084331)
+bones/32/rotation = Quaternion(-0.022428185, -0.1068896, 0.07461865, 0.9912132)
 bones/33/rotation = Quaternion(0.51857364, -0.55382264, 0.39741436, 0.5161626)
 bones/34/rotation = Quaternion(0.64611036, 0.03125109, 0.05063044, 0.7609215)
 bones/35/rotation = Quaternion(0.63287115, 0.097843714, 0.09228927, 0.7624851)
@@ -160,13 +164,13 @@ bones/50/rotation = Quaternion(0.72808105, -0.10632663, -0.05731383, 0.67476505)
 bones/51/rotation = Quaternion(0.32892856, -0.0636311, 0.10446487, 0.93639964)
 bones/53/rotation = Quaternion(0.33435637, -0.08334495, 0.016174598, 0.93861485)
 bones/54/rotation = Quaternion(-0.21686488, -0.079897575, 0.02865693, 0.97250444)
-bones/56/rotation = Quaternion(0.96915203, 0.14416341, -0.17747173, 0.09200639)
-bones/57/rotation = Quaternion(0.21041624, -0.00012207699, -3.0519248e-05, 0.97761196)
-bones/58/rotation = Quaternion(-0.67505586, -0.06820545, 0.13395703, 0.7222902)
+bones/56/rotation = Quaternion(0.9691649, 0.14321774, -0.17961347, 0.08914647)
+bones/57/rotation = Quaternion(0.20311767, -0.00012208219, -3.0520547e-05, 0.97915435)
+bones/58/rotation = Quaternion(-0.67243296, -0.0680091, 0.13618915, 0.724335)
 bones/59/rotation = Quaternion(0.0001220734, 0.97674096, -0.21442218, 0.00048829406)
-bones/61/rotation = Quaternion(0.8965479, -0.11078379, 0.2952724, 0.31103536)
-bones/62/rotation = Quaternion(0.31379926, 0.00012208178, 3.0520452e-05, 0.94948936)
-bones/63/rotation = Quaternion(-0.5673699, 0.09217127, -0.047417097, 0.8169134)
+bones/61/rotation = Quaternion(0.8956668, -0.11163474, 0.29478416, 0.31372127)
+bones/62/rotation = Quaternion(0.31809378, 0.00012208373, 3.0520936e-05, 0.9480593)
+bones/63/rotation = Quaternion(-0.57074106, 0.09248475, -0.046909068, 0.8145555)
 bones/64/rotation = Quaternion(-0.00012207366, 0.97674096, -0.2144222, -0.0004882942)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1204835259]
@@ -174,8 +178,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9489223, 0)
 visible = false
 mesh = SubResource("BoxMesh_g4v7s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1283393476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9571388, 0)
+[node name="HeadCollisionSimpleEnemy" type="CollisionShape3D" parent="." unique_id=1070096472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010670334, 1.624552, 0)
+shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="TorsoCollisionSimpleEnemy" type="CollisionShape3D" parent="." unique_id=1283393476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7137306, 0)
 shape = SubResource("CapsuleShape3D_yf5fn")
 
 [node name="StateChart" type="Node" parent="." unique_id=162355682]
