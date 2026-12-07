@@ -28,8 +28,11 @@
 [ext_resource type="Script" uid="uid://sqvqe0ih507h" path="res://assets/weapons/script/weapon_state_machine.gd" id="24_oal2v"]
 [ext_resource type="Script" uid="uid://xpyyu5l5pr18" path="res://assets/weapons/script/weapon_state.gd" id="25_fq3by"]
 [ext_resource type="Script" uid="uid://c74lmfvp25j0k" path="res://assets/weapons/script/states/weapon_idle_state.gd" id="25_ii78e"]
+[ext_resource type="PackedScene" uid="uid://b03vh6lk3i1ru" path="res://scenes/ai_state_chart_debugger.tscn" id="26_4e2q6"]
 [ext_resource type="Script" uid="uid://ctu1h88hlvvli" path="res://assets/weapons/script/states/weapon_firing_state.gd" id="26_ii78e"]
 [ext_resource type="Script" uid="uid://cddsoegmbvwl3" path="res://assets/weapons/script/states/weapon_empty_state.gd" id="27_rue81"]
+[ext_resource type="Script" uid="uid://b5e37whcbb60v" path="res://assets/weapons/script/states/reload_state.gd" id="32_ac7jt"]
+[ext_resource type="Script" uid="uid://c25kn5sldjy72" path="res://assets/weapons/script/states/melee_state.gd" id="33_4d3rl"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 
@@ -63,10 +66,10 @@ propagate_maximum_size = false
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 1540.0
-offset_top = 672.0
-offset_right = 1871.0
-offset_bottom = 1007.0
+offset_left = -800.0
+offset_top = 908.0
+offset_right = -442.0
+offset_bottom = 1036.0
 grow_horizontal = 1
 grow_vertical = 1
 accessibility_region = true
@@ -282,6 +285,13 @@ script = ExtResource("16_rgtnl")
 [node name="CrouchingState" type="Node" parent="StateMachine/PostrureState" unique_id=598562462]
 script = ExtResource("17_ggkdx")
 
+[node name="StateChartDebugger2" parent="." unique_id=791667453 instance=ExtResource("26_4e2q6")]
+offset_left = -867.0
+offset_top = 183.0
+offset_right = -2373.0
+offset_bottom = -542.0
+initial_node_to_watch = NodePath("../WeaponStateChart")
+
 [node name="WeaponStateChart" type="Node" parent="." unique_id=1132727810]
 script = ExtResource("4_2k8ub")
 metadata/_custom_type_script = "uid://couw105c3bde4"
@@ -302,6 +312,12 @@ metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 [node name="EmptyState" type="Node" parent="WeaponStateChart/Root" unique_id=364311121]
 script = ExtResource("7_nwn0c")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="MeleeState" type="Node" parent="WeaponStateChart/Root" unique_id=2061459559]
+script = ExtResource("7_nwn0c")
+
+[node name="ReloadState" type="Node" parent="WeaponStateChart/Root" unique_id=1876497787]
+script = ExtResource("7_nwn0c")
 
 [node name="OnIdle" type="Node" parent="WeaponStateChart/Root" unique_id=1327265394]
 script = ExtResource("8_y4pjd")
@@ -324,6 +340,18 @@ event = &"onEmpty"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
+[node name="OnMelee" type="Node" parent="WeaponStateChart/Root" unique_id=1438090918]
+script = ExtResource("8_y4pjd")
+to = NodePath("../MeleeState")
+event = &"onMelee"
+delay_in_seconds = "0.0"
+
+[node name="OnReload" type="Node" parent="WeaponStateChart/Root" unique_id=1288623935]
+script = ExtResource("8_y4pjd")
+to = NodePath("../ReloadState")
+event = &"onReload"
+delay_in_seconds = "0.0"
+
 [node name="WeaponStateMachine" type="Node" parent="." unique_id=1350676100 node_paths=PackedStringArray("weapon_controller")]
 unique_name_in_owner = true
 script = ExtResource("24_oal2v")
@@ -340,6 +368,12 @@ script = ExtResource("26_ii78e")
 
 [node name="EmptyState" type="Node" parent="WeaponStateMachine/WeaponState" unique_id=974411449]
 script = ExtResource("27_rue81")
+
+[node name="ReloadState" type="Node" parent="WeaponStateMachine/WeaponState" unique_id=346708610]
+script = ExtResource("32_ac7jt")
+
+[node name="MeleeState" type="Node" parent="WeaponStateMachine/WeaponState" unique_id=752206579]
+script = ExtResource("33_4d3rl")
 
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded" to="StateMachine/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded/Idle" to="StateMachine/MovementState/GroundedState/IdleState" method="_on_idle_state_physics_processing"]
@@ -358,3 +392,4 @@ script = ExtResource("27_rue81")
 [connection signal="state_processing" from="WeaponStateChart/Root/FiringState" to="WeaponStateMachine/WeaponState/FiringState" method="_on_firing_state_state_processing"]
 [connection signal="state_entered" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/WeaponState/EmptyState" method="_on_empty_state_state_entered"]
 [connection signal="state_processing" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/WeaponState/EmptyState" method="_on_empty_state_state_processing"]
+[connection signal="state_entered" from="WeaponStateChart/Root/ReloadState" to="WeaponStateMachine/WeaponState/ReloadState" method="_on_reload_state_state_entered"]

@@ -3,6 +3,9 @@ class_name WeaponManager extends Node
 @export var weapons: Dictionary[int, weaponData] = {}
 @export var player: PlayerController
 
+signal ammo_changed(current: int, max_value: int)
+signal weapon_changed(weapon_name: String)
+
 var current_slot: int = 1 
  
 func _ready() -> void:
@@ -29,25 +32,46 @@ func switch_to_slot(slot: int) -> void:
 	if weapon_data and weapon_data.unlocked: 
 		current_slot = slot
 		player.weapon_controller.switch_weapon(weapon_data)
+		weapon_changed.emit(weapon_data.weapon.weapon_name)
+		_emit_ammo()
 
-func use_ammo(slot: int, amount: int = 1) -> void: 
+func use_ammo(slot: int, amount: int = 1) -> void:
 	if slot in weapons:
-		weapons[slot].ammo = max(0, weapons[slot].ammo - amount)		
-		print("Fired ", weapons[slot].weapon.weapon_name, "! Ammo: ", weapons[slot].ammo)
-		
+		weapons[slot].ammo = max(0, weapons[slot].ammo - amount)
+		if slot == current_slot:
+			_emit_ammo()
+
+func add_ammo(slot: int, amount: int) -> void:   # for pickups and reload
+	if slot in weapons:
+		var max_ammo: int = weapons[slot].weapon.max_ammo
+		weapons[slot].ammo = min(max_ammo, weapons[slot].ammo + amount)
+		if slot == current_slot:
+			_emit_ammo()
+			
 func get_current_ammo() -> int:
 	return weapons[current_slot].ammo
+	
+func get_current_max_ammo() -> int:
+	return weapons[current_slot].weapon.max_ammo
 
 func initialize_starting_weapon() -> void: 
 	for slot in range(1, 10):
 		if weapons.has(slot) and weapons[slot].unlocked:
 			switch_to_slot(slot)
 			return 
+			
+func refill_ammo(slot: int) -> void:
+	if slot in weapons:
+		weapons[slot].ammo = weapons[slot].weapon.max_ammo
+		if slot == current_slot:
+			_emit_ammo()
 
 func unlock_weapon(slot: int, weapon: Weapon) -> void:
 	weapons[slot].weapon = weapon
 	weapons[slot].unlocked = true
 	weapons[slot].ammo = weapon.max_ammo
+	if slot == current_slot:
+		_emit_ammo()
 	
-#func fire_selector (is_automatic: bool, weapon: Weapon):
-	#pass 
+func _emit_ammo() -> void:
+	ammo_changed.emit(get_current_ammo(), get_current_max_ammo())

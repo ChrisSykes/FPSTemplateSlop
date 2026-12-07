@@ -6,7 +6,7 @@ func _on_firing_state_state_entered() -> void:
 		return
 	#fire immediately on state entry
 	weapon_controller.fire_weapon()
-	
+#	var weapon_data = Managers.weapon_manager.weapons[weapon_slot]
 	
 func _on_firing_state_state_processing(delta: float) -> void:
 	if not weapon_controller:

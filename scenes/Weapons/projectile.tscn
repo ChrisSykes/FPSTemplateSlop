@@ -5,12 +5,12 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
 albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
-emission = Color(1, 0, 0, 1)
+emission = Color(1, 1, 0, 1)
 emission_energy_multiplier = 15.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_yf5fn")
-radius = 0.1
+radius = 0.01
 height = 0.5
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uesng"]

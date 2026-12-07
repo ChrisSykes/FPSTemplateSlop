@@ -88,7 +88,6 @@ func can_fire () -> bool:
 func fire_weapon() -> void: 
 	if can_fire(): 
 		Managers.weapon_manager.use_ammo(Managers.weapon_manager.current_slot)
-		_play_sound(current_weapon.fire_sound)
 		_play_weapon_animation(current_weapon.fire_animation)
 
 		#fire cooldown
@@ -99,44 +98,29 @@ func fire_weapon() -> void:
 			_perform_hitscan()
 		else: 
 			_spawn_projectile()
-	#elif not has_ammo():
-		#_play_sound(current_weapon.empty_sound)
+	elif not has_ammo():
+		_play_sound(current_weapon.empty_sound)
 
-func _perform_hitscan() -> void: 
-	if not camera: 
+func _perform_hitscan() -> void:
+	if not camera:
 		print("No Camera assigned")
 		return
-	
+
 	var space_state = camera.get_world_3d().direct_space_state
 	var from = camera.global_position
-	var accuracy_spread = (100 - current_weapon.accuracy) / 1000.0
-	
+
+	var pellet_spread := 0.0
+	if current_weapon.pellet_count > 1:
+		pellet_spread = current_weapon.spread_angle
+
 	for i in current_weapon.pellet_count:
+		var direction = _get_spread_direction(pellet_spread)
+		var to = from + direction * current_weapon.range
 
-		var forward = -camera.global_transform.basis.z
-
-		#add rng accuracy
-		var accuracy_x = randf_range(-accuracy_spread, accuracy_spread)
-		var accuracy_y = randf_range(-accuracy_spread, accuracy_spread)
-		var direction = forward + Vector3(accuracy_x, accuracy_y, 0) * camera.global_transform.basis
-		
-		if current_weapon.pellet_count > 1:
-			var spread_x = randf_range(-current_weapon.spread_angle, current_weapon.spread_angle)
-			var spread_y = randf_range(-current_weapon.spread_angle, current_weapon.spread_angle)
-			direction += Vector3(spread_x, spread_y, 0) * camera.global_transform.basis
-			
-			
-		var to = from + direction * current_weapon.range	
 		var query = PhysicsRayQueryParameters3D.create(from, to)
 		query.collide_with_areas = true
-		var result = space_state.intersect_ray(query)	
-		if result: 
-			print("RAY HIT: ", result.collider.name, 
-			" | class: ", result.collider.get_class(), 
-			" | is Hitbox: ", 
-			result.collider is Hitbox
-			)
-			#print("Hit: ", result.collider.name, " at ", result.position)
+		var result = space_state.intersect_ray(query)
+		if result:
 			_spawn_impact_marker(result.position)
 			_apply_damage_to_target(result.collider)
 			
@@ -152,58 +136,56 @@ func _apply_hitscan_damage(collider: Object) -> void:
 				# crosshair.show_hit_marker()
 	else:
 		_apply_damage_to_target(collider) 
-# old marker with mesh box 
-#func _spawn_impact_marker(position: Vector3):
-	#var marker = MeshInstance3D.new()
-	#var box = BoxMesh.new()
-	#box.size = Vector3(0.1, 0.1, 0.1)
-	#marker.mesh = box
-	#
-	#var material = StandardMaterial3D.new()
-	#material.albedo_color = Color.RED
-	#marker.set_surface_override_material(0, material)
-	#
-	#get_tree().current_scene.add_child(marker)
-	#marker.global_position = position
-	#
-	#get_tree().create_timer(2.0).timeout.connect(marker.queue_free)
 
 func _spawn_impact_marker(position: Vector3):	
 	
 	var bullet_hole : Decal = bullet_hole_scene.instantiate()
 	get_tree().current_scene.add_child(bullet_hole)
-	bullet_hole.global_position = position
-	
+	bullet_hole.global_position = position	
 	get_tree().create_timer(2.0).timeout.connect(bullet_hole.queue_free)
 
-func _spawn_projectile() -> void: 
-	if not current_weapon.projectile_scene: 
-		print("No Projectile Secene Assigned!")
+func _spawn_projectile() -> void:
+	if not current_weapon.projectile_scene:
+		print("No Projectile Scene Assigned!")
 		return
-	
-	if not camera: 
+
+	if not camera:
 		print("No Camera Assigned!")
 		return
-		
-	var projectile = current_weapon.projectile_scene.instantiate() as Projectile
-	get_tree().current_scene.add_child(projectile)
+
+	var pellet_spread := 0.0
+	if current_weapon.pellet_count > 1:
+		pellet_spread = current_weapon.spread_angle
+
+	for i in current_weapon.pellet_count:
+		var projectile = current_weapon.projectile_scene.instantiate() as Projectile
+		get_tree().current_scene.add_child(projectile)
+
+		projectile.global_position = camera.global_position
+
+		var direction = _get_spread_direction(pellet_spread)
+		var velocity = direction * current_weapon.projectile_speed
+
+		#face the actual travel direction not the camera forward
+		projectile.look_at(projectile.global_position + direction, Vector3.UP)
+		projectile.setup(velocity, current_weapon.damage)
 	
-	#where projectile spawn
-	projectile.global_position = camera.global_position
-	
-	var accuracy_spread = (100 - current_weapon.accuracy) / 1000.0
-	# Calculate dir and velo
-	var forward = -camera.global_transform.basis.z
-	
-	#add rng accuracy
-	var accuracy_x = randf_range(-accuracy_spread, accuracy_spread)
-	var accuracy_y = randf_range(-accuracy_spread, accuracy_spread)
-	var direction = forward + Vector3(accuracy_x, accuracy_y, 0) * camera.global_transform.basis
-	
-	var velocity = direction * current_weapon.projectile_speed
-	projectile.look_at(projectile.global_position + forward, Vector3.UP)
-	
-	projectile.setup(velocity, current_weapon.damage)
+func _get_spread_direction(pellet_spread: float = 0.0) -> Vector3:
+	var basis = camera.global_transform.basis
+	var forward = -basis.z
+
+	var accuracy_spread = (100.0 - current_weapon.accuracy) / 1000.0
+	var total_spread_x = randf_range(-accuracy_spread, accuracy_spread)
+	var total_spread_y = randf_range(-accuracy_spread, accuracy_spread)
+
+	# Extra per-pellet spread (shotguns)
+	if pellet_spread > 0.0:
+		total_spread_x += randf_range(-pellet_spread, pellet_spread)
+		total_spread_y += randf_range(-pellet_spread, pellet_spread)
+
+	# basis.x = camera right, basis.y = camera up
+	var direction = forward + basis.x * total_spread_x + basis.y * total_spread_y
+	return direction.normalized()
 
 func switch_weapon(weapon_data: weaponData) -> void: 
 	current_weapon = weapon_data.weapon
@@ -226,7 +208,6 @@ func _apply_damage_to_target(target: Object) -> void:
 		var zone = target.take_hit(current_weapon.damage, owner)
 		_on_hit_zone(zone)
 		return
-
 	# Anything else with a health component (props, turrets, etc.)
 	var health_component = target.get_node_or_null("HealthComponent")
 	if health_component and health_component.has_method("take_damage"):
@@ -242,14 +223,6 @@ func _on_hit_zone(zone: Hitbox.Zone) -> void:
 			print("TORSO!")
 			# crosshair.show_hit_marker()
 			pass
-#old way: 	
-#func _apply_damage_to_target(target: Node3D) -> void: 
-	#var health_component = target.get_node_or_null("HealthComponent")
-	#
-	#if health_component and health_component.has_method("take_damage"):
-		#
-		#health_component.take_damage(current_weapon.damage, owner)
-		
 
 func _update_idle_sway(delta: float) -> Vector3:  
 	if not current_weapon_model:
