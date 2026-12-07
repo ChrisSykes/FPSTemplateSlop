@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bshwg3bfjps4w"]
 
 [ext_resource type="Script" uid="uid://dvtiatfbwsjm5" path="res://assets/weapons/script/weapons.gd" id="1_580d7"]
-[ext_resource type="AudioStream" uid="uid://cbgw0gibjs5by" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/fire.wav" id="1_cvilb"]
+[ext_resource type="AudioStream" uid="uid://chg3lv24e4rkb" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/fire.wav" id="1_cvilb"]
 [ext_resource type="PackedScene" uid="uid://brmkni2mgo7th" path="res://scenes/Weapons/projectile.tscn" id="1_pk8vl"]
 [ext_resource type="AudioStream" uid="uid://cedmex5y0axkm" path="res://addons/godot-fps-hands/fps-ak/reasources/sounds/dryfire.wav" id="1_q7sof"]
 [ext_resource type="PackedScene" uid="uid://gwvboi3tch0d" path="res://addons/godot-fps-hands/fps-c19/fps-c19.tscn" id="2_wt4ci"]
-[ext_resource type="AudioStream" uid="uid://cqx0vurf5ekxv" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/switch.wav" id="4_8xdnm"]
-[ext_resource type="AudioStream" uid="uid://c5b43j023f8pw" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/reload.wav" id="4_kqrjt"]
+[ext_resource type="AudioStream" uid="uid://cqf8e88pr7dlx" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/switch.wav" id="4_8xdnm"]
+[ext_resource type="AudioStream" uid="uid://cfolhqxifbqly" path="res://addons/godot-fps-hands/fps-c19/resources/sounds/reload.wav" id="4_kqrjt"]
 
 [resource]
 script = ExtResource("1_580d7")
-max_ammo = 50
-fire_rate = 10.0
+fire_rate = 3.333
+is_automatic = true
+range = 100.0
 is_hitscan = false
 weapon_model = ExtResource("2_wt4ci")
 projectile_scene = ExtResource("1_pk8vl")

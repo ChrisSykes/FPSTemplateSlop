@@ -21,7 +21,7 @@ func take_damage(amount : float, source: Node3D = null) -> void:
 	var actual_damage = max(0.0, amount)
 	current_health = max(0.0, current_health - actual_damage)
 	
-	damage_taken.emit(actual_damage, source)	
+	damage_taken.emit(actual_damage, source)
 	health_changed.emit(current_health, max_health)
 	
 	print(get_parent().name, " took ", actual_damage, " damage. Health: ", current_health, "/", max_health)

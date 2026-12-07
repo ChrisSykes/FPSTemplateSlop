@@ -12,6 +12,9 @@ size = Vector3(0.25, 0.25, 0.25)
 
 [node name="WeaponPickup" unique_id=959797598 instance=ExtResource("1_urris")]
 script = ExtResource("2_6c8sy")
+weapon_slot = 0
+weapon_resource = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=759259365]
+visible = false
 mesh = SubResource("BoxMesh_g4v7s")

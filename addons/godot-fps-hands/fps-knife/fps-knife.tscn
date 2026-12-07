@@ -23,7 +23,7 @@ animation = &"Animations/fire"
 animation = &"Animations/fire"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_g4v7s"]
-graph_offset = Vector2(-572.9774, -111.54216)
+graph_offset = Vector2(0, -217)
 nodes/output/position = Vector2(500, 80)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_fp0g7")
 nodes/Animation/position = Vector2(-440, -40)
@@ -36,35 +36,36 @@ nodes/Animation/position = Vector2(-440, -40)
 transform = Transform3D(-0.015, 1.3113416e-09, 5.7320566e-17, 0, -6.556708e-10, 0.015, 1.3113416e-09, 0.015, 6.556708e-10, 0, 0, 0)
 
 [node name="Skeleton3D" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="0" unique_id=405724343]
-bones/2/rotation = Quaternion(-0.60984355, 0.6993456, 0.37262985, 0.0123931095)
+bones/2/rotation = Quaternion(-0.6100253, 0.6990787, 0.3728246, 0.012647216)
 bones/3/rotation = Quaternion(0.23855007, 0.47556084, -0.40966925, 0.74101746)
 bones/4/rotation = Quaternion(-0.104496434, -0.050538898, 0.023842555, 0.9929541)
-bones/6/rotation = Quaternion(0.021043593, -0.23656748, -0.07749215, 0.9682913)
+bones/6/rotation = Quaternion(0.021043595, -0.23656748, -0.07749215, 0.9682913)
 bones/7/rotation = Quaternion(0.02386808, -0.14013508, -0.049728103, 0.9885948)
 bones/9/rotation = Quaternion(0.06638204, -0.18015888, 0.38398683, 0.90315574)
 bones/10/rotation = Quaternion(-0.0099074785, -0.064878955, -0.006004974, 0.9978259)
-bones/14/rotation = Quaternion(0.022278978, -0.19479023, 0.0044256654, 0.9805819)
+bones/14/rotation = Quaternion(0.022278978, -0.19479024, 0.0044256654, 0.9805819)
 bones/26/rotation = Quaternion(0.68640447, 0.5965168, 0.3776909, 0.17425945)
 bones/27/rotation = Quaternion(0.3990984, -0.37424597, 0.12711073, 0.8273473)
 bones/28/rotation = Quaternion(0.09140236, 0.0012252867, 0.010743777, 0.9957554)
-bones/29/rotation = Quaternion(0.19129047, -0.14885435, 0.40021136, 0.883788)
+bones/29/rotation = Quaternion(0.19129047, -0.14885435, 0.4002114, 0.883788)
+bones/33/rotation = Quaternion(0.13788556, 0.4798607, -0.37880102, 0.7792503)
 bones/34/rotation = Quaternion(-0.0027879192, 0.56518, -0.030858219, 0.8243856)
 bones/35/rotation = Quaternion(0.0031676043, 0.28689083, -0.017913273, 0.95779055)
-bones/37/rotation = Quaternion(0.13942045, 0.5348574, -0.4618178, 0.6936958)
-bones/38/rotation = Quaternion(-0.028243072, 0.516979, 0.0024820813, 0.8555285)
+bones/37/rotation = Quaternion(0.13942046, 0.53485733, -0.46181783, 0.6936958)
+bones/38/rotation = Quaternion(-0.028243074, 0.516979, 0.0024820815, 0.8555285)
 bones/39/rotation = Quaternion(-0.011709021, 0.38261423, -0.0013530886, 0.923833)
-bones/42/rotation = Quaternion(0.04309011, -0.8055482, -0.12292659, 0.57803494)
+bones/42/rotation = Quaternion(0.043090098, -0.8055482, -0.12292659, 0.57803494)
 bones/43/rotation = Quaternion(0.025798112, 0.5558589, -0.007461128, 0.83084273)
 bones/46/rotation = Quaternion(0.051937774, -0.80534923, -0.07507832, 0.5857289)
 
 [node name="L_wrist_Goal" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="2" unique_id=1376176725]
-transform = Transform3D(0.6548712, -0.7485063, 0.10431588, -0.70921946, -0.65635747, -0.25729823, 0.26105788, 0.09451435, -0.960685, 19.241127, -0.7139081, 9.649223)
+transform = Transform3D(0.6548712, -0.74850637, 0.10431588, -0.70921946, -0.6563575, -0.25729823, 0.26105788, 0.09451436, -0.960685, 19.241127, -0.7139081, 9.649223)
 
 [node name="R_wrist_Goal" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(14956914) index="3" unique_id=775162178]
-transform = Transform3D(0.48335508, 0.78909695, -0.37906975, 0.81486183, -0.5638064, -0.13462001, -0.31995022, -0.24382018, -0.9155237, -18.974512, 5.636867, 11.983067)
+transform = Transform3D(0.48335505, 0.78909695, -0.37906975, 0.8148618, -0.5638064, -0.13462001, -0.3199502, -0.24382018, -0.9155237, -18.974512, 5.636867, 11.983067)
 
 [node name="knife" parent="Sketchfab_model/7a7f217d83324eff8a87cab13cb66fbd_fbx/Object_2/RootNode/Object_4/R_wrist_Goal" index="0" unique_id=1257765144]
-transform = Transform3D(-0.60702777, 0.78572947, -0.11893832, 0.78793454, 0.5756358, -0.21863721, -0.10332453, -0.22643459, -0.96853024, -1.6690712, -0.31901154, -8.565339)
+transform = Transform3D(-0.60702777, 0.78572947, -0.11893829, 0.78793454, 0.5756358, -0.21863715, -0.10332453, -0.22643459, -0.96853, -1.6690712, -0.31901154, -8.565339)
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1845110419]
 libraries/Animations = SubResource("AnimationLibrary_s5yhy")
