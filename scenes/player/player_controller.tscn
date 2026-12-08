@@ -42,6 +42,14 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
+radius = 0.066
+height = 0.542
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 0.06
+height = 0.1
+
 [node name="PlayerController" type="CharacterBody3D" unique_id=357868362 node_paths=PackedStringArray("camera", "camera_effects", "weapon_controller", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "step_handler") groups=["player"]]
 collision_layer = 2
 collision_mask = 7
@@ -89,6 +97,21 @@ shape = SubResource("SphereShape3D_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("SphereShape3D_yf5fn")
 target_position = Vector3(0, 0.5, 0)
+
+[node name="kok" type="Node3D" parent="." unique_id=2118374039]
+transform = Transform3D(0.0030605122, 0, 0.99999535, 0, 1, 0, -0.99999535, 0, 0.0030605122, 0, -0.50223887, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="kok" unique_id=865769349]
+transform = Transform3D(0.4780888, 0.8783115, 0, -0.8783115, 0.4780888, 0, 0, 0, 1, 0.6790849, -0.070421696, 0)
+mesh = SubResource("CapsuleMesh_yf5fn")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="kok" unique_id=144549391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5187417, -0.25825572, -0.09192562)
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="kok" unique_id=1869372337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5187417, -0.25825572, 0.051680148)
+mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="CameraController" type="Node3D" parent="." unique_id=1686588137 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

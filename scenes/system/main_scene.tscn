@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://b50o2cj82ypdd" path="res://assets/scripts/system/respawn_spot.gd" id="8_0qtr7"]
 [ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="11_tyrqu"]
 [ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_0qtr7"]
+[ext_resource type="PackedScene" uid="uid://cncvqrpt2pkre" path="res://destructible_box.tscn" id="13_m6y63"]
 [ext_resource type="PackedScene" uid="uid://dp1h5dgdho4m7" path="res://assets/models/enemy/simple_enemy.tscn" id="13_ufluw"]
 [ext_resource type="PackedScene" uid="uid://dsu1ev6ccyosx" path="res://addons/godot-fps-hands/fps-c19/resources/fps_pistol_animated.glb" id="14_ej42f"]
 [ext_resource type="PackedScene" uid="uid://c0yh0wo0rc3le" path="res://scenes/enemy/box_target_template.tscn" id="15_ftai4"]
@@ -47,6 +48,14 @@ script = ExtResource("1_tyrqu")
 script = ExtResource("1_ej42f")
 
 [node name="UserInterface" parent="Managers/GUIManager" unique_id=1020789444 instance=ExtResource("4_bvk2m")]
+
+[node name="CrosshairDraw" parent="Managers/GUIManager/UserInterface/Reticle" parent_id_path=PackedInt32Array(1020789444, 1500590408) index="0" unique_id=1063525492]
+hit_color = null
+headshot_color = null
+hit_marker_length = null
+hit_marker_gap = null
+hit_marker_thickness = null
+hit_marker_duration = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1370632528]
 layer = 2
@@ -111,6 +120,13 @@ transform = Transform3D(-0.79921633, 0, 0.60104346, 0, 1, 0, -0.60104346, 0, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.370801, 1.6480122, 2.4957523)
 script = ExtResource("8_0qtr7")
 metadata/_custom_type_script = "uid://b50o2cj82ypdd"
+
+[node name="Destructible_box" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1641466202 groups=["enemy"] instance=ExtResource("13_m6y63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.027891636)
+collision_layer = 1
+
+[node name="HealthComponent" parent="Managers/RespawnManger/AmmoRespawnSpot/Destructible_box" index="0" unique_id=1433812669]
+max_health = 10.0
 
 [node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("11_tyrqu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8217387)
@@ -200,6 +216,7 @@ light_energy = 16.0
 omni_range = 434.152
 
 [editable path="Managers/GUIManager/UserInterface"]
+[editable path="Managers/RespawnManger/AmmoRespawnSpot/Destructible_box"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup/Sketchfab_Scene"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2"]
