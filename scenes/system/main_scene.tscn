@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://diwv71kivk8vb"]
 
 [ext_resource type="Script" uid="uid://bbm6se4s7qffh" path="res://assets/scripts/ui/gui_manager.gd" id="1_ej42f"]
-[ext_resource type="Script" uid="uid://c7fp1c45oix34" path="res://assets/scripts/main_scene.gd" id="1_f0yxw"]
 [ext_resource type="Script" uid="uid://brp4n05hekeu5" path="res://assets/scripts/system/game_manager.gd" id="1_mgb3u"]
 [ext_resource type="PackedScene" uid="uid://dy1y36piaxfr3" path="res://prototype_level.tscn" id="1_rtgv3"]
+[ext_resource type="Script" uid="uid://c7fp1c45oix34" path="res://assets/scripts/main_scene.gd" id="1_tyrqu"]
 [ext_resource type="Script" uid="uid://d3sy3vlgijuoa" path="res://assets/scripts/system/weapon_manager.gd" id="2_i0w0i"]
 [ext_resource type="PackedScene" uid="uid://c4g0s565c0uc5" path="res://scenes/player/player_controller.tscn" id="3_qoi2i"]
 [ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="3_w0y2p"]
@@ -13,15 +13,13 @@
 [ext_resource type="Resource" uid="uid://cyl5otpusvfru" path="res://assets/weapons/resources/knife_data.tres" id="6_tpgha"]
 [ext_resource type="Script" uid="uid://ccg2f2vf4ww12" path="res://assets/scripts/system/respawn_manger.gd" id="7_tyrqu"]
 [ext_resource type="Script" uid="uid://b50o2cj82ypdd" path="res://assets/scripts/system/respawn_spot.gd" id="8_0qtr7"]
-[ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="10_tpgha"]
-[ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="11_u4ui1"]
-[ext_resource type="PackedScene" uid="uid://cncvqrpt2pkre" path="res://destructible_box.tscn" id="12_7r8fc"]
-[ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_eel2d"]
+[ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="11_tyrqu"]
+[ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_0qtr7"]
 [ext_resource type="PackedScene" uid="uid://dp1h5dgdho4m7" path="res://assets/models/enemy/simple_enemy.tscn" id="13_ufluw"]
-[ext_resource type="PackedScene" uid="uid://gwvboi3tch0d" path="res://addons/godot-fps-hands/fps-c19/fps-c19.tscn" id="14_ntw5w"]
+[ext_resource type="PackedScene" uid="uid://dsu1ev6ccyosx" path="res://addons/godot-fps-hands/fps-c19/resources/fps_pistol_animated.glb" id="14_ej42f"]
 [ext_resource type="PackedScene" uid="uid://c0yh0wo0rc3le" path="res://scenes/enemy/box_target_template.tscn" id="15_ftai4"]
-[ext_resource type="PackedScene" uid="uid://dgdx283tqg73" path="res://scenes/environment/pickups/ammo_pickup.tscn" id="16_dilm7"]
-[ext_resource type="PackedScene" uid="uid://f3wbdts18wdb" path="res://addons/godot-fps-hands/fps-sawnoff/fps-sawnoff.tscn" id="17_m6y63"]
+[ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="15_ntw5w"]
+[ext_resource type="PackedScene" uid="uid://baaavwnfq5t2u" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sawnoff_animated.glb" id="16_m6y63"]
 [ext_resource type="PackedScene" uid="uid://y5dx0cawdcr7" path="res://scenes/box_template.tscn" id="20_501xk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
@@ -41,44 +39,41 @@ geometry_source_geometry_mode = 1
 geometry_source_group_name = &"geometry"
 
 [node name="MainScene" type="Node" unique_id=1894255368]
-script = ExtResource("1_f0yxw")
+script = ExtResource("1_tyrqu")
 
 [node name="Managers" type="Node" parent="." unique_id=136840592]
 
 [node name="GUIManager" type="Node" parent="Managers" unique_id=238243600]
 script = ExtResource("1_ej42f")
 
+[node name="UserInterface" parent="Managers/GUIManager" unique_id=1020789444 instance=ExtResource("4_bvk2m")]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1370632528]
 layer = 2
 
+[node name="AmmoLabel" type="Label" parent="Managers/GUIManager/CanvasLayer" unique_id=2013603665]
+offset_left = 1589.0
+offset_top = 942.0
+offset_right = 1822.0
+offset_bottom = 1041.0
+theme_override_font_sizes/font_size = 50
+text = "HOLDER"
+
 [node name="HPBar" type="ProgressBar" parent="Managers/GUIManager/CanvasLayer" unique_id=847646593]
 unique_name_in_owner = true
-offset_left = 102.0
-offset_top = 969.0
-offset_right = 417.0
-offset_bottom = 1016.0
+offset_left = 792.0
+offset_top = 934.0
+offset_right = 1107.0
+offset_bottom = 981.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 
-[node name="HPLabel" type="Label" parent="Managers/GUIManager/CanvasLayer/HPBar" unique_id=1583272578]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="AmmoBar" type="ProgressBar" parent="Managers/GUIManager/CanvasLayer" unique_id=784140655]
-unique_name_in_owner = true
-offset_left = 1495.0
-offset_top = 953.0
-offset_right = 1815.0
-offset_bottom = 1000.0
-show_percentage = false
-
-[node name="AmmoLabel" type="Label" parent="Managers/GUIManager/CanvasLayer/AmmoBar" unique_id=2013603665]
-layout_mode = 0
-offset_left = 44.0
-offset_top = -87.0
-offset_right = 216.0
-offset_bottom = -14.0
+[node name="HPLabel" type="Label" parent="Managers/GUIManager/CanvasLayer" unique_id=1583272578]
+offset_left = 850.0
+offset_top = 984.0
+offset_right = 1052.0
+offset_bottom = 1053.0
 theme_override_font_sizes/font_size = 50
+text = "HOLDER"
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=346189392]
 script = ExtResource("1_mgb3u")
@@ -113,55 +108,37 @@ transform = Transform3D(-0.82044417, 0, -0.5717267, 0, 1, 0, 0.5717267, 0, -0.82
 transform = Transform3D(-0.79921633, 0, 0.60104346, 0, 1, 0, -0.60104346, 0, -0.79921633, 6.6306944, 0, -3.744625)
 
 [node name="AmmoRespawnSpot" type="Marker3D" parent="Managers/RespawnManger" unique_id=1101004654]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.838249, 0.7468691, 12.462084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.370801, 1.6480122, 2.4957523)
 script = ExtResource("8_0qtr7")
 metadata/_custom_type_script = "uid://b50o2cj82ypdd"
 
-[node name="WeaponPickup4" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=952474543 instance=ExtResource("10_tpgha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5634661, 0.6329727, -15.751225)
+[node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("11_tyrqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8217387)
 weapon_slot = 2
-weapon_resource = ExtResource("12_eel2d")
+weapon_resource = ExtResource("12_0qtr7")
 
-[node name="fps-c19" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup4" unique_id=338461264 instance=ExtResource("14_ntw5w")]
-
-[node name="Skeleton3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup4/fps-c19/Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(338461264, 1427187123) index="0" unique_id=615164304]
+[node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup" index="1" unique_id=759259365]
 visible = false
 
-[node name="AmmoPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=117807640 instance=ExtResource("16_dilm7")]
-transform = Transform3D(1, 0, 0, 0, 0.04417464, 0.9990238, 0, -0.9990238, 0.04417464, -1.1834736, 0.43081617, -12.213577)
-collision_layer = 0
-collision_mask = 2
-weapon_slot = 2
+[node name="Sketchfab_Scene" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup" unique_id=1131171501 instance=ExtResource("14_ej42f")]
+transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0, -0.2574129)
 
-[node name="WeaponPickup2" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=808737480 instance=ExtResource("10_tpgha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.604599, 0.6650889, -13.916513)
-weapon_slot = 3
-weapon_resource = ExtResource("11_u4ui1")
-rotation_speed = 0.01
-float_height = 0.5
-
-[node name="fps-sawnoff" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2" unique_id=2073857646 instance=ExtResource("17_m6y63")]
-
-[node name="Skeleton3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/fps-sawnoff/Sketchfab_model/bd36959eb9f54254adda1d24204cd512_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(2073857646, 731272163) index="0" unique_id=1052622381]
+[node name="Skeleton3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup/Sketchfab_Scene/Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1131171501, 486802500) index="0" unique_id=33385703]
 visible = false
 
-[node name="WeaponPickup3" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1816005096 instance=ExtResource("10_tpgha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.241908, 1.8720679, -17.425179)
+[node name="WeaponPickup2" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1703588363 instance=ExtResource("11_tyrqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1634207, 0, -4.271194)
 weapon_slot = 3
-weapon_resource = ExtResource("11_u4ui1")
+weapon_resource = ExtResource("15_ntw5w")
 
-[node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("10_tpgha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.783197)
-weapon_slot = 2
-weapon_resource = ExtResource("12_eel2d")
+[node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2" index="1" unique_id=759259365]
+visible = false
 
-[node name="Destructible_box" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1641466202 instance=ExtResource("12_7r8fc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9519558, 0, -24.749199)
+[node name="Sketchfab_Scene" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2" unique_id=1416844593 instance=ExtResource("16_m6y63")]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
 
-[node name="AmmoPickup2" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1787104153 instance=ExtResource("16_dilm7")]
-transform = Transform3D(-0.0049042944, 0, 0.99998796, 0, 1, 0, -0.99998796, 0, -0.0049042944, -1.1935215, 0.59163976, -10.451716)
-collision_mask = 3
-weapon_slot = 3
+[node name="Skeleton3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/Sketchfab_Scene/Sketchfab_model/bd36959eb9f54254adda1d24204cd512_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1416844593, 301818357) index="0" unique_id=1587441720]
+visible = false
 
 [node name="CurrentLevel" type="Node3D" parent="." unique_id=581324948]
 
@@ -175,8 +152,6 @@ environment = SubResource("Environment_g4v7s")
 
 [node name="PlayerController" parent="." unique_id=357868362 instance=ExtResource("3_qoi2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
-
-[node name="UserInterface" parent="." unique_id=1020789444 instance=ExtResource("4_bvk2m")]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=683949472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1178045, 0)
@@ -224,5 +199,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.959669, -5.398678)
 light_energy = 16.0
 omni_range = 434.152
 
-[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup4/fps-c19"]
-[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/fps-sawnoff"]
+[editable path="Managers/GUIManager/UserInterface"]
+[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup"]
+[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup/Sketchfab_Scene"]
+[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2"]
+[editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/Sketchfab_Scene"]

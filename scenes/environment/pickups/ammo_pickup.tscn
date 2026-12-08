@@ -1,19 +1,20 @@
 [gd_scene format=3 uid="uid://dgdx283tqg73"]
 
 [ext_resource type="Script" uid="uid://c6rrjk4vm0e3g" path="res://assets/scripts/envirement/pickups/ammo_pickup.gd" id="1_e701s"]
-[ext_resource type="PackedScene" uid="uid://cmkl34spp84ig" path="res://assets/objects/ammo_pack_mech_white_federal.tscn" id="2_bp42o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ntw5w"]
 size = Vector3(0.40942383, 0.203125, 0.09088135)
 
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.40942383, 0.203125, 0.09088135)
+
 [node name="AmmoPickup" type="Area3D" unique_id=117807640]
 script = ExtResource("1_e701s")
-rotation_speed = 0.0
-float_height = 0.0
 metadata/_custom_type_script = "uid://bk36q2up7w6x0"
 
-[node name="ammo_pack_mech_white_federal" parent="." unique_id=306759747 instance=ExtResource("2_bp42o")]
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1794068308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07897949, -0.08642578, 0.052337646)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067682043, -0.0008422211, -0.0046034306)
 shape = SubResource("BoxShape3D_ntw5w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=231005755]
+mesh = SubResource("BoxMesh_g4v7s")

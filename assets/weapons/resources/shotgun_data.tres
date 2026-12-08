@@ -7,4 +7,5 @@
 script = ExtResource("1_pko2c")
 weapon = ExtResource("2_m6d6y")
 ammo = 12
+reserve_ammo = 100
 metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"

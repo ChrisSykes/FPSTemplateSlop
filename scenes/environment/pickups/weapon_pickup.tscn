@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bvjm5wtwvt5e5" path="res://scenes/environment/pickups/base_pickup.tscn" id="1_urris"]
 [ext_resource type="Script" uid="uid://bnob4ko12bvqm" path="res://assets/scripts/envirement/pickups/weapon_pickup.gd" id="2_6c8sy"]
+[ext_resource type="Resource" uid="uid://chgcwep8sq53" path="res://assets/weapons/resources/knife.tres" id="3_eisos"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
 albedo_color = Color(1, 0, 1, 1)
@@ -12,9 +13,9 @@ size = Vector3(0.25, 0.25, 0.25)
 
 [node name="WeaponPickup" unique_id=959797598 instance=ExtResource("1_urris")]
 script = ExtResource("2_6c8sy")
-weapon_slot = 0
-weapon_resource = null
+weapon_slot = 1
+weapon_resource = ExtResource("3_eisos")
+ammo_amount = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=759259365]
-visible = false
 mesh = SubResource("BoxMesh_g4v7s")

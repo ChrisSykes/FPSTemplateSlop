@@ -30,96 +30,95 @@ metadata/recoil_x = 0.08
 metadata/recoil_y = 0.02
 metadata/ammo_type = "9mm"
 
-[node name="Skeleton3D" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1427187123) index="0" unique_id=615164304]
+[node name="Skeleton3D" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(486802500) index="0" unique_id=33385703]
 bones/1/rotation = Quaternion(0.647851, -0.4501343, -0.5795697, -0.20437032)
 bones/2/rotation = Quaternion(0.3834045, 0.43907967, -0.2027224, 0.78683776)
 bones/3/rotation = Quaternion(0.040638447, 0.061615802, -5.2069897e-11, 0.9972723)
-bones/4/rotation = Quaternion(0.21922979, 0.2441501, -0.08680046, 0.9406353)
-bones/5/rotation = Quaternion(-0.03830574, -0.15427716, -0.19009487, 0.9688112)
-bones/6/rotation = Quaternion(-0.11566929, -0.1876183, 0.055540267, 0.9738251)
-bones/8/rotation = Quaternion(0.012365048, -0.108298086, 0.38484767, 0.9165211)
-bones/9/rotation = Quaternion(-0.049629837, -0.2235265, -0.011397126, 0.9733668)
-bones/10/rotation = Quaternion(-0.03130676, -0.10585348, -0.0056683007, 0.99387264)
-bones/12/rotation = Quaternion(0.047990218, -0.13266486, 0.2500193, 0.9579078)
+bones/4/rotation = Quaternion(0.21922979, 0.2441501, -0.08680045, 0.94063526)
+bones/5/rotation = Quaternion(-0.03830574, -0.15427716, -0.19009489, 0.9688112)
+bones/6/rotation = Quaternion(-0.115669295, -0.18761832, 0.05554027, 0.9738251)
+bones/8/rotation = Quaternion(0.012365052, -0.10829809, 0.38484767, 0.91652113)
+bones/9/rotation = Quaternion(-0.04962984, -0.22352652, -0.011397126, 0.97336686)
+bones/12/rotation = Quaternion(0.04799022, -0.13266489, 0.25001934, 0.95790786)
 bones/13/rotation = Quaternion(0.022278978, -0.19479023, 0.0044256654, 0.9805819)
-bones/14/rotation = Quaternion(-0.016858136, -0.1997594, 0.01809768, 0.9795328)
-bones/16/rotation = Quaternion(-0.38465196, 0.9182924, -0.06376379, -0.06867439)
-bones/17/rotation = Quaternion(-0.02708275, 0.940549, 0.02223903, 0.3378455)
-bones/18/rotation = Quaternion(0.030245673, -0.3992316, 0.062447578, 0.91422087)
+bones/14/rotation = Quaternion(-0.016858136, -0.19975938, 0.01809768, 0.9795328)
+bones/16/rotation = Quaternion(-0.384652, 0.91829246, -0.06376378, -0.06867439)
+bones/17/rotation = Quaternion(-0.027082752, 0.940549, 0.02223903, 0.3378455)
+bones/18/rotation = Quaternion(0.030245667, -0.39923152, 0.062447574, 0.9142208)
 bones/21/rotation = Quaternion(0.1445769, 0.87590516, 0.06610474, 0.4555411)
 bones/22/rotation = Quaternion(-0.021538828, -0.26971927, -0.0012674142, 0.96269727)
 bones/25/rotation = Quaternion(0.71840304, 0.62766147, 0.2936492, 0.060896087)
 bones/26/rotation = Quaternion(0.5356179, -0.13324898, -0.29141393, 0.78130424)
 bones/27/rotation = Quaternion(-0.19366892, -0.0015606406, 4.4001802e-11, 0.98106575)
-bones/28/rotation = Quaternion(0.32008067, -0.19236328, 0.26799598, 0.8881007)
+bones/28/rotation = Quaternion(0.3200807, -0.19236328, 0.26799598, 0.88810074)
 bones/29/rotation = Quaternion(-0.2947824, 0.23039448, 0.07436798, 0.924387)
-bones/30/rotation = Quaternion(0.029344147, 0.39039063, 0.18250968, 0.9019004)
+bones/30/rotation = Quaternion(0.029344145, 0.39039063, 0.18250968, 0.9019004)
+bones/33/rotation = Quaternion(-0.014558377, 0.20047358, -0.027350603, 0.97920907)
 bones/34/rotation = Quaternion(0.0054276837, 0.4067723, -0.017362585, 0.91334844)
-bones/38/rotation = Quaternion(-0.0054445546, 0.5170924, 0.020337045, 0.85567063)
+bones/38/rotation = Quaternion(-0.005444554, 0.5170924, 0.020337045, 0.85567063)
 bones/42/rotation = Quaternion(0.025438482, 0.51813143, -0.008607834, 0.8548793)
-bones/46/rotation = Quaternion(0.016538564, 0.60283244, -0.01653681, 0.797525)
-bones/47/rotation = Quaternion(0.02553751, 0.36303452, -0.00436201, 0.93141544)
+bones/46/rotation = Quaternion(0.016538566, 0.60283244, -0.016536811, 0.797525)
+bones/47/rotation = Quaternion(0.02553751, 0.36303452, -0.0043620095, 0.93141544)
 
-[node name="Object_7" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=1678783190]
+[node name="Object_7" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/Skeleton3D" index="0" unique_id=444065883]
 cast_shadow = 0
 
-[node name="BPpistol" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1427187123) index="2" unique_id=747716050]
+[node name="BPpistol" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(486802500) index="2" unique_id=1479739798]
 transform = Transform3D(0.9999993, 0, 0, 0, 1.0000002, 0, 0, 0, 0.9999992, 0, 7.9667706, 14.272184)
 
-[node name="base_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/base" parent_id_path=PackedInt32Array(184657369) index="0" unique_id=295655905]
+[node name="base_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/base" parent_id_path=PackedInt32Array(1646150163) index="0" unique_id=1509430886]
 cast_shadow = 0
 
-[node name="MuzzlePoint" type="Node3D" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/base" parent_id_path=PackedInt32Array(184657369) index="1" unique_id=770438027]
+[node name="MuzzlePoint" type="Node3D" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/base" parent_id_path=PackedInt32Array(1646150163) index="1" unique_id=770438027]
 transform = Transform3D(0.999954, 0.00959165, 0.000819436, -0.0095779, 0.999837, -0.0153506, -0.000966534, 0.0153421, 0.999882, 0, 7.503, 21.21)
 
-[node name="clip" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="1" unique_id=1950425973]
-transform = Transform3D(1, 6.323885e-17, 2.1036187e-17, -5.2041704e-17, 0.9381289, -0.34628522, -4.1633363e-17, 0.34628522, 0.9381289, 0, -3.0030015, -1.032042)
+[node name="clip" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="1" unique_id=990275220]
+transform = Transform3D(1, 5.8843677e-18, -1.3534827e-17, -1.02072135e-17, 0.9381289, -0.34628522, 1.0659751e-17, 0.34628522, 0.9381289, 0, -3.0030015, -1.032042)
 
-[node name="clip_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip" index="0" unique_id=1911339901]
+[node name="clip_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip" index="0" unique_id=1357913928]
 cast_shadow = 0
 
-[node name="bullet_1_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip/bullet_1" parent_id_path=PackedInt32Array(1524501200) index="0" unique_id=900873148]
+[node name="bullet_1_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip/bullet_1" parent_id_path=PackedInt32Array(2000311214) index="0" unique_id=1618887090]
 cast_shadow = 0
 
-[node name="bullet" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip" index="2" unique_id=317200402]
-transform = Transform3D(1, 1.3019159e-17, 4.8056745e-18, -1.3877788e-17, 0.93812925, 0.34628534, 0, -0.34628534, 0.93812925, 0, 8.612398, -0.35837024)
+[node name="bullet" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip" index="2" unique_id=1741196147]
+transform = Transform3D(1, 1.9069716e-16, -6.467614e-17, -1.5650219e-16, 0.93812925, 0.34628534, 1.2671021e-16, -0.34628534, 0.93812925, -2.4200942e-22, 8.612398, -0.35837024)
 
-[node name="bullet_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip/bullet" index="0" unique_id=1192575454]
+[node name="bullet_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/clip/bullet" index="0" unique_id=1635061134]
 cast_shadow = 0
 
-[node name="lid" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="2" unique_id=144754626]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.938894e-18, 7.786185, 7.57599)
+[node name="lid" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="2" unique_id=414660671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.996006e-16, 7.786185, 7.57599)
 
-[node name="lid_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/lid" index="0" unique_id=1579905688]
+[node name="lid_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/lid" index="0" unique_id=273612247]
 cast_shadow = 0
 
-[node name="slide" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="3" unique_id=2093927637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3877788e-17, 6.9547253, 7.909676)
+[node name="slide" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="3" unique_id=832433246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.992013e-16, 6.9547253, 7.9096746)
 
-[node name="slide_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/slide" index="0" unique_id=175586570]
+[node name="slide_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/slide" index="0" unique_id=1892363803]
 cast_shadow = 0
 
-[node name="slidecatch_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/slidecatch" parent_id_path=PackedInt32Array(690646850) index="0" unique_id=1444298193]
+[node name="slidecatch_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/slidecatch" parent_id_path=PackedInt32Array(924358688) index="0" unique_id=1698157091]
 cast_shadow = 0
 
-[node name="trigger_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/trigger" parent_id_path=PackedInt32Array(1152477826) index="0" unique_id=1747900930]
+[node name="trigger_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/trigger" parent_id_path=PackedInt32Array(2031440339) index="0" unique_id=1802250635]
 cast_shadow = 0
 
-[node name="muzzlebreak" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="6" unique_id=1487540453]
+[node name="muzzlebreak" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol" index="6" unique_id=798810631]
 visible = false
 
-[node name="muzzlebreak_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/muzzlebreak" index="0" unique_id=51219033]
+[node name="muzzlebreak_Mat_0" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4/BPpistol/muzzlebreak" index="0" unique_id=1715868469]
 cast_shadow = 0
 
-[node name="R_arm_Pole" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1427187123) index="4" unique_id=1593218935]
+[node name="R_arm_Pole" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(486802500) index="4" unique_id=1016073364]
 transform = Transform3D(-0.31116, 0.929846, -0.196384, 0.944911, 0.32479, 0.0406678, 0.101598, -0.172911, -0.979683, -48.268993, -15.202791, -22.367067)
 
-[node name="L_wrist_Goal" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1427187123) index="5" unique_id=1220478017]
+[node name="L_wrist_Goal" parent="Sketchfab_model/b34e1f0b138c4750adf4ba8296639418_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(486802500) index="5" unique_id=485606977]
 transform = Transform3D(0.36578488, -0.7646198, 0.53062075, -0.91094303, -0.17728601, 0.37249434, -0.19074471, -0.6196182, -0.76137394, 24.127888, -26.340559, -11.162068)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1574693327]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1835058153]
 libraries/Animations = SubResource("AnimationLibrary_knx60")
-speed_scale = 2.0
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="2" unique_id=2489549]
 volume_db = -10.0

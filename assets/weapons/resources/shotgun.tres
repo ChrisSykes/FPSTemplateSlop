@@ -11,8 +11,9 @@
 [resource]
 script = ExtResource("1_u2qcu")
 weapon_name = "Shotgun"
-damage = 1.0
 max_ammo = 8
+reload_time = 2.9
+damage = 1.0
 range = 100.0
 is_hitscan = false
 weapon_model = ExtResource("2_vdv7n")

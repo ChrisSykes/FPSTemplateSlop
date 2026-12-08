@@ -66,10 +66,10 @@ propagate_maximum_size = false
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = -800.0
-offset_top = 908.0
-offset_right = -442.0
-offset_bottom = 1036.0
+offset_left = 36.0
+offset_top = 862.0
+offset_right = 531.0
+offset_bottom = 1047.0
 grow_horizontal = 1
 grow_vertical = 1
 accessibility_region = true
@@ -286,10 +286,10 @@ script = ExtResource("16_rgtnl")
 script = ExtResource("17_ggkdx")
 
 [node name="StateChartDebugger2" parent="." unique_id=791667453 instance=ExtResource("26_4e2q6")]
-offset_left = -867.0
-offset_top = 183.0
-offset_right = -2373.0
-offset_bottom = -542.0
+offset_left = 1571.0
+offset_top = 658.0
+offset_right = -60.0
+offset_bottom = -196.0
 initial_node_to_watch = NodePath("../WeaponStateChart")
 
 [node name="WeaponStateChart" type="Node" parent="." unique_id=1132727810]
@@ -393,3 +393,5 @@ script = ExtResource("33_4d3rl")
 [connection signal="state_entered" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/WeaponState/EmptyState" method="_on_empty_state_state_entered"]
 [connection signal="state_processing" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/WeaponState/EmptyState" method="_on_empty_state_state_processing"]
 [connection signal="state_entered" from="WeaponStateChart/Root/ReloadState" to="WeaponStateMachine/WeaponState/ReloadState" method="_on_reload_state_state_entered"]
+[connection signal="state_exited" from="WeaponStateChart/Root/ReloadState" to="WeaponStateMachine/WeaponState/ReloadState" method="_on_reload_state_state_exited"]
+[connection signal="state_processing" from="WeaponStateChart/Root/ReloadState" to="WeaponStateMachine/WeaponState/ReloadState" method="_on_reload_state_state_processing"]
