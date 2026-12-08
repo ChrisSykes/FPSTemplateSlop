@@ -276,6 +276,7 @@ func _apply_damage_to_target(target: Object) -> void:
 		_on_hit_zone(Hitbox.Zone.TORSO)
 		
 func _on_hit_zone(zone: Hitbox.Zone) -> void:
+	get_tree().call_group("crosshair", "show_hit_marker", zone == Hitbox.Zone.HEAD)
 	match zone:
 		Hitbox.Zone.HEAD:
 			print("Headshot!")

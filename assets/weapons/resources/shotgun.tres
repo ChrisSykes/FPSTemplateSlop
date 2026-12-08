@@ -11,15 +11,14 @@
 [resource]
 script = ExtResource("1_u2qcu")
 weapon_name = "Shotgun"
-max_ammo = 8
 reload_time = 2.9
-damage = 1.0
+damage = 100.0
 range = 100.0
 is_hitscan = false
 weapon_model = ExtResource("2_vdv7n")
 projectile_scene = ExtResource("3_cuk58")
 pellet_count = 8
-spread_angle = 0.1
+spread_angle = 0.05
 fire_sound = ExtResource("2_cuk58")
 empty_sound = ExtResource("1_gwusk")
 switching_sound = ExtResource("5_blwyy")
