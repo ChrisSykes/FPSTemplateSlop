@@ -1,22 +1,25 @@
 class_name AmmoPickup extends BasePickup
 
-@export var weapon_slot :  int
-@export var ammo_ammount: int = 10 
+@export var weapon_slot : int
+@export var ammo_ammount: int = 10   # reserve ammo added (name kept so your scenes don't break)
 
+func can_pickup(player: PlayerController) -> bool:
+	var wm = Managers.weapon_manager
+	if not wm.weapons.has(weapon_slot):
+		return false
 
-func can_pickup(player: PlayerController) -> bool:	
-	var weapon_data = Managers.weapon_manager.weapons[weapon_slot]		
-	if weapon_slot not in Managers.weapon_manager.weapons:
+	var weapon_data: weaponData = wm.weapons[weapon_slot]
+	if not weapon_data.unlocked or weapon_data.weapon == null:
 		print("Weapon not unlocked")
-		return false 	
-	return weapon_data.unlocked and weapon_data.ammo < weapon_data.weapon.max_ammo
+		return false
 
-func apply_pickup(player: PlayerController) -> void:	
-	
-	var weapon_data = Managers.weapon_manager.weapons[weapon_slot]		
-	var space_aviable: int = weapon_data.weapon.max_ammo - weapon_data.ammo	
-	var ammo_to_add: int = min(ammo_ammount, space_aviable)
-	
-	Managers.weapon_manager.add_ammo(weapon_slot, ammo_to_add)
-	
-	print("Picked up ", ammo_to_add, " ammo for", weapon_data.weapon.weapon_name)
+	# Only pick up if reserve isn't already full
+	return weapon_data.reserve_ammo < weapon_data.weapon.max_reserve_ammo
+
+func apply_pickup(player: PlayerController) -> void:
+	var wm = Managers.weapon_manager
+	var weapon_data: weaponData = wm.weapons[weapon_slot]
+
+	var added: int = wm.add_reserve_ammo(weapon_slot, ammo_ammount)
+
+	print("Picked up ", added, " ammo for ", weapon_data.weapon.weapon_name)

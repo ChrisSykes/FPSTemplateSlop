@@ -1,15 +1,16 @@
 class_name UIManager extends Node
 
-
 @onready var hp_bar: ProgressBar = %HPBar
-@onready var ammo_bar: ProgressBar = %AmmoBar
-@onready var ammo_label: Label = $CanvasLayer/AmmoBar/AmmoLabel
-@onready var hp_label: Label = $CanvasLayer/HPBar/HPLabel
+@onready var ammo_label: Label = $CanvasLayer/AmmoLabel
+@onready var hp_label: Label = $CanvasLayer/HPLabel
+
+
+var _weapon_manager: WeaponManager
 
 func _ready() -> void:
 	_style_bar(hp_bar, Color.RED, Color(0.15, 0.0, 0.0, 0.8))
-	_style_bar(ammo_bar, Color.ORANGE, Color(0.15, 0.1, 0.0, 0.8))
-	
+	_bind_when_available()
+
 
 func _style_bar(bar: ProgressBar, fill_color: Color, bg_color: Color) -> void:
 	bar.show_percentage = false
@@ -29,27 +30,48 @@ func _style_bar(bar: ProgressBar, fill_color: Color, bg_color: Color) -> void:
 	bar.add_theme_stylebox_override("background", bg)
 
 
-func bind_health(health: HealthComponent) -> void:
-	health.health_changed.connect(_on_health_changed)
-	_on_health_changed(health.current_health, health.max_health)
+# --- Weapons ---
+
+func _bind_when_available() -> void:
+	var tries := 0
+	while Managers.weapon_manager == null:
+		tries += 1
+		if tries > 300:
+			push_error("UIManager: Managers.weapon_manager was never assigned")
+			return
+		await get_tree().process_frame
+	bind_weapons(Managers.weapon_manager)
 
 
 func bind_weapons(manager: WeaponManager) -> void:
-	manager.ammo_changed.connect(_on_ammo_changed)
-	
-	if manager.weapons.has(manager.current_slot) and manager.weapons[manager.current_slot].unlocked:
-		_on_ammo_changed(manager.get_current_ammo(), manager.get_current_max_ammo())
+	if manager == null or _weapon_manager == manager:
+		return
+	_weapon_manager = manager
+
+	if not manager.ammo_changed.is_connected(_on_ammo_changed):
+		manager.ammo_changed.connect(_on_ammo_changed)
+
+	var slot := manager.current_slot
+	var d: weaponData = manager.weapons.get(slot)
+	if d and d.unlocked and d.weapon:
+		_on_ammo_changed(slot, d.ammo, d.reserve_ammo)
+
+
+func _on_ammo_changed(slot: int, mag: int, reserve: int) -> void:
+	if _weapon_manager and slot != _weapon_manager.current_slot:
+		return
+	ammo_label.text = "%d / %d" % [mag, reserve]
+
+
+# --- Health ---
+
+func bind_health(health: HealthComponent) -> void:
+	if not health.health_changed.is_connected(_on_health_changed):
+		health.health_changed.connect(_on_health_changed)
+	_on_health_changed(health.current_health, health.max_health)
 
 
 func _on_health_changed(current: float, max_value: float) -> void:
-	
 	hp_bar.max_value = max_value
 	hp_bar.value = current
-
-
-func _on_ammo_changed(current: int, max_value: int) -> void:
-	
-	ammo_label.text = "%d / %d" % [current, max_value]
-	
-	ammo_bar.max_value = max_value
-	ammo_bar.value = current
+	hp_label.text = "%d / %d" % [current, max_value]

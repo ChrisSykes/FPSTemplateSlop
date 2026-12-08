@@ -4,6 +4,8 @@ class_name WeaponController extends Node
 @export var camera : Camera3D
 @export var audio_player: AudioStreamPlayer
 
+
+
 @export var weapon_model_parent: Node3D
 @export var weapon_state_chart: StateChart
 @export var bullet_hole_scene : PackedScene
@@ -29,6 +31,9 @@ class_name WeaponController extends Node
 @export var strafe_tilt_stiffness: float = 80.0
 @export var strafe_tilt_damping: float = 10.0
 
+var _anim_player: AnimationPlayer
+var _idle_delay_timer: float = -1.0   # -1 = nothing pending
+
 var current_weapon: Weapon
 var current_weapon_model: Node3D
 var can_fire_next: bool = true
@@ -36,6 +41,9 @@ var fire_rate_timer: float = 0.0
 
 var base_weapon_position: Vector3
 var base_weapon_rotation: Vector3
+
+var is_reloading: bool = false
+var _reload_timer: float = 0.0
 
 #Idle Sway:
 var idle_time: float = 0.0
@@ -62,8 +70,14 @@ func _process(delta: float) -> void:
 		if fire_rate_timer <= 0: 
 			can_fire_next = true
 	
+	if _idle_delay_timer > 0.0:
+		_idle_delay_timer -= delta
+		if _idle_delay_timer <= 0.0:
+			_idle_delay_timer = -1.0
+			play_idle()
+	
 	apply_offsets(delta)
-	#_update_idle_sway(delta)
+	_update_idle_sway(delta)
 		
 func spawn_weapon_model():
 	if current_weapon_model:
@@ -79,16 +93,26 @@ func spawn_weapon_model():
 		
 		#Store base position for offset calculations
 		base_weapon_position = current_weapon.weapon_position
-		#base_weapon_rotation = Vector3.ZERO
+		_setup_animation_player()
+		queue_idle()
 
 func can_fire () -> bool: 
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
-	return weapon_data.ammo > 0 and can_fire_next
+	return weapon_data.ammo > 0 and can_fire_next and not is_reloading
 
 func fire_weapon() -> void: 
 	if can_fire(): 
 		Managers.weapon_manager.use_ammo(Managers.weapon_manager.current_slot)
-		_play_weapon_animation(current_weapon.fire_animation)
+		_play_sound(current_weapon.fire_sound)
+		var interval := 1.0 / current_weapon.fire_rate
+		var played: bool
+		if current_weapon.fit_fire_animation:
+			# only speed up: a short fire animation shouldn't be stretched slow
+			played = play_animation_fit(current_weapon.fire_animation, interval, false)
+		else:
+			played = play_animation(current_weapon.fire_animation)
+		if not played:
+			queue_idle()
 
 		#fire cooldown
 		can_fire_next = false
@@ -201,6 +225,43 @@ func switch_weapon(weapon_data: weaponData) -> void:
 func has_ammo() -> bool:
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
 	return weapon_data.ammo > 0
+	
+func can_reload() -> bool:
+	return not is_reloading and Managers.weapon_manager.can_reload()
+
+func begin_reload() -> void:
+	
+	if not can_reload():
+		weapon_state_chart.send_event("onIdle")
+		return
+	is_reloading = true
+	_reload_timer = current_weapon.reload_time
+	# TODO: play reload animation / current_weapon.reload_sound here
+	if current_weapon.fit_reload_animation:
+		play_animation_fit(current_weapon.reload_animation, current_weapon.reload_time)
+	else:
+		play_animation(current_weapon.reload_animation)
+	_play_sound(current_weapon.reload_sound)
+
+## Called every frame by ReloadState. Returns true when the reload completed.
+func update_reload(delta: float) -> bool:
+	if not is_reloading:
+		return true
+	_reload_timer -= delta
+	if _reload_timer <= 0.0:
+		Managers.weapon_manager.finish_reload()
+		is_reloading = false
+		queue_idle()
+		return true
+	return false
+
+## Called when leaving ReloadState. No-op if the reload already finished.
+func cancel_reload() -> void:
+	if is_reloading:
+		is_reloading = false
+		_reload_timer = 0.0
+		# TODO: stop reload animation / sound
+		queue_idle()
 
 func _apply_damage_to_target(target: Object) -> void:
 	# Enemy body part: hitbox handles zone, multiplier and instant kill
@@ -344,9 +405,65 @@ func _play_sound(stream: AudioStream, pitch_variation: float = 0.05) -> void:
 	audio_player.pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
 	audio_player.play()
 	
-func _play_weapon_animation(anim_name: StringName) -> void:
+
+func _setup_animation_player() -> void:
+	_anim_player = null
 	if not current_weapon_model:
 		return
-	var anim_player := current_weapon_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if anim_player and anim_player.has_animation(anim_name):
-		anim_player.play(anim_name)
+	var players := current_weapon_model.find_children("*", "AnimationPlayer", true, false)
+	if players.is_empty():
+		return
+	_anim_player = players[0]
+	_anim_player.animation_finished.connect(_on_animation_finished)
+## Plays an animation by name. Speed is reset every call so a stretched
+## reload speed never leaks into idle.
+func play_animation(anim: StringName, speed: float = 1.0) -> bool:
+	if not _anim_player or anim == &"" or not _anim_player.has_animation(anim):
+		return false
+	_idle_delay_timer = -1.0              # something is playing, cancel pending idle
+	var restart := _anim_player.current_animation == anim
+	_anim_player.speed_scale = speed
+	_anim_player.play(anim, 0.1)
+	if restart:
+		_anim_player.seek(0.0, true)
+	return true
+#tobe deleted: 
+#func _play_weapon_animation(anim_name: StringName) -> void:
+	#if not current_weapon_model:
+		#return
+	#var anim_player := current_weapon_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	#if anim_player and anim_player.has_animation(anim_name):
+		#anim_player.play(anim_name)
+
+func play_animation_fit(anim: StringName, duration: float, allow_slow: bool = true) -> bool:
+	if not _anim_player or anim == &"" or not _anim_player.has_animation(anim):
+		return false
+	var length := _anim_player.get_animation(anim).length
+	var speed := length / maxf(duration, 0.01)
+	if not allow_slow:
+		speed = maxf(speed, 1.0)
+	return play_animation(anim, speed)
+
+## Starts the idle animation immediately (called when the delay has elapsed).
+func play_idle() -> void:
+	if not current_weapon:
+		return
+	var anim := current_weapon.idle_animation
+	if play_animation(anim, current_weapon.idle_animation_speed):
+		_anim_player.get_animation(anim).loop_mode = Animation.LOOP_LINEAR
+		
+func queue_idle() -> void:
+	if not current_weapon:
+		return
+	var anim := current_weapon.idle_animation
+	if _anim_player and anim != &"" and _anim_player.has_animation(anim):
+		_anim_player.speed_scale = 1.0
+		_anim_player.play(anim)
+		_anim_player.seek(0.0, true)
+		_anim_player.pause()
+	_idle_delay_timer = current_weapon.idle_animation_delay
+	
+func _on_animation_finished(anim_name: StringName) -> void:
+	# After any one-shot (fire, reload...) wait, then idle
+	if current_weapon and anim_name != current_weapon.idle_animation and not is_reloading:
+		queue_idle()
