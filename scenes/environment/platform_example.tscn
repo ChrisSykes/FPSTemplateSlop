@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dtpdp03hvjs5s"]
+
+[ext_resource type="Texture2D" uid="uid://bjhfotykd36n4" path="res://scenes/environment/1x1.png" id="1_508a4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vngcf"]
+albedo_texture = ExtResource("1_508a4")
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_vngcf")
+size = Vector3(5, 1, 5)
+
+[node name="PlatformExample" type="Node3D" unique_id=801032864]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=369429938]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1909189416]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=344819721]
+mesh = SubResource("BoxMesh_g4v7s")

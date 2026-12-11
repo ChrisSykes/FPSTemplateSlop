@@ -209,4 +209,4 @@ tree_root = SubResource("AnimationNodeStateMachine_flahj")
 anim_player = NodePath("../AnimationPlayer")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="3" unique_id=801321425]
-volume_db = -10.0
+volume_db = -20.0

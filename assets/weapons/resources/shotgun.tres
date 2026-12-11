@@ -5,20 +5,21 @@
 [ext_resource type="AudioStream" uid="uid://80teka2f5gu8" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/fire.wav" id="2_cuk58"]
 [ext_resource type="PackedScene" uid="uid://f3wbdts18wdb" path="res://addons/godot-fps-hands/fps-sawnoff/fps-sawnoff.tscn" id="2_vdv7n"]
 [ext_resource type="AudioStream" uid="uid://chmf187ojrq68" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/reload.wav" id="3_5g1ne"]
-[ext_resource type="PackedScene" uid="uid://brmkni2mgo7th" path="res://scenes/Weapons/projectile.tscn" id="3_cuk58"]
 [ext_resource type="AudioStream" uid="uid://didruf5sx7y10" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sounds/hide.wav" id="5_blwyy"]
 
 [resource]
 script = ExtResource("1_u2qcu")
 weapon_name = "Shotgun"
+max_ammo = 2
+max_reserve_ammo = 30
+starting_reserve_ammo = 6
 reload_time = 2.9
+auto_reload = false
 damage = 100.0
 range = 100.0
-is_hitscan = false
 weapon_model = ExtResource("2_vdv7n")
-projectile_scene = ExtResource("3_cuk58")
 pellet_count = 8
-spread_angle = 0.05
+spread_angle = 0.1
 fire_sound = ExtResource("2_cuk58")
 empty_sound = ExtResource("1_gwusk")
 switching_sound = ExtResource("5_blwyy")

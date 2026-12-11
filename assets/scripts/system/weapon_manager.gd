@@ -9,8 +9,7 @@ signal ammo_changed(slot: int, mag: int, reserve: int)
 var current_slot: int = 1 
  
 func _ready() -> void:
-	Managers.weapon_manager = self
-	
+	Managers.weapon_manager = self	
 	add_to_group("weapon_manager")
 	
 	for i in range(1,10):
@@ -112,12 +111,7 @@ func initialize_starting_weapon() -> void:
 		if weapons.has(slot) and weapons[slot].unlocked:
 			switch_to_slot(slot)
 			return
-			
-#func refill_ammo(slot: int) -> void:
-	#if slot in weapons:
-		#weapons[slot].ammo = weapons[slot].weapon.max_ammo
-		#if slot == current_slot:
-			#_emit_ammo(slot)
+
 
 func unlock_weapon(slot: int, weapon: Weapon) -> void:
 	var d: weaponData = weapons[slot]

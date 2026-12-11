@@ -20,7 +20,10 @@ class_name CameraEffects extends Camera3D
 @export_range(0.0, 0.04, 0.001) var bob_up: float = 0.005
 @export_range(3.0, 8.0, 0.1) var bob_frequency: float = 6.0
 
-
+@export_category("Damage Feedback")
+@export var damage_feedback : DamageFeedback
+@export var enable_blood_overlay : bool = true : set = _set_blood_overlay
+@export var enable_damage_indicators : bool = true : set = _set_damage_indicators
 
 @export_category("Kick and Recoil settings")
 @export_group("Run tilt")
@@ -51,6 +54,23 @@ var _step_timer : float = 0.0
 
 const MIN_SCREEN_SHAKE : float = 0.05
 const MAX_SCREEN_SHAKE : float = 0.5
+
+
+func _ready() -> void:
+	_apply_feedback_flags()
+	
+func _set_blood_overlay(v: bool) -> void:
+	enable_blood_overlay = v
+	_apply_feedback_flags()
+
+func _set_damage_indicators(v: bool) -> void:
+	enable_damage_indicators = v
+	_apply_feedback_flags()
+
+func _apply_feedback_flags() -> void:
+	if damage_feedback:
+		damage_feedback.enable_blood_overlay = enable_blood_overlay
+		damage_feedback.enable_direction_indicators = enable_damage_indicators
 
 
 func _process(delta: float) -> void:

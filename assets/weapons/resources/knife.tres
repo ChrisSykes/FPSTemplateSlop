@@ -15,4 +15,6 @@ range = 3.0
 weapon_model = ExtResource("2_po7fg")
 pellet_count = 1
 fire_sound = ExtResource("1_po7fg")
+idle_animation_speed = 0.1
+idle_animation_delay = 0.5
 metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"

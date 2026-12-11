@@ -5,12 +5,17 @@
 [ext_resource type="Script" uid="uid://bb0ht0nhpbqux" path="res://assets/scripts/player/camera_controller.gd" id="1_iivv4"]
 [ext_resource type="Script" uid="uid://cjadynrdn8bk1" path="res://assets/scripts/components/health_component.gd" id="2_w8fo0"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="2_y4pjd"]
+[ext_resource type="Script" uid="uid://bwihn5b2km81r" path="res://assets/scripts/player/damage_sounds.gd" id="3_4d3rl"]
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="4_2k8ub"]
+[ext_resource type="AudioStream" uid="uid://cn4j5yeo3su30" path="res://addons/halo_samples/impact_sounds_sniper/sniper_proj_flesh1.wav" id="4_77dd7"]
 [ext_resource type="Script" uid="uid://dyi6oeefuf2ad" path="res://assets/scripts/player/interaction_raycast.gd" id="4_cv1cy"]
 [ext_resource type="Script" uid="uid://cqg27h3ikymf" path="res://assets/scripts/player/camera_effects.gd" id="5_0l0yx"]
+[ext_resource type="AudioStream" uid="uid://c3hw7fqi876bg" path="res://addons/halo_samples/impact_sounds_sniper/sniper_proj_flesh2.wav" id="5_e1k1n"]
 [ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="5_rkuj1"]
+[ext_resource type="AudioStream" uid="uid://brffqd7hhemkd" path="res://addons/halo_samples/impact_sounds_sniper/sniper_proj_flesh3.wav" id="6_1q82e"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="6_ers80"]
 [ext_resource type="Script" uid="uid://bwad7dbpvxkbc" path="res://assets/weapons/script/weapon_controller.gd" id="7_aoka8"]
+[ext_resource type="AudioStream" uid="uid://co6v2owhpxtua" path="res://addons/halo_samples/impact_sounds_sniper/sniper_proj_flesh4.wav" id="7_ghqcp"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="7_nwn0c"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="8_y4pjd"]
 [ext_resource type="Script" uid="uid://cmqsli8un6pgo" path="res://assets/scripts/player/components/state_machine.gd" id="9_rkuj1"]
@@ -42,18 +47,11 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
-radius = 0.066
-height = 0.542
-
-[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
-radius = 0.06
-height = 0.1
-
-[node name="PlayerController" type="CharacterBody3D" unique_id=357868362 node_paths=PackedStringArray("camera", "camera_effects", "weapon_controller", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "step_handler") groups=["player"]]
+[node name="PlayerController" type="CharacterBody3D" unique_id=357868362 node_paths=PackedStringArray("camera", "camera_effects", "weapon_controller", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "step_handler", "health_component") groups=["player"]]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_0cfoe")
+debug = null
 camera = NodePath("CameraController")
 camera_effects = NodePath("CameraController/Camera3D")
 weapon_controller = NodePath("Components/WeaponController")
@@ -63,11 +61,17 @@ crouching_collision = NodePath("CrouchingCollision")
 crouch_check = NodePath("CrouchCast3D")
 interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
 step_handler = NodePath("Components/StepHandler")
-default_speed = 8.0
+health_component = NodePath("HealthComponent")
+crouch_speed = null
 
 [node name="HealthComponent" type="Node" parent="." unique_id=574542976]
 script = ExtResource("2_w8fo0")
 metadata/_custom_type_script = "uid://cjadynrdn8bk1"
+
+[node name="DamageSound" type="Node" parent="." unique_id=565036289 node_paths=PackedStringArray("health_component")]
+script = ExtResource("3_4d3rl")
+health_component = NodePath("../HealthComponent")
+impact_sounds = Array[AudioStream]([ExtResource("4_77dd7"), ExtResource("5_e1k1n"), ExtResource("6_1q82e"), ExtResource("7_ghqcp")])
 
 [node name="StateChartDebugger" parent="." unique_id=1867735325 instance=ExtResource("2_y4pjd")]
 propagate_maximum_size = false
@@ -98,21 +102,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("SphereShape3D_yf5fn")
 target_position = Vector3(0, 0.5, 0)
 
-[node name="kok" type="Node3D" parent="." unique_id=2118374039]
-transform = Transform3D(0.0030605122, 0, 0.99999535, 0, 1, 0, -0.99999535, 0, 0.0030605122, 0, -0.50223887, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="kok" unique_id=865769349]
-transform = Transform3D(0.4780888, 0.8783115, 0, -0.8783115, 0.4780888, 0, 0, 0, 1, 0.6790849, -0.070421696, 0)
-mesh = SubResource("CapsuleMesh_yf5fn")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="kok" unique_id=144549391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5187417, -0.25825572, -0.09192562)
-mesh = SubResource("SphereMesh_g4v7s")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="kok" unique_id=1869372337]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5187417, -0.25825572, 0.051680148)
-mesh = SubResource("SphereMesh_g4v7s")
-
 [node name="CameraController" type="Node3D" parent="." unique_id=1686588137 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("1_iivv4")
@@ -123,6 +112,8 @@ component_mouse_capture = NodePath("../Components/MouseCapture")
 script = ExtResource("5_0l0yx")
 player = NodePath("../..")
 enable_tilt = false
+enable_headbob = false
+bob_frequency = 3.0
 
 [node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1708174701]
 target_position = Vector3(0, 0, -3)
@@ -153,6 +144,7 @@ look_lag_position_scale = 0.2
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
+volume_db = -15.0
 
 [node name="StepHandler" type="Node" parent="Components" unique_id=573014307 node_paths=PackedStringArray("player")]
 script = ExtResource("9_rm031")

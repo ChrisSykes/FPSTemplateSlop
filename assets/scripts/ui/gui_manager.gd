@@ -1,8 +1,9 @@
 class_name UIManager extends Node
 
+@export var damage_feedback : DamageFeedback
 @onready var hp_bar: ProgressBar = %HPBar
-@onready var ammo_label: Label = $CanvasLayer/AmmoLabel
-@onready var hp_label: Label = $CanvasLayer/HPLabel
+@onready var ammo_label: Label = $GeneralUI/AmmoLabel
+@onready var hp_label: Label = $GeneralUI/HPLabel
 
 
 var _weapon_manager: WeaponManager

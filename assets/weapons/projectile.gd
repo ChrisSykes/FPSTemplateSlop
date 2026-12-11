@@ -15,7 +15,6 @@ var _hit_normal : Vector3 = Vector3.UP
 func _ready() -> void:
 	get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
-
 func setup(vel: Vector3, dmg: float, source: Node3D = null) -> void:
 	velocity = vel
 	damage = dmg

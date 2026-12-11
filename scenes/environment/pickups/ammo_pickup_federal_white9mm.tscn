@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://tmxcgn3o8uvl"]
+
+[ext_resource type="PackedScene" uid="uid://ce7qyi8xphfgs" path="res://assets/models/envierement/ammo_boxes_pack_low-poly_game-ready.glb" id="1_ccpx0"]
+
+[node name="Sketchfab_Scene" unique_id=1040236613 instance=ExtResource("1_ccpx0")]
+
+[node name="FederalWhite" parent="Sketchfab_model/AmmoBoxes_fbx/RootNode" parent_id_path=PackedInt32Array(1867919913) index="0" unique_id=268852797]
+transform = Transform3D(-0.99999774, 2.0109737e-16, -0.0021797954, 2.0097653e-16, 1, 5.567574e-17, 0.0021797954, 5.5237533e-17, -0.99999774, 20.794756, 5.234117e-15, -10.08264)

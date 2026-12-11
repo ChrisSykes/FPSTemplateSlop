@@ -145,7 +145,7 @@ func _perform_hitscan() -> void:
 		query.collide_with_areas = true
 		var result = space_state.intersect_ray(query)
 		if result:
-			_spawn_impact_marker(result.position)
+			_spawn_impact_marker(result.position, result.normal)
 			_apply_damage_to_target(result.collider)
 			
 func _apply_hitscan_damage(collider: Object) -> void:
@@ -161,10 +161,11 @@ func _apply_hitscan_damage(collider: Object) -> void:
 	else:
 		_apply_damage_to_target(collider) 
 
-func _spawn_impact_marker(position: Vector3):	
+func _spawn_impact_marker(position: Vector3, normal: Vector3) -> void:	
 	
 	var bullet_hole : Decal = bullet_hole_scene.instantiate()
 	get_tree().current_scene.add_child(bullet_hole)
+	ImpactEffect.spawn(get_tree().current_scene, position, normal)
 	bullet_hole.global_position = position	
 	get_tree().create_timer(2.0).timeout.connect(bullet_hole.queue_free)
 
@@ -320,11 +321,8 @@ func _update_idle_sway(delta: float) -> Vector3:
 		delta
 	)
 	_idle_y = result_y.x
-	_idle_y_velocity = result_y.y
-	
-	var idle_offset = Vector3(_idle_x,_idle_y, 0.0)
-	
-	
+	_idle_y_velocity = result_y.y	
+	var idle_offset = Vector3(_idle_x,_idle_y, 0.0)	
 	return idle_offset
 	
 func _update_look_sway(delta: float) -> Vector3: 

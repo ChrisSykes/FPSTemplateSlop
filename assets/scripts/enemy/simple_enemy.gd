@@ -1,6 +1,9 @@
 class_name PatrolEnemy
 extends BaseEnemy
 
+@export var attack_damage: float = 10.0
+@export var hit_delay: float = 0.4
+
 @export var chase_speed : float = 3.0 
 @export var acceleration : float = 3.0
 @export var deceleration : float = 1.0 
@@ -15,7 +18,9 @@ extends BaseEnemy
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 
-var is_attacking = true 
+var is_attacking = false 
+var _attack_id : int = 0
+
 var target: Node3D
 # Allows control of AnimationTree state machines created with AnimationNodeStateMachine. Retrieve with $AnimationTree.get("parameters/playback").
 var animation_tree_state: AnimationNodeStateMachinePlayback
@@ -39,6 +44,10 @@ func _physics_process(delta: float) -> void:
 	#gravity
 	if not is_on_floor():
 		velocity.y -= 20.0 * delta
+	
+	if is_attacking:
+		velocity.x = 0.0
+		velocity.z = 0.0
 		
 	move_and_slide()
 	update_movement_blends()
@@ -47,11 +56,17 @@ func _physics_process(delta: float) -> void:
 func on_triggered() -> void: 
 	state_chart.send_event("toChase")
 
-func _on_died() -> void:
-	queue_free()	
 
 
 func _on_chase_state_physics_processing(delta: float) -> void:	
+	
+	if not _target_alive():
+		nav_agent.velocity = Vector3.ZERO
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if animation_tree_state.get_current_node() != "Idle":
+			animation_tree_state.travel("Idle")
+		return
 	
 	if animation_tree_state.get_current_node() != "Chase":
 		animation_tree_state.travel("Chase")
@@ -118,49 +133,82 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	velocity.x = move_toward(velocity.x, target_velocity.x, accel * get_physics_process_delta_time())
 	velocity.z = move_toward(velocity.z, target_velocity.z, accel * get_physics_process_delta_time())
 	
-func attack() -> void: 		
-	while is_attacking and target:
+#old implementation
+#func attack() -> void: 		
+	#while is_attacking and target:
+		#velocity = Vector3.ZERO
+		#nav_agent.velocity = Vector3.ZERO
+#
+		#var direction = (target.global_position - global_position).normalized()
+		#rotation.y = atan2(direction.x, direction.z)
+		#animation_tree_state.start("Attack")   # start() restarts it every time
+#
+		#await get_tree().create_timer(attack_duration).timeout
+		#if not is_attacking:
+			#return
+		#if global_position.distance_to(target.global_position) > melee_range:
+			#state_chart.send_event("toChase")
+			#return
+func attack() -> void:
+	_attack_id += 1
+	var id := _attack_id
+
+	while is_attacking and id == _attack_id and is_instance_valid(target):
+		if not _target_alive():
+			state_chart.send_event("toChase")   # chase handler idles when the target is dead
+			return
+
 		velocity = Vector3.ZERO
 		nav_agent.velocity = Vector3.ZERO
+		_face_target()
+		animation_tree_state.start("Attack")   # restarts the swing every time
 
-		var direction = (target.global_position - global_position).normalized()
-		rotation.y = atan2(direction.x, direction.z)
-		animation_tree_state.start("Attack")   # start() restarts it every time
-
-		await get_tree().create_timer(attack_duration).timeout
-		if not is_attacking:
+		# wait for the hit frame, then deal damage
+		await get_tree().create_timer(hit_delay).timeout
+		if not is_attacking or id != _attack_id or not is_inside_tree():
 			return
-		if global_position.distance_to(target.global_position) > melee_range:
+		_deal_damage()
+
+		# wait for the rest of the swing
+		await get_tree().create_timer(maxf(attack_duration - hit_delay, 0.0)).timeout
+		if not is_attacking or id != _attack_id or not is_inside_tree():
+			return
+
+		if not is_instance_valid(target) or global_position.distance_to(target.global_position) > melee_range * 1.2:
 			state_chart.send_event("toChase")
 			return
-			
-	#old: stop movement
-	#velocity = Vector3.ZERO
-	#nav_agent.velocity = Vector3.ZERO
-	#
-	## Face the player
-	#if target: 
-		#var direction = (target.global_position - global_position).normalized()
-		#var target_rotation = atan2(direction.x, direction.z)
-		#rotation.y = target_rotation
-		#
-	##play attack animation 
-	#if animation_tree_state.get_current_node() != "Attack":
-		#animation_tree_state.travel("Attack")
-	#else:
-		#animation_tree_state.start("Attack")
-	## wait for animation to finish
-	##without this crash
-	##await animation_tree.animation_finished
-#
-	#if target: 
-		#var distance = global_position.distance_to(target.global_position)
-		#if distance <= melee_range:
-			##still in range, attack again
-			#state_chart.send_event("toAttack")
-		#else: 
-			## out of range, chase again
-			#state_chart.send_event("toChase")
+
+func _face_target() -> void:
+	if not is_instance_valid(target):
+		return
+	var direction := (target.global_position - global_position)
+	direction.y = 0.0
+	if direction.length() > 0.01:
+		rotation.y = atan2(direction.x, direction.z)
+
+
+func _target_alive() -> bool:
+	if not is_instance_valid(target):
+		return false
+	var hc := target.get_node_or_null("HealthComponent") as HealthComponent
+	return hc == null or hc.is_alive
+
+
+func _deal_damage() -> void:
+	if not is_instance_valid(target):
+		return
+	# the player may have stepped away during the wind-up: the swing misses
+	if global_position.distance_to(target.global_position) > melee_range * 1.3:
+		return
+	var hc := target.get_node_or_null("HealthComponent") as HealthComponent
+	if hc:
+		hc.take_damage(attack_damage, self)
+
+
+func _on_died() -> void:
+	is_attacking = false
+	_attack_id += 1
+	queue_free()
 
 func _on_attack_state_state_entered() -> void:
 	is_attacking = true 
@@ -168,3 +216,4 @@ func _on_attack_state_state_entered() -> void:
 
 func _on_attack_state_state_exited() -> void:
 	is_attacking = false
+	_attack_id += 1
