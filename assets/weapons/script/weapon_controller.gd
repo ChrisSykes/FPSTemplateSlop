@@ -3,6 +3,7 @@ class_name WeaponController extends Node
 @export var player: PlayerController
 @export var camera : Camera3D
 @export var audio_player: AudioStreamPlayer
+@export var tracer_scene: PackedScene
 
 
 
@@ -36,6 +37,7 @@ var _idle_delay_timer: float = -1.0   # -1 = nothing pending
 
 var current_weapon: Weapon
 var current_weapon_model: Node3D
+var muzzle: Node3D
 var can_fire_next: bool = true
 var fire_rate_timer: float = 0.0
 
@@ -79,19 +81,32 @@ func _process(delta: float) -> void:
 	apply_offsets(delta)
 	_update_idle_sway(delta)
 		
+		
+		
+func _find_muzzle(model: Node) -> Node3D:
+	for muzzle_name in ["Muzzle", "MuzzlePoint"]:
+		var found := model.find_child(muzzle_name, true, false) as Node3D
+		if found:
+			return found
+	return null
+
 func spawn_weapon_model():
 	if current_weapon_model:
 		current_weapon_model.queue_free()
-		 
+		muzzle = null
+		
 	if current_weapon.weapon_model:
 		current_weapon_model = current_weapon.weapon_model.instantiate()
 		weapon_model_parent.add_child(current_weapon_model)
+
 		
-		#Store the rotation the scene was authored with
+		muzzle = _find_muzzle(current_weapon_model)
+		print("muzzle lookup: ", muzzle)
+		if muzzle == null:
+			push_warning("%s: no node named 'Muzzle' in weapon model" % current_weapon.weapon_name)
+
 		base_weapon_rotation = current_weapon_model.rotation
 		current_weapon_model.position = current_weapon.weapon_position
-		
-		#Store base position for offset calculations
 		base_weapon_position = current_weapon.weapon_position
 		_setup_animation_player()
 		queue_idle()
@@ -144,10 +159,25 @@ func _perform_hitscan() -> void:
 		var query = PhysicsRayQueryParameters3D.create(from, to)
 		query.collide_with_areas = true
 		var result = space_state.intersect_ray(query)
+		
+		var end_point: Vector3 = to
 		if result:
+			end_point = result.position
 			_spawn_impact_marker(result.position, result.normal)
 			_apply_damage_to_target(result.collider)
-			
+		_spawn_tracer(end_point)
+		
+func _spawn_tracer(end_point: Vector3) -> void:
+	if tracer_scene == null:
+		return
+
+	var start: Vector3 = muzzle.global_position if is_instance_valid(muzzle) else camera.global_position
+	var tracer := tracer_scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(tracer)  # add to tree first
+	tracer.setup(start, end_point)
+	
+
+
 func _apply_hitscan_damage(collider: Object) -> void:
 	if collider is Hitbox:
 		var zone = collider.take_hit(current_weapon.damage)

@@ -10,12 +10,16 @@ var time : float = 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_pickup)
+	
 	start_y = position.y
 
 func _process(delta: float) -> void:
 	time += delta 
 	position.y = start_y + sin(time * float_speed) * float_height
 	rotate_y(deg_to_rad(rotation_speed) * delta)
+
+
+
 
 func _on_pickup(body: Node3D) -> void: 
 	if not body is PlayerController:
@@ -29,5 +33,9 @@ func can_pickup(player: PlayerController) -> bool:
 
 func apply_pickup(player: PlayerController) -> void:
 	pass
+
+
+	
+
 	
 	

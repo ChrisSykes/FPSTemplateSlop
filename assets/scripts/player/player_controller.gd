@@ -16,6 +16,7 @@ class_name PlayerController extends CharacterBody3D
 
 @export_category("Movement Settings")
 @export_group("Erasing")
+
 @export var acceleration : float = 0.2
 @export var deceleration : float = 0.5
 
@@ -43,7 +44,9 @@ var speed : float = 0.0
 var current_fall_velocity : float 
 var previous_velocity : Vector3
 
+
 func _ready() -> void:
+	
 	add_to_group("player")   # enemies find the player through this group
 	if health_component == null:
 		health_component = get_node_or_null("HealthComponent")

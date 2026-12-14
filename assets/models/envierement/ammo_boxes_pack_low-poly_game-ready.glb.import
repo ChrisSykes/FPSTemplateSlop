@@ -50,7 +50,7 @@ _subresources={
 "PATH:Sketchfab_model/AmmoBoxes_fbx/RootNode/Browning": {
 "import/skip_import": true
 },
-"PATH:Sketchfab_model/AmmoBoxes_fbx/RootNode/FederalRed": {
+"PATH:Sketchfab_model/AmmoBoxes_fbx/RootNode/FederalRed/FederalRed_FederalRed_shader_0": {
 "import/skip_import": true
 },
 "PATH:Sketchfab_model/AmmoBoxes_fbx/RootNode/FederalUltra": {

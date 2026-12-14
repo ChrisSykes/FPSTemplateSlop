@@ -27,10 +27,11 @@ class_name Weapon extends Resource
 @export var weapon_model: PackedScene
 @export var projectile_scene: PackedScene
 
+
 @export var pellet_count: int = 0
 @export var spread_angle: float = 0.0 
 
-@export var weapon_position = Vector3(0.2, -0.2, -0.3)
+@export var weapon_position: Vector3 = Vector3(0.2, -0.2, -0.3)
 
 @export_group("Audio")
 @export var fire_sound: AudioStream

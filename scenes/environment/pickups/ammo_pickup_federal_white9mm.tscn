@@ -2,7 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ce7qyi8xphfgs" path="res://assets/models/envierement/ammo_boxes_pack_low-poly_game-ready.glb" id="1_ccpx0"]
 
-[node name="Sketchfab_Scene" unique_id=1040236613 instance=ExtResource("1_ccpx0")]
+[node name="FederalWhite" unique_id=838507902 instance=ExtResource("1_ccpx0")]
 
-[node name="FederalWhite" parent="Sketchfab_model/AmmoBoxes_fbx/RootNode" parent_id_path=PackedInt32Array(1867919913) index="0" unique_id=268852797]
-transform = Transform3D(-0.99999774, 2.0109737e-16, -0.0021797954, 2.0097653e-16, 1, 5.567574e-17, 0.0021797954, 5.5237533e-17, -0.99999774, 20.794756, 5.234117e-15, -10.08264)
+[node name="FederalRed" parent="Sketchfab_model/AmmoBoxes_fbx/RootNode" parent_id_path=PackedInt32Array(704992745) index="0" unique_id=1118024277]
+transform = Transform3D(-0.9710605, 0.00092827115, 0.23883142, -0.00065307296, 0.99997836, -0.0065419553, -0.23883232, -0.0065086097, -0.971039, 17.257626, 0.000270737, -11.822133)
+
+[node name="FederalWhite" parent="Sketchfab_model/AmmoBoxes_fbx/RootNode" parent_id_path=PackedInt32Array(704992745) index="1" unique_id=1766609421]
+transform = Transform3D(-0.99996877, 1.9828861e-16, 0.007913037, 1.9873546e-16, 1, 5.568217e-17, -0.007913037, 5.725302e-17, -0.99996877, 19.978472, 5.163391e-15, -10.401162)

@@ -133,22 +133,7 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	velocity.x = move_toward(velocity.x, target_velocity.x, accel * get_physics_process_delta_time())
 	velocity.z = move_toward(velocity.z, target_velocity.z, accel * get_physics_process_delta_time())
 	
-#old implementation
-#func attack() -> void: 		
-	#while is_attacking and target:
-		#velocity = Vector3.ZERO
-		#nav_agent.velocity = Vector3.ZERO
-#
-		#var direction = (target.global_position - global_position).normalized()
-		#rotation.y = atan2(direction.x, direction.z)
-		#animation_tree_state.start("Attack")   # start() restarts it every time
-#
-		#await get_tree().create_timer(attack_duration).timeout
-		#if not is_attacking:
-			#return
-		#if global_position.distance_to(target.global_position) > melee_range:
-			#state_chart.send_event("toChase")
-			#return
+
 func attack() -> void:
 	_attack_id += 1
 	var id := _attack_id
@@ -190,8 +175,8 @@ func _face_target() -> void:
 func _target_alive() -> bool:
 	if not is_instance_valid(target):
 		return false
-	var hc := target.get_node_or_null("HealthComponent") as HealthComponent
-	return hc == null or hc.is_alive
+	var heathcomponent := target.get_node_or_null("HealthComponent") as HealthComponent
+	return heathcomponent == null or heathcomponent.is_alive
 
 
 func _deal_damage() -> void:
@@ -200,9 +185,9 @@ func _deal_damage() -> void:
 	# the player may have stepped away during the wind-up: the swing misses
 	if global_position.distance_to(target.global_position) > melee_range * 1.3:
 		return
-	var hc := target.get_node_or_null("HealthComponent") as HealthComponent
-	if hc:
-		hc.take_damage(attack_damage, self)
+	var heathcomponent := target.get_node_or_null("HealthComponent") as HealthComponent
+	if heathcomponent:
+		heathcomponent.take_damage(attack_damage, self)
 
 
 func _on_died() -> void:

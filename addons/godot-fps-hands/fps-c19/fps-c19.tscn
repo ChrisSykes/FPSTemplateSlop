@@ -122,3 +122,6 @@ transform = Transform3D(0.36578494, -0.7646198, 0.53062075, -0.91094303, -0.1772
 libraries/Animations = SubResource("AnimationLibrary_knx60")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="2" unique_id=2489549]
+
+[node name="Marker3D" type="Marker3D" parent="." index="3" unique_id=1688716392]
+transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, 5.191262e-06, 15.126138, 34.380184)

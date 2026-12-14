@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://i3m5bfgkoal5" path="res://assets/scripts/player/grounded_state.gd" id="12_kqh78"]
 [ext_resource type="Script" uid="uid://bebmfydd4485t" path="res://assets/scripts/player/components/moving_state.gd" id="13_mxnws"]
 [ext_resource type="Script" uid="uid://ds48jituph1fk" path="res://assets/scripts/player/components/walking_state.gd" id="14_3y0ka"]
+[ext_resource type="PackedScene" uid="uid://0qb3al5k4hkf" path="res://scenes/Weapons/bullet_tracer.gd.tscn" id="14_e1k1n"]
 [ext_resource type="Script" uid="uid://pqg2qigxfaeb" path="res://scenes/player/sprinting_state.gd" id="15_m6lbn"]
 [ext_resource type="Script" uid="uid://dc6qpo7vkw2fc" path="res://scenes/player/standing_state.gd" id="16_rgtnl"]
 [ext_resource type="Script" uid="uid://cqf7wd0ws7it2" path="res://assets/scripts/player/airborne_state.gd" id="17_cv1cy"]
@@ -49,9 +50,7 @@
 
 [node name="PlayerController" type="CharacterBody3D" unique_id=357868362 node_paths=PackedStringArray("camera", "camera_effects", "weapon_controller", "state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "step_handler", "health_component") groups=["player"]]
 collision_layer = 2
-collision_mask = 7
 script = ExtResource("1_0cfoe")
-debug = null
 camera = NodePath("CameraController")
 camera_effects = NodePath("CameraController/Camera3D")
 weapon_controller = NodePath("Components/WeaponController")
@@ -62,7 +61,6 @@ crouch_check = NodePath("CrouchCast3D")
 interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
 step_handler = NodePath("Components/StepHandler")
 health_component = NodePath("HealthComponent")
-crouch_speed = null
 
 [node name="HealthComponent" type="Node" parent="." unique_id=574542976]
 script = ExtResource("2_w8fo0")
@@ -78,10 +76,10 @@ propagate_maximum_size = false
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 36.0
-offset_top = 862.0
-offset_right = 531.0
-offset_bottom = 1047.0
+offset_left = 17.0
+offset_top = 653.0
+offset_right = 512.0
+offset_bottom = 838.0
 grow_horizontal = 1
 grow_vertical = 1
 accessibility_region = true
@@ -115,9 +113,12 @@ enable_tilt = false
 enable_headbob = false
 bob_frequency = 3.0
 
-[node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1708174701]
+[node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1708174701 node_paths=PackedStringArray("interactor")]
 target_position = Vector3(0, 0, -3)
+collision_mask = 2
+collide_with_areas = true
 script = ExtResource("4_cv1cy")
+interactor = NodePath("../../..")
 
 [node name="Components" type="Node" parent="." unique_id=387722578]
 
@@ -130,17 +131,23 @@ script = ExtResource("7_aoka8")
 player = NodePath("../..")
 camera = NodePath("../../CameraController/Camera3D")
 audio_player = NodePath("AudioPlayer")
+tracer_scene = ExtResource("14_e1k1n")
 weapon_model_parent = NodePath("../../CameraController/Camera3D")
 weapon_state_chart = NodePath("../../WeaponStateChart")
 bullet_hole_scene = ExtResource("10_4e2q6")
 ide_sway = false
 look_sway = false
+idle_sway_frequency = null
 idle_sway_amplitude = Vector2(0.01, 0.01)
 idle_sway_stiffness = 20.0
 idle_sway_damping = 1.0
 look_lag_divisor = 30.0
 look_lag_rotation_max = 30.0
 look_lag_position_scale = 0.2
+strafe_tilt_scale = null
+strafe_tilt_max = null
+strafe_tilt_stiffness = null
+strafe_tilt_damping = null
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
