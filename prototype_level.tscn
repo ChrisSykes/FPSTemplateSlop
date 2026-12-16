@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dy1y36piaxfr3"]
 
 [ext_resource type="Texture2D" uid="uid://bjhfotykd36n4" path="res://scenes/environment/1x1.png" id="1_qm13l"]
+[ext_resource type="PackedScene" uid="uid://dtpdp03hvjs5s" path="res://scenes/environment/platform_example.tscn" id="3_qkken"]
 [ext_resource type="PackedScene" uid="uid://y5dx0cawdcr7" path="res://scenes/box_template.tscn" id="3_yjhn6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjhn6"]
@@ -33,19 +34,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.605963, 0.12411547, -8.947
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10163593, 1.6703497, -0.8701105)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4" unique_id=1447045390 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0049524307, 1.0218617, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 3, -3.5)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4" unique_id=1679054861 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005706787, 0.99872994, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 2.5, -0.87)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=967223862 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0057063103, 0.9855566, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 3, -2)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=417123904 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 1.0052419, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038, 3, -2)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=1438255796 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 0.93484354, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038, 3, -2)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=1155524495 instance=ExtResource("3_yjhn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 1.0320334, -0.8701105)
@@ -109,6 +110,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 0.37118876, -0.87
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=990526642 instance=ExtResource("3_yjhn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 0.37118876, -0.8701105)
+
+[node name="PlatformExercise_1" type="Node" parent="Geometry" unique_id=157670850]
+
+[node name="PlatformExample" parent="Geometry/PlatformExercise_1" unique_id=801032864 instance=ExtResource("3_qkken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.797, 32, -43.938522)
+
+[node name="PlatformExample2" parent="Geometry/PlatformExercise_1" unique_id=1633132335 instance=ExtResource("3_qkken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.712, 32, -49.381523)
+
+[node name="PlatformExample3" parent="Geometry/PlatformExercise_1" unique_id=418751360 instance=ExtResource("3_qkken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.676, 32, -57.351524)
+
+[node name="PlatformExample5" parent="Geometry/PlatformExercise_1" unique_id=1771024453 instance=ExtResource("3_qkken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.601, 32, -64.04053)
+
+[node name="PlatformExample4" parent="Geometry/PlatformExercise_1" unique_id=1718231037 instance=ExtResource("3_qkken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.783, 32, -71.62753)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Geometry/PlatformExercise_1" unique_id=687062601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6677017, 32, -26.087639)
+light_energy = 6.034
+light_indirect_energy = 2.12
+shadow_enabled = true
+omni_range = 24.489
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Geometry/PlatformExercise_1" unique_id=2110071478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6677017, 51.058273, -55.066147)
+light_energy = 6.034
+light_indirect_energy = 2.12
+shadow_enabled = true
+omni_range = 24.489
 
 [node name="platforms_1" type="Node" parent="." unique_id=2135381576]
 

@@ -26,7 +26,6 @@
 [ext_resource type="PackedScene" uid="uid://tmxcgn3o8uvl" path="res://scenes/environment/pickups/ammo_pickup_federal_white9mm.tscn" id="16_dwqa6"]
 [ext_resource type="PackedScene" uid="uid://baaavwnfq5t2u" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sawnoff_animated.glb" id="16_m6y63"]
 [ext_resource type="PackedScene" uid="uid://y5dx0cawdcr7" path="res://scenes/box_template.tscn" id="20_501xk"]
-[ext_resource type="PackedScene" uid="uid://dtpdp03hvjs5s" path="res://scenes/environment/platform_example.tscn" id="22_24q0b"]
 [ext_resource type="PackedScene" uid="uid://o1l4k13uqu7k" path="res://scenes/environment/pickups/health_pickup.tscn" id="22_dwqa6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
@@ -69,19 +68,34 @@ text = "HOLDER"
 
 [node name="HPBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI" unique_id=847646593]
 unique_name_in_owner = true
-offset_left = 792.0
-offset_top = 934.0
-offset_right = 1107.0
-offset_bottom = 981.0
+offset_left = 70.0
+offset_top = 904.0
+offset_right = 385.0
+offset_bottom = 951.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 
 [node name="HPLabel" type="Label" parent="Managers/GUIManager/GeneralUI" unique_id=1583272578]
-offset_left = 850.0
-offset_top = 984.0
-offset_right = 1052.0
-offset_bottom = 1053.0
+offset_left = 121.0
+offset_top = 965.0
+offset_right = 323.0
+offset_bottom = 1034.0
 theme_override_font_sizes/font_size = 50
 text = "HOLDER"
+
+[node name="ProgressBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI" unique_id=2086701935]
+offset_left = 557.0
+offset_top = 1020.0
+offset_right = 1363.0
+offset_bottom = 1047.0
+
+[node name="LevelLabel" type="Label" parent="Managers/GUIManager/GeneralUI/ProgressBar" unique_id=262883661]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -64.0
+offset_right = 131.0
+offset_bottom = -9.0
+theme_override_font_sizes/font_size = 40
+text = "Level: 1"
 
 [node name="DamageFeedback" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1887798789 node_paths=PackedStringArray("health_component")]
 script = ExtResource("4_64la1")
@@ -190,37 +204,6 @@ collision_mask = 3
 [node name="Destructible_box" parent="CurrentLevel/PrototypeLevel" unique_id=1641466202 instance=ExtResource("13_m6y63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9114809, 0.80929375, 7.2629137)
 
-[node name="PlatformExercise_1" type="Node" parent="CurrentLevel/PrototypeLevel" unique_id=835551693]
-
-[node name="PlatformExample" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=432587250 instance=ExtResource("22_24q0b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.797, 19.609531, -39.38631)
-
-[node name="PlatformExample2" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=801032864 instance=ExtResource("22_24q0b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.712, 22.609531, -44.82931)
-
-[node name="PlatformExample3" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=408006904 instance=ExtResource("22_24q0b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.676, 24.609531, -52.799313)
-
-[node name="PlatformExample5" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=1190043786 instance=ExtResource("22_24q0b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.601, 27.609531, -59.48831)
-
-[node name="PlatformExample4" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=255681094 instance=ExtResource("22_24q0b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.783, 30.609531, -67.07532)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=465494192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6677017, 35.665222, -21.535427)
-light_energy = 6.034
-light_indirect_energy = 2.12
-shadow_enabled = true
-omni_range = 24.489
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="CurrentLevel/PrototypeLevel/PlatformExercise_1" unique_id=270070789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6677017, 37.518837, -62.226826)
-light_energy = 6.034
-light_indirect_energy = 2.12
-shadow_enabled = true
-omni_range = 24.489
-
 [node name="BoxTemplate" parent="CurrentLevel" unique_id=1286728835 instance=ExtResource("20_501xk")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.847778, 0.646173, 1.2872429)
 
@@ -230,12 +213,11 @@ environment = SubResource("Environment_g4v7s")
 [node name="PlayerController" parent="." unique_id=357868362 instance=ExtResource("3_qoi2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
 
-[node name="WeaponController" parent="PlayerController/Components" parent_id_path=PackedInt32Array(357868362, 387722578) index="1" unique_id=991839441]
-idle_sway_frequency = 0.8
-strafe_tilt_scale = 0.3
-strafe_tilt_max = 0.08
-strafe_tilt_stiffness = 80.0
-strafe_tilt_damping = 10.0
+[node name="StateChartDebugger" parent="PlayerController" index="2" unique_id=1867735325]
+visible = false
+
+[node name="StateChartDebugger2" parent="PlayerController" index="11" unique_id=791667453]
+visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=683949472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1178045, 0)

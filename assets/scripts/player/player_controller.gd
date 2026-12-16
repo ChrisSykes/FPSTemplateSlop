@@ -25,6 +25,7 @@ class_name PlayerController extends CharacterBody3D
 @export var sprint_speed : float = 5.0
 @export var crouch_speed : float = -5.0
 @export_category("Jump Settings")
+@export_range(0.0, 1.0) var air_control: float = 0.0
 @export var jump_velocity : float = 7.0
 @export var fall_velocity_threshold : float = -5.0
 
@@ -68,16 +69,24 @@ func _physics_process(delta: float) -> void:
 
 	_input_dir = Input.get_vector("move_left","move_right","move_forward","move_backward")
 	#diagonal movement
-	var current_velocity = Vector2(_movement_velocity.x, _movement_velocity.z)
 	var direction = (transform.basis * Vector3(_input_dir.x, 0, _input_dir.y)).normalized()
-	
-	
-	if direction:
-			#make it even with lerp, to not speed at diagonal movement
-		current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * speed, acceleration)
-	else: 
-		var forward_back = transform.basis.z * _input_dir.y  # ignores _input_dir.x completely
-		current_velocity = Vector2(forward_back.x, forward_back.z) * speed
+	var current_velocity: Vector2
+	if is_on_floor():
+		current_velocity = Vector2(_movement_velocity.x, _movement_velocity.z)
+
+		if direction:
+				#make it even with lerp, to not speed at diagonal movement
+			current_velocity = lerp(current_velocity, Vector2(direction.x, direction.z) * speed, acceleration)
+		else: 
+			var forward_back = transform.basis.z * _input_dir.y  # ignores _input_dir.x completely
+			current_velocity = Vector2(forward_back.x, forward_back.z) * speed
+	else:
+		# In the air: keep the momentum we actually have (read from velocity,
+		# so hitting a wall mid-air still slows us down correctly)
+		current_velocity = Vector2(velocity.x, velocity.z)
+		if air_control > 0.0 and direction:
+			current_velocity = current_velocity.lerp(Vector2(direction.x, direction.z) * speed, air_control)
+
 	_movement_velocity = Vector3(current_velocity.x, velocity.y, current_velocity.y)
 	velocity = _movement_velocity
 	move_and_slide()

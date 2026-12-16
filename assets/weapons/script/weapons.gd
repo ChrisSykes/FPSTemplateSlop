@@ -26,7 +26,7 @@ class_name Weapon extends Resource
 @export var is_hitscan: bool = true
 @export var weapon_model: PackedScene
 @export var projectile_scene: PackedScene
-
+@export var tracer_enabled: bool = true
 
 @export var pellet_count: int = 0
 @export var spread_angle: float = 0.0 

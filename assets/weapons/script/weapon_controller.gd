@@ -38,6 +38,7 @@ var _idle_delay_timer: float = -1.0   # -1 = nothing pending
 var current_weapon: Weapon
 var current_weapon_model: Node3D
 var muzzle: Node3D
+var _shots_fired: int = 0
 var can_fire_next: bool = true
 var fire_rate_timer: float = 0.0
 
@@ -168,6 +169,9 @@ func _perform_hitscan() -> void:
 		_spawn_tracer(end_point)
 		
 func _spawn_tracer(end_point: Vector3) -> void:
+	if not current_weapon.tracer_enabled:
+		return
+		
 	if tracer_scene == null:
 		return
 

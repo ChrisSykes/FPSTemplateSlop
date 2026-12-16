@@ -83,6 +83,7 @@ offset_bottom = 838.0
 grow_horizontal = 1
 grow_vertical = 1
 accessibility_region = true
+enabled = false
 initial_node_to_watch = NodePath("../StateChart")
 
 [node name="PlaceholderMesh" type="MeshInstance3D" parent="." unique_id=736019558]
@@ -137,17 +138,12 @@ weapon_state_chart = NodePath("../../WeaponStateChart")
 bullet_hole_scene = ExtResource("10_4e2q6")
 ide_sway = false
 look_sway = false
-idle_sway_frequency = null
 idle_sway_amplitude = Vector2(0.01, 0.01)
 idle_sway_stiffness = 20.0
 idle_sway_damping = 1.0
 look_lag_divisor = 30.0
 look_lag_rotation_max = 30.0
 look_lag_position_scale = 0.2
-strafe_tilt_scale = null
-strafe_tilt_max = null
-strafe_tilt_stiffness = null
-strafe_tilt_damping = null
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
@@ -156,6 +152,7 @@ volume_db = -15.0
 [node name="StepHandler" type="Node" parent="Components" unique_id=573014307 node_paths=PackedStringArray("player")]
 script = ExtResource("9_rm031")
 player = NodePath("../..")
+vault_height = 2.0
 
 [node name="MantleHandler" type="Node" parent="Components" unique_id=57078749]
 
@@ -312,6 +309,7 @@ offset_left = 1571.0
 offset_top = 658.0
 offset_right = -60.0
 offset_bottom = -196.0
+enabled = false
 initial_node_to_watch = NodePath("../WeaponStateChart")
 
 [node name="WeaponStateChart" type="Node" parent="." unique_id=1132727810]
