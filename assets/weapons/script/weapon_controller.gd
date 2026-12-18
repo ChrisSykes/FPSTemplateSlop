@@ -33,6 +33,7 @@ class_name WeaponController extends Node
 @export var strafe_tilt_damping: float = 10.0
 
 signal aiming_changed(aiming: bool)
+@export_range(0.0, 1.0, 0.01) var gun_volume: float = 0.3
 
 @export_group("ADS")
 @export var hold_to_aim: bool = true
@@ -77,7 +78,16 @@ var _camera_rotation_rate: Vector3 = Vector3.ZERO
 var _strafe_tilt: float = 0.0
 var _strafe_tilt_velocity: float = 0.0
 
+const SFX_POOL_SIZE := 50
+
+var _sfx_pool: Array[AudioStreamPlayer] = []
+var _sfx_index := 0
+var volume_db: float = -15.0
+var _base_volume_db := -15.0
+
+
 func _ready() -> void: 
+	_build_sfx_pool()
 	if current_weapon:
 		spawn_weapon_model()
 	
@@ -159,8 +169,6 @@ func _find_muzzle(model: Node) -> Node3D:
 			return found
 	return null
 
-
-
 func spawn_weapon_model():
 	if current_weapon_model:
 		current_weapon_model.queue_free()
@@ -201,7 +209,7 @@ func can_fire () -> bool:
 func fire_weapon() -> void: 
 	if can_fire(): 
 		Managers.weapon_manager.use_ammo(Managers.weapon_manager.current_slot)
-		_play_sound(current_weapon.fire_sound)
+		_play_sound(current_weapon.fire_sound, 0.0, 0.0, 0.0)
 		var interval := 1.0 / current_weapon.fire_rate
 		var played: bool
 		if current_weapon.fit_fire_animation:
@@ -214,7 +222,7 @@ func fire_weapon() -> void:
 
 		#fire cooldown
 		can_fire_next = false
-		fire_rate_timer = 1.0 / current_weapon.fire_rate
+		fire_rate_timer = interval + clampf(fire_rate_timer, -interval, 0.0)
 
 		if current_weapon.is_hitscan:
 			_perform_hitscan()
@@ -222,7 +230,7 @@ func fire_weapon() -> void:
 			_spawn_projectile()
 		_apply_recoil()
 	elif not has_ammo():
-		_play_sound(current_weapon.empty_sound)
+		_play_sound(current_weapon.fire_sound, 0.0, 0.0, 0.0)
 
 func _apply_recoil() -> void:
 	print("apply_recoil | recoil: ", recoil, " | profile: ", current_weapon.recoil_profile)
@@ -546,12 +554,27 @@ func apply_offsets(delta) -> void:
 	current_weapon_model.position = pos + idle_offset + look_offset
 	current_weapon_model.rotation = base_weapon_rotation + strafe_tilt
 
-func _play_sound(stream: AudioStream, pitch_variation: float = 0.05) -> void:
-	if not stream or not audio_player:
+func _build_sfx_pool() -> void:
+	if audio_player:
+		_base_volume_db = audio_player.volume_db
+	for i in SFX_POOL_SIZE:
+		var audioplayer := AudioStreamPlayer.new()
+		if audio_player:
+			audioplayer.bus = audio_player.bus
+			audioplayer.volume_db = audio_player.volume_db
+			audioplayer.max_polyphony = audio_player.max_polyphony
+		add_child(audioplayer)
+		_sfx_pool.append(audioplayer)
+		
+func _play_sound(audio_player: AudioStream, pitch_variation: float = 0.05, volume_db: float = 0.0, volume_variation_db: float = 0.0) -> void:
+	if not audio_player or _sfx_pool.is_empty():
 		return
-	audio_player.stream = stream
-	audio_player.pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
-	audio_player.play()
+	var audioplayer: AudioStreamPlayer = _sfx_pool[_sfx_index]
+	_sfx_index = (_sfx_index + 1) % SFX_POOL_SIZE
+	audioplayer.stream = audio_player
+	audioplayer.pitch_scale = randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
+	audioplayer.volume_db = linear_to_db(gun_volume) + volume_db
+	audioplayer.play()
 	
 
 func _setup_animation_player() -> void:

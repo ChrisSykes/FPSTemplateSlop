@@ -156,7 +156,6 @@ look_lag_position_scale = 0.2
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
-volume_db = -15.0
 
 [node name="StepHandler" type="Node" parent="Components" unique_id=573014307 node_paths=PackedStringArray("player")]
 script = ExtResource("9_rm031")
