@@ -3,7 +3,6 @@ class_name Weapon extends Resource
 
 @export var weapon_name: String = ""
 
-
 @export_group("Ammo")
 @export var max_ammo: int = 12
 @export var max_reserve_ammo: int = 96
@@ -21,17 +20,24 @@ class_name Weapon extends Resource
 @export_range(0, 100) var accuracy: int = 100
 
 
-
 @export var projectile_speed: float = 50.0 
 @export var is_hitscan: bool = true
 @export var weapon_model: PackedScene
 @export var projectile_scene: PackedScene
 @export var tracer_enabled: bool = true
-
 @export var pellet_count: int = 0
 @export var spread_angle: float = 0.0 
 
 @export var weapon_position: Vector3 = Vector3(0.2, -0.2, -0.3)
+@export_group("Recoil")
+@export var recoil_profile: RecoilProfile
+@export_group("ADS")
+@export var can_ads: bool = true       
+@export var ads_position: Vector3
+@export var ads_sight_distance: float = 0.3
+@export var ads_fov_delta: float = 20.0
+@export var ads_speed: float = 12.0
+@export var ads_spread_multiplier: float = 0.4
 
 @export_group("Audio")
 @export var fire_sound: AudioStream

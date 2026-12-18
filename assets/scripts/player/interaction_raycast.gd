@@ -13,7 +13,11 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	#safeguard to not crash and have null 
 	var hit: Object = get_collider() if is_colliding() else null
+	#if hit:
+		#print("Ray hits: ", hit.name, " | interact: ", hit.has_method("interact"))
 	var new_target: Node = hit if (hit != null and hit.has_method("interact")) else null
+	
+	
 
 	if new_target != current_interactable:
 		current_interactable = new_target

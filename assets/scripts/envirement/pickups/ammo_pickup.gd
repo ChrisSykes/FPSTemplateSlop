@@ -1,6 +1,6 @@
 class_name AmmoPickup extends BasePickup
 
-@export var weapon_slot : int
+@export var weapon_slot : int = 2
 @export var ammo_ammount: int = 10   # reserve ammo added (name kept so your scenes don't break)
 
 func can_pickup(player: PlayerController) -> bool:

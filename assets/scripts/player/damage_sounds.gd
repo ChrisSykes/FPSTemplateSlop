@@ -34,10 +34,10 @@ var _last_pain_ms : int = -100000
 
 func _ready() -> void:
 	for i in POOL_SIZE:
-		var p := AudioStreamPlayer.new()
-		p.bus = bus
-		add_child(p)
-		_pool.append(p)
+		var pool := AudioStreamPlayer.new()
+		pool.bus = bus
+		add_child(pool)
+		_pool.append(pool)
 
 	if health_component == null:
 		health_component = get_parent().get_node_or_null("HealthComponent")
@@ -52,19 +52,17 @@ func _on_damage_taken(amount: float, _source: Node3D) -> void:
 		return
 
 	var ratio := clampf(amount / maxf(health_component.max_health, 1.0), 0.0, 1.0)
-	var strength := clampf(ratio * 4.0, 0.0, 1.0)                 # 0 = tiny hit, 1 = big hit
+	var strength := clampf(ratio * 4.0, 0.0, 1.0)
 	var loudness := lerpf(weakest_hit_volume_db, 0.0, strength)
 
-	# 1) impact layers: weak hits get 1, strong hits up to impact_layers
 	var layers := clampi(1 + int(ratio / 0.1), 1, impact_layers)
 	for i in layers:
 		_play_layer(impact_sounds, "impact", impact_volume_db + loudness, 1.0, i * randf_range(0.0, 0.03))
 
-	# 2) heavy hit: extra low-pitched thump
 	if ratio >= heavy_threshold:
 		_play_layer(heavy_sounds, "heavy", heavy_volume_db, 0.9, 0.0)
 
-	# 3) pain voice, rate limited
+
 	var now := Time.get_ticks_msec()
 	if ratio >= pain_min_damage_ratio and randf() < pain_chance \
 			and now - _last_pain_ms >= int(pain_cooldown * 1000.0):
@@ -84,25 +82,25 @@ func _play_layer(sounds: Array[AudioStream], group: String, volume_db: float,
 		if not is_inside_tree():
 			return
 
-	var p := _pool[_pool_index]
-	_pool_index = (_pool_index + 1) % _pool.size()   # round robin: steals the oldest if all busy
-	p.stream = stream
-	p.volume_db = volume_db
-	p.pitch_scale = base_pitch * randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
-	p.play()
+	var pool := _pool[_pool_index]
+	_pool_index = (_pool_index + 1) % _pool.size()
+	pool.stream = stream
+	pool.volume_db = volume_db
+	pool.pitch_scale = base_pitch * randf_range(1.0 - pitch_variation, 1.0 + pitch_variation)
+	pool.play()
 
 
-## Random pick that avoids the last few sounds of the same group.
+
 func _pick(sounds: Array[AudioStream], group: String) -> AudioStream:
 	var recent : Array = _recent.get(group, [])
 	var history := mini(3, sounds.size() - 1)
-	var idx := randi() % sounds.size()
+	var index := randi() % sounds.size()
 	var tries := 0
-	while recent.has(idx) and tries < 10:
-		idx = randi() % sounds.size()
+	while recent.has(index) and tries < 10:
+		index = randi() % sounds.size()
 		tries += 1
-	recent.append(idx)
+	recent.append(index)
 	while recent.size() > history:
 		recent.pop_front()
 	_recent[group] = recent
-	return sounds[idx]
+	return sounds[index]

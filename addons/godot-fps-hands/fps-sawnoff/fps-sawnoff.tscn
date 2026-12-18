@@ -213,3 +213,6 @@ volume_db = -20.0
 
 [node name="Marker3D" type="Marker3D" parent="." index="4" unique_id=937493225]
 transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, 7.603531e-06, 5.639074, 50.355923)
+
+[node name="ADSPoint" type="Marker3D" parent="." index="5" unique_id=892111898]
+transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, 0.03036856, 7.52507, -4.5855266e-09)

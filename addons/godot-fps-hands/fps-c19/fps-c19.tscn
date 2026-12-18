@@ -125,3 +125,6 @@ libraries/Animations = SubResource("AnimationLibrary_knx60")
 
 [node name="Marker3D" type="Marker3D" parent="." index="3" unique_id=1688716392]
 transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, 5.191262e-06, 15.126138, 34.380184)
+
+[node name="ADSPoint" type="Marker3D" parent="." index="4" unique_id=1172643186]
+transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, 2.9022951e-06, 17.125767, 19.221035)

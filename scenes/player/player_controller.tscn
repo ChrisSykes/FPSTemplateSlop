@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bwad7dbpvxkbc" path="res://assets/weapons/script/weapon_controller.gd" id="7_aoka8"]
 [ext_resource type="AudioStream" uid="uid://co6v2owhpxtua" path="res://addons/halo_samples/impact_sounds_sniper/sniper_proj_flesh4.wav" id="7_ghqcp"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="7_nwn0c"]
+[ext_resource type="Script" uid="uid://drri05812e86y" path="res://assets/scripts/player/exp/experience_component.gd" id="8_1q82e"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="8_y4pjd"]
 [ext_resource type="Script" uid="uid://cmqsli8un6pgo" path="res://assets/scripts/player/components/state_machine.gd" id="9_rkuj1"]
 [ext_resource type="Script" uid="uid://jtpop1p6yipt" path="res://scenes/player/step_handler.gd" id="9_rm031"]
@@ -31,6 +32,7 @@
 [ext_resource type="Script" uid="uid://dc6qpo7vkw2fc" path="res://scenes/player/standing_state.gd" id="16_rgtnl"]
 [ext_resource type="Script" uid="uid://cqf7wd0ws7it2" path="res://assets/scripts/player/airborne_state.gd" id="17_cv1cy"]
 [ext_resource type="Script" uid="uid://cqui2knv6tja3" path="res://scenes/player/crouching_state.gd" id="17_ggkdx"]
+[ext_resource type="Script" uid="uid://bq2kfbbu7ph51" path="res://assets/weapons/script/recoil_controller.gd" id="18_ghqcp"]
 [ext_resource type="Script" uid="uid://sqvqe0ih507h" path="res://assets/weapons/script/weapon_state_machine.gd" id="24_oal2v"]
 [ext_resource type="Script" uid="uid://xpyyu5l5pr18" path="res://assets/weapons/script/weapon_state.gd" id="25_fq3by"]
 [ext_resource type="Script" uid="uid://c74lmfvp25j0k" path="res://assets/weapons/script/states/weapon_idle_state.gd" id="25_ii78e"]
@@ -71,6 +73,13 @@ script = ExtResource("3_4d3rl")
 health_component = NodePath("../HealthComponent")
 impact_sounds = Array[AudioStream]([ExtResource("4_77dd7"), ExtResource("5_e1k1n"), ExtResource("6_1q82e"), ExtResource("7_ghqcp")])
 
+[node name="ExperienceComponent" type="Node" parent="." unique_id=2071242950 node_paths=PackedStringArray("health_component") groups=["experience"]]
+script = ExtResource("8_1q82e")
+max_level = 10
+health_component = NodePath("../HealthComponent")
+growth = 2.0
+health_per_level = 10.0
+
 [node name="StateChartDebugger" parent="." unique_id=1867735325 instance=ExtResource("2_y4pjd")]
 propagate_maximum_size = false
 anchors_preset = 0
@@ -101,22 +110,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("SphereShape3D_yf5fn")
 target_position = Vector3(0, 0.5, 0)
 
-[node name="CameraController" type="Node3D" parent="." unique_id=1686588137 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
+[node name="CameraController" type="Node3D" parent="." unique_id=1686588137 node_paths=PackedStringArray("player_controller", "component_mouse_capture", "recoil")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("1_iivv4")
 player_controller = NodePath("..")
 component_mouse_capture = NodePath("../Components/MouseCapture")
+recoil = NodePath("../Components/RecoilController")
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=199343769 node_paths=PackedStringArray("player")]
 script = ExtResource("5_0l0yx")
 player = NodePath("../..")
 enable_tilt = false
-enable_headbob = false
-bob_frequency = 3.0
 
 [node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1708174701 node_paths=PackedStringArray("interactor")]
 target_position = Vector3(0, 0, -3)
-collision_mask = 2
+collision_mask = 17
 collide_with_areas = true
 script = ExtResource("4_cv1cy")
 interactor = NodePath("../../..")
@@ -127,7 +135,7 @@ interactor = NodePath("../../..")
 script = ExtResource("1_4q5nu")
 mouse_sensitivity = 0.001
 
-[node name="WeaponController" type="Node" parent="Components" unique_id=991839441 node_paths=PackedStringArray("player", "camera", "audio_player", "weapon_model_parent", "weapon_state_chart")]
+[node name="WeaponController" type="Node" parent="Components" unique_id=991839441 node_paths=PackedStringArray("player", "camera", "audio_player", "weapon_model_parent", "weapon_state_chart", "recoil")]
 script = ExtResource("7_aoka8")
 player = NodePath("../..")
 camera = NodePath("../../CameraController/Camera3D")
@@ -136,6 +144,7 @@ tracer_scene = ExtResource("14_e1k1n")
 weapon_model_parent = NodePath("../../CameraController/Camera3D")
 weapon_state_chart = NodePath("../../WeaponStateChart")
 bullet_hole_scene = ExtResource("10_4e2q6")
+recoil = NodePath("../RecoilController")
 ide_sway = false
 look_sway = false
 idle_sway_amplitude = Vector2(0.01, 0.01)
@@ -153,8 +162,10 @@ volume_db = -15.0
 script = ExtResource("9_rm031")
 player = NodePath("../..")
 vault_height = 2.0
+vault_duration = 0.3
 
-[node name="MantleHandler" type="Node" parent="Components" unique_id=57078749]
+[node name="RecoilController" type="Node" parent="Components" unique_id=2045916108]
+script = ExtResource("18_ghqcp")
 
 [node name="StateChart" type="Node" parent="." unique_id=1314209628]
 script = ExtResource("4_2k8ub")

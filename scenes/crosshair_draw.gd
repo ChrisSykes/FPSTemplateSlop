@@ -84,7 +84,9 @@ func _draw() -> void:
 			var to := d * (hit_marker_gap + hit_marker_length)
 			draw_line(from, to, outline, hit_marker_thickness + 2.0, true)
 			draw_line(from, to, c, hit_marker_thickness, true)
-
+			
+func set_aiming(aiming: bool) -> void:
+	visible = not aiming
 
 # --- setters (live update in the editor) ---
 func _set_line_length(v: float) -> void: line_length = v; queue_redraw()

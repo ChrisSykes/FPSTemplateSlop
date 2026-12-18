@@ -45,8 +45,11 @@ var speed : float = 0.0
 var current_fall_velocity : float 
 var previous_velocity : Vector3
 
+var aim_sens_multiplier: float = 1.0
+var aim_speed_multiplier: float = 1.0
 
 func _ready() -> void:
+	self.get_tree().root.print_tree_pretty()
 	
 	add_to_group("player")   # enemies find the player through this group
 	if health_component == null:
@@ -56,6 +59,8 @@ func _ready() -> void:
 		health_component.died.connect(_on_died)
 	else:
 		push_warning("PlayerController: no HealthComponent found")
+	
+	weapon_controller.aiming_changed.connect(_on_aiming_changed)
 
 func _physics_process(delta: float) -> void:
 	
@@ -153,3 +158,7 @@ func _on_died() -> void:
 
 	await get_tree().create_timer(death_restart_delay).timeout
 	get_tree().reload_current_scene()
+	
+func _on_aiming_changed(aiming: bool) -> void:
+	aim_sens_multiplier = 0.6 if aiming else 1.0
+	aim_speed_multiplier = 0.7 if aiming else 1.0

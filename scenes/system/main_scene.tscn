@@ -7,23 +7,23 @@
 [ext_resource type="Script" uid="uid://d3sy3vlgijuoa" path="res://assets/scripts/system/weapon_manager.gd" id="2_i0w0i"]
 [ext_resource type="PackedScene" uid="uid://c4g0s565c0uc5" path="res://scenes/player/player_controller.tscn" id="3_qoi2i"]
 [ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="3_w0y2p"]
+[ext_resource type="Script" uid="uid://dwi7u24viopqx" path="res://assets/scripts/player/exp/experience_bar.gd" id="4_24q0b"]
 [ext_resource type="Script" uid="uid://vx0t48yb5tu8" path="res://assets/scripts/player/damage_feedback.gd" id="4_64la1"]
 [ext_resource type="PackedScene" uid="uid://c36uhkbmleyx6" path="res://scenes/user_interface.tscn" id="4_bvk2m"]
 [ext_resource type="Resource" uid="uid://uj6ay43vaqtq" path="res://assets/weapons/resources/pistol_data.tres" id="4_rc0n7"]
+[ext_resource type="Script" uid="uid://bcgndkxl7jl55" path="res://scenes/system/progress_bar.gd" id="5_b0gx0"]
 [ext_resource type="Resource" uid="uid://djvwhwkftwx7u" path="res://assets/weapons/resources/shotgun_data.tres" id="5_w0y2p"]
+[ext_resource type="FontFile" uid="uid://bq0epxucl1y21" path="res://addons/fonts/UAV-OSD-Mono.ttf" id="6_3knv7"]
 [ext_resource type="Resource" uid="uid://cyl5otpusvfru" path="res://assets/weapons/resources/knife_data.tres" id="6_tpgha"]
 [ext_resource type="Script" uid="uid://ccg2f2vf4ww12" path="res://assets/scripts/system/respawn_manger.gd" id="7_tyrqu"]
 [ext_resource type="Script" uid="uid://b50o2cj82ypdd" path="res://assets/scripts/system/respawn_spot.gd" id="8_0qtr7"]
 [ext_resource type="PackedScene" uid="uid://p3lag8hh5f51" path="res://scenes/environment/pickups/weapon_pickup.tscn" id="11_tyrqu"]
 [ext_resource type="Resource" uid="uid://bshwg3bfjps4w" path="res://assets/weapons/resources/pistol.tres" id="12_0qtr7"]
-[ext_resource type="PackedScene" uid="uid://dgdx283tqg73" path="res://scenes/environment/pickups/ammo_pickup.tscn" id="13_501xk"]
 [ext_resource type="PackedScene" uid="uid://cncvqrpt2pkre" path="res://destructible_box.tscn" id="13_m6y63"]
 [ext_resource type="PackedScene" uid="uid://dp1h5dgdho4m7" path="res://assets/models/enemy/simple_enemy.tscn" id="13_ufluw"]
 [ext_resource type="PackedScene" uid="uid://dsu1ev6ccyosx" path="res://addons/godot-fps-hands/fps-c19/resources/fps_pistol_animated.glb" id="14_ej42f"]
-[ext_resource type="PackedScene" uid="uid://b3bdrfl6p83l1" path="res://scenes/environment/pickups/ammo_pickup_federal_red9mm.tscn" id="15_3knv7"]
 [ext_resource type="PackedScene" uid="uid://c0yh0wo0rc3le" path="res://scenes/enemy/box_target_template.tscn" id="15_ftai4"]
 [ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="15_ntw5w"]
-[ext_resource type="PackedScene" uid="uid://tmxcgn3o8uvl" path="res://scenes/environment/pickups/ammo_pickup_federal_white9mm.tscn" id="16_dwqa6"]
 [ext_resource type="PackedScene" uid="uid://baaavwnfq5t2u" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sawnoff_animated.glb" id="16_m6y63"]
 [ext_resource type="PackedScene" uid="uid://y5dx0cawdcr7" path="res://scenes/box_template.tscn" id="20_501xk"]
 [ext_resource type="PackedScene" uid="uid://o1l4k13uqu7k" path="res://scenes/environment/pickups/health_pickup.tscn" id="22_dwqa6"]
@@ -59,12 +59,13 @@ damage_feedback = NodePath("DamageFeedback")
 layer = 2
 
 [node name="AmmoLabel" type="Label" parent="Managers/GUIManager/GeneralUI" unique_id=2013603665]
-offset_left = 1589.0
-offset_top = 942.0
-offset_right = 1822.0
-offset_bottom = 1041.0
+offset_left = 1515.0
+offset_top = 962.0
+offset_right = 1821.0
+offset_bottom = 1061.0
+theme_override_fonts/font = ExtResource("6_3knv7")
 theme_override_font_sizes/font_size = 50
-text = "HOLDER"
+text = "999/999"
 
 [node name="HPBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI" unique_id=847646593]
 unique_name_in_owner = true
@@ -75,27 +76,38 @@ offset_bottom = 951.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 
 [node name="HPLabel" type="Label" parent="Managers/GUIManager/GeneralUI" unique_id=1583272578]
-offset_left = 121.0
-offset_top = 965.0
-offset_right = 323.0
-offset_bottom = 1034.0
+offset_left = 72.0
+offset_top = 962.0
+offset_right = 378.0
+offset_bottom = 1031.0
+theme_override_fonts/font = ExtResource("6_3knv7")
 theme_override_font_sizes/font_size = 50
-text = "HOLDER"
+text = "100/100"
 
-[node name="ProgressBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI" unique_id=2086701935]
+[node name="ExpBar" type="Control" parent="Managers/GUIManager/GeneralUI" unique_id=774731787]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_24q0b")
+
+[node name="ProgressBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI/ExpBar" unique_id=2086701935]
+layout_mode = 0
 offset_left = 557.0
 offset_top = 1020.0
 offset_right = 1363.0
 offset_bottom = 1047.0
+script = ExtResource("5_b0gx0")
 
-[node name="LevelLabel" type="Label" parent="Managers/GUIManager/GeneralUI/ProgressBar" unique_id=262883661]
+[node name="LevelLabel" type="Label" parent="Managers/GUIManager/GeneralUI/ExpBar" unique_id=262883661]
 layout_mode = 0
-offset_left = 10.0
-offset_top = -64.0
-offset_right = 131.0
-offset_bottom = -9.0
+offset_left = 567.0
+offset_top = 962.0
+offset_right = 847.0
+offset_bottom = 1017.0
+theme_override_fonts/font = ExtResource("6_3knv7")
 theme_override_font_sizes/font_size = 40
-text = "Level: 1"
+text = "Level:"
 
 [node name="DamageFeedback" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1887798789 node_paths=PackedStringArray("health_component")]
 script = ExtResource("4_64la1")
@@ -140,34 +152,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.370801, 1.6480122, 2.49575
 script = ExtResource("8_0qtr7")
 metadata/_custom_type_script = "uid://b50o2cj82ypdd"
 
-[node name="AmmoPickup2" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=117807640 instance=ExtResource("13_501xk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9510374, -0.47636056, -0.124378204)
-collision_layer = 3
-collision_mask = 3
-weapon_slot = 3
-ammo_ammount = 4
-rotation_speed = 0.0
-float_height = 0.0
-float_speed = 0.0
-
-[node name="FederalRed" parent="Managers/RespawnManger/AmmoRespawnSpot/AmmoPickup2" unique_id=1319816106 instance=ExtResource("15_3knv7")]
-
-[node name="AmmoPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=622128240 instance=ExtResource("13_501xk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8973541, -0.51040936, -1.6397319)
-collision_layer = 3
-collision_mask = 3
-weapon_slot = 2
-ammo_ammount = 12
-rotation_speed = 0.0
-float_height = 0.0
-float_speed = 0.0
-
-[node name="FederalWhite" parent="Managers/RespawnManger/AmmoRespawnSpot/AmmoPickup" unique_id=838507902 instance=ExtResource("16_dwqa6")]
-
 [node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("11_tyrqu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7084498, 0, -3.4377856)
 weapon_slot = 2
 weapon_resource = ExtResource("12_0qtr7")
+ammo_amount = null
+rotation_speed = null
+float_height = null
+float_speed = null
 
 [node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup" index="1" unique_id=759259365]
 visible = false
@@ -182,6 +174,10 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3971906, -0.19270849, 1.578217)
 weapon_slot = 3
 weapon_resource = ExtResource("15_ntw5w")
+ammo_amount = null
+rotation_speed = null
+float_height = null
+float_speed = null
 
 [node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2" index="1" unique_id=759259365]
 visible = false
@@ -213,10 +209,10 @@ environment = SubResource("Environment_g4v7s")
 [node name="PlayerController" parent="." unique_id=357868362 instance=ExtResource("3_qoi2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
 
-[node name="StateChartDebugger" parent="PlayerController" index="2" unique_id=1867735325]
+[node name="StateChartDebugger" parent="PlayerController" index="3" unique_id=1867735325]
 visible = false
 
-[node name="StateChartDebugger2" parent="PlayerController" index="11" unique_id=791667453]
+[node name="StateChartDebugger2" parent="PlayerController" index="12" unique_id=791667453]
 visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=683949472]

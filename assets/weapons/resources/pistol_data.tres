@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_c4k2t")
 weapon = ExtResource("2_uwtmc")
+unlocked = true
 metadata/_custom_type_script = "uid://dfwmgpgnpgrbt"
