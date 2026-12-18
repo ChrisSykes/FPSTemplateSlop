@@ -25,3 +25,4 @@ func apply_pickup(player: PlayerController) -> void:
 		Managers.weapon_manager.unlock_weapon(weapon_slot, weapon_resource)
 		Managers.weapon_manager.switch_to_slot(weapon_slot)
 		print("Weapon Unlocked: ", weapon_resource.weapon_name)
+		

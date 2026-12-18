@@ -11,16 +11,16 @@ class_name CameraEffects extends Camera3D
 @export var enable_camera_shake : bool = true
 @export var enable_headbob : bool = true 
 
-@export_category("Weapon Kick")
-@export var weapon_decay : float = 0.5
-
 @export_category("Headbob")
 @export_range(0.0, 0.1, 0.001) var bob_pitch: float = 0.05
 @export_range(0.0, 0.1, 0.001) var bob_roll: float = 0.025
 @export_range(0.0, 0.04, 0.001) var bob_up: float = 0.005
 @export_range(3.0, 8.0, 0.1) var bob_frequency: float = 6.0
 
-
+@export_category("Damage Feedback")
+@export var damage_feedback : DamageFeedback
+@export var enable_blood_overlay : bool = true : set = _set_blood_overlay
+@export var enable_damage_indicators : bool = true : set = _set_damage_indicators
 
 @export_category("Kick and Recoil settings")
 @export_group("Run tilt")
@@ -51,6 +51,23 @@ var _step_timer : float = 0.0
 
 const MIN_SCREEN_SHAKE : float = 0.05
 const MAX_SCREEN_SHAKE : float = 0.5
+
+
+func _ready() -> void:
+	_apply_feedback_flags()
+	
+func _set_blood_overlay(v: bool) -> void:
+	enable_blood_overlay = v
+	_apply_feedback_flags()
+
+func _set_damage_indicators(v: bool) -> void:
+	enable_damage_indicators = v
+	_apply_feedback_flags()
+
+func _apply_feedback_flags() -> void:
+	if damage_feedback:
+		damage_feedback.enable_blood_overlay = enable_blood_overlay
+		damage_feedback.enable_direction_indicators = enable_damage_indicators
 
 
 func _process(delta: float) -> void:
@@ -102,10 +119,6 @@ func calculate_view_offset(delta):
 		
 		angles.x += damage_ratio * _damage_pitch
 		angles.z += damage_ratio * _damage_roll
-	#weapon Kick
-	if enable_weapon_kick: 
-		_weapon_kick_angles = _weapon_kick_angles.move_toward(Vector3.ZERO, weapon_decay * delta)
-		angles += _weapon_kick_angles
 		
 	if enable_headbob:
 		var pitch_delta = bob_sin * deg_to_rad(bob_pitch) * speed
@@ -136,10 +149,6 @@ func add_damage_kick(pitch: float, roll: float, source: Vector3):
 	_damage_roll = deg_to_rad(roll) * right_dot
 	_damage_timer = damage_time
 	
-func add_weapon_kick(pitch: float, yaw: float, roll: float):
-	_weapon_kick_angles.x += deg_to_rad(pitch)
-	_weapon_kick_angles.y += deg_to_rad(randf_range(-yaw, yaw))
-	_weapon_kick_angles.z += deg_to_rad(randf_range(-roll, roll))
 	
 func add_screen_shake(amount: float, seconds: float) -> void:
 	if _screen_shake_tween:

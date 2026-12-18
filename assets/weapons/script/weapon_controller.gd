@@ -3,12 +3,13 @@ class_name WeaponController extends Node
 @export var player: PlayerController
 @export var camera : Camera3D
 @export var audio_player: AudioStreamPlayer
-
-
+@export var tracer_scene: PackedScene
 
 @export var weapon_model_parent: Node3D
 @export var weapon_state_chart: StateChart
 @export var bullet_hole_scene : PackedScene
+
+@export var recoil: RecoilController
 
 @export_group("Visual Juice")
 @export var ide_sway : bool = true 
@@ -31,11 +32,27 @@ class_name WeaponController extends Node
 @export var strafe_tilt_stiffness: float = 80.0
 @export var strafe_tilt_damping: float = 10.0
 
+signal aiming_changed(aiming: bool)
+
+@export_group("ADS")
+@export var hold_to_aim: bool = true
+@export var action_ads: StringName = &"rmb"
+@export_range(0.0, 1.0) var ads_sway_multiplier: float = 0.25
+
+
+var is_aiming: bool = false
+var _ads_blend: float = 0.0
+var _hip_fov: float
+var _ads_point: Node3D
+var _sight_offset: Vector3
+
 var _anim_player: AnimationPlayer
 var _idle_delay_timer: float = -1.0   # -1 = nothing pending
 
 var current_weapon: Weapon
 var current_weapon_model: Node3D
+var muzzle: Node3D
+var _shots_fired: int = 0
 var can_fire_next: bool = true
 var fire_rate_timer: float = 0.0
 
@@ -63,6 +80,11 @@ var _strafe_tilt_velocity: float = 0.0
 func _ready() -> void: 
 	if current_weapon:
 		spawn_weapon_model()
+	
+	if camera:
+		_hip_fov = camera.fov
+	if current_weapon:
+		spawn_weapon_model()
 		
 func _process(delta: float) -> void: 
 	if fire_rate_timer > 0:
@@ -76,25 +98,101 @@ func _process(delta: float) -> void:
 			_idle_delay_timer = -1.0
 			play_idle()
 	
+	_update_ads(delta)
 	apply_offsets(delta)
-	_update_idle_sway(delta)
+	#_update_idle_sway(delta)
+	
+func can_aim() -> bool:
+	return current_weapon != null and current_weapon.can_ads and not is_reloading
+
+func set_aiming(value: bool) -> void:
+	if value and not can_aim():
+		return
+	if is_aiming == value:
+		return
+	is_aiming = value
+	aiming_changed.emit(is_aiming)
+	get_tree().call_group("crosshair", "set_aiming", is_aiming)
+	_update_idle_animation_for_ads()
+	
+func _update_idle_animation_for_ads() -> void:
+	if not _anim_player or not current_weapon:
+		return
+	var idle := current_weapon.idle_animation
+	if is_aiming:
+		_idle_delay_timer = -1.0
+		if _anim_player.current_animation == idle:
+			_anim_player.seek(0.0, true)
+			_anim_player.pause()
+	else:
+		if not _anim_player.is_playing() or _anim_player.current_animation == idle:
+			queue_idle()
+func _unhandled_input(event: InputEvent) -> void:
+	if not hold_to_aim and event.is_action_pressed(action_ads):
+		set_aiming(not is_aiming)
+
+func _update_ads(delta: float) -> void:
+	if hold_to_aim:
+		set_aiming(Input.is_action_pressed(action_ads))
+	if is_aiming and not can_aim():
+		set_aiming(false)
+
+	var target := 1.0 if is_aiming else 0.0
+	var speed := current_weapon.ads_speed if current_weapon else 12.0
+	_ads_blend = lerpf(_ads_blend, target, 1.0 - exp(-speed * delta))
+	if absf(_ads_blend - target) < 0.001:
+		_ads_blend = target
+
+	if camera and current_weapon:
+		camera.fov = lerpf(_hip_fov, _hip_fov - current_weapon.ads_fov_delta, _ads_blend)
 		
+func _get_ads_position() -> Vector3:
+	if not is_instance_valid(_ads_point) or not camera:
+		return current_weapon.ads_position
+	var target_global: Vector3 = camera.global_position - camera.global_transform.basis.z * current_weapon.ads_sight_distance
+	return weapon_model_parent.to_local(target_global) - _sight_offset
+		
+func _find_muzzle(model: Node) -> Node3D:
+	for muzzle_name in ["Muzzle", "MuzzlePoint"]:
+		var found := model.find_child(muzzle_name, true, false) as Node3D
+		if found:
+			return found
+	return null
+
+
+
 func spawn_weapon_model():
 	if current_weapon_model:
 		current_weapon_model.queue_free()
-		 
-	if current_weapon.weapon_model:
+		current_weapon_model = null   # important, see below
+		muzzle = null
+		_ads_point = null
+
+	if current_weapon and current_weapon.weapon_model:
 		current_weapon_model = current_weapon.weapon_model.instantiate()
 		weapon_model_parent.add_child(current_weapon_model)
-		
-		#Store the rotation the scene was authored with
+
+		muzzle = _find_muzzle(current_weapon_model)
+		if muzzle == null:
+			push_warning("%s: no node named 'Muzzle' in weapon model" % current_weapon.weapon_name)
+
 		base_weapon_rotation = current_weapon_model.rotation
 		current_weapon_model.position = current_weapon.weapon_position
-		
-		#Store base position for offset calculations
 		base_weapon_position = current_weapon.weapon_position
+
+		_ads_point = current_weapon_model.find_child("ADSPoint", true, false) as Node3D
+		if _ads_point:
+			print("ADSPoint path: ", current_weapon_model.get_path_to(_ads_point))
+			print("ADSPoint local pos: ", _ads_point.position)
+			print("ADSPoint parent: ", _ads_point.get_parent().name, " scale: ", _ads_point.get_parent().scale)
+			var sight_in_parent: Vector3 = weapon_model_parent.to_local(_ads_point.global_position)
+			_sight_offset = sight_in_parent - current_weapon_model.position
+		else:
+			push_warning("%s: no 'ADSPoint' marker, using ads_position" % current_weapon.weapon_name)
+
 		_setup_animation_player()
 		queue_idle()
+		
 
 func can_fire () -> bool: 
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
@@ -122,8 +220,17 @@ func fire_weapon() -> void:
 			_perform_hitscan()
 		else: 
 			_spawn_projectile()
+		_apply_recoil()
 	elif not has_ammo():
 		_play_sound(current_weapon.empty_sound)
+
+func _apply_recoil() -> void:
+	print("apply_recoil | recoil: ", recoil, " | profile: ", current_weapon.recoil_profile)
+	if recoil == null or current_weapon.recoil_profile == null:
+		return
+	# Optional: reduce recoil while aiming
+	var ads_mult := lerpf(1.0, 0.6, _ads_blend)
+	recoil.apply_kick(current_weapon.recoil_profile, ads_mult)
 
 func _perform_hitscan() -> void:
 	if not camera:
@@ -144,16 +251,36 @@ func _perform_hitscan() -> void:
 		var query = PhysicsRayQueryParameters3D.create(from, to)
 		query.collide_with_areas = true
 		var result = space_state.intersect_ray(query)
+		
+		var end_point: Vector3 = to
 		if result:
-			_spawn_impact_marker(result.position)
+			end_point = result.position
+			_spawn_impact_marker(result.position, result.normal)
 			_apply_damage_to_target(result.collider)
-			
+		_spawn_tracer(end_point)
+		
+func _spawn_tracer(end_point: Vector3) -> void:
+	if not current_weapon.tracer_enabled:
+		return
+		
+	if tracer_scene == null:
+		return
+
+	var start: Vector3 = muzzle.global_position if is_instance_valid(muzzle) else camera.global_position
+	var tracer := tracer_scene.instantiate() as Node3D
+	get_tree().current_scene.add_child(tracer)  # add to tree first
+	tracer.setup(start, end_point)
+	
+
+
+
 func _apply_hitscan_damage(collider: Object) -> void:
 	if collider is Hitbox:
 		var zone = collider.take_hit(current_weapon.damage)
 		match zone:
 			Hitbox.Zone.HEAD:
 				print("Headshot!")
+				
 				# crosshair.show_hit_marker(true)
 			Hitbox.Zone.TORSO:
 				print("Torso hit")
@@ -161,10 +288,11 @@ func _apply_hitscan_damage(collider: Object) -> void:
 	else:
 		_apply_damage_to_target(collider) 
 
-func _spawn_impact_marker(position: Vector3):	
+func _spawn_impact_marker(position: Vector3, normal: Vector3) -> void:	
 	
 	var bullet_hole : Decal = bullet_hole_scene.instantiate()
 	get_tree().current_scene.add_child(bullet_hole)
+	ImpactEffect.spawn(get_tree().current_scene, position, normal)
 	bullet_hole.global_position = position	
 	get_tree().create_timer(2.0).timeout.connect(bullet_hole.queue_free)
 
@@ -197,8 +325,10 @@ func _spawn_projectile() -> void:
 func _get_spread_direction(pellet_spread: float = 0.0) -> Vector3:
 	var basis = camera.global_transform.basis
 	var forward = -basis.z
+	var ads_mult := lerpf(1.0, current_weapon.ads_spread_multiplier, _ads_blend)
 
 	var accuracy_spread = (100.0 - current_weapon.accuracy) / 1000.0
+	pellet_spread *= ads_mult
 	var total_spread_x = randf_range(-accuracy_spread, accuracy_spread)
 	var total_spread_y = randf_range(-accuracy_spread, accuracy_spread)
 
@@ -212,15 +342,21 @@ func _get_spread_direction(pellet_spread: float = 0.0) -> Vector3:
 	return direction.normalized()
 
 func switch_weapon(weapon_data: weaponData) -> void: 
+	set_aiming(false)
+	_ads_blend = 0.0
+	if recoil:
+		recoil.reset()
+	if camera:
+		camera.fov = _hip_fov
+		
 	current_weapon = weapon_data.weapon
 	
-	if current_weapon_model:
-		current_weapon_model.queue_free()
-	spawn_weapon_model()
-	
+	#if current_weapon_model:
+		#current_weapon_model.queue_free()
+	spawn_weapon_model()	
 	weapon_state_chart.send_event("onIdle")
 	
-	print(current_weapon.weapon_name)
+	#print(current_weapon.weapon_name)
 	
 func has_ammo() -> bool:
 	var weapon_data = Managers.weapon_manager.weapons[Managers.weapon_manager.current_slot]
@@ -235,6 +371,7 @@ func begin_reload() -> void:
 		weapon_state_chart.send_event("onIdle")
 		return
 	is_reloading = true
+	set_aiming(false)
 	_reload_timer = current_weapon.reload_time
 	# TODO: play reload animation / current_weapon.reload_sound here
 	if current_weapon.fit_reload_animation:
@@ -285,6 +422,15 @@ func _on_hit_zone(zone: Hitbox.Zone) -> void:
 			print("TORSO!")
 			# crosshair.show_hit_marker()
 			pass
+			
+func get_damage() -> float:
+	return current_weapon.damage
+
+func get_fire_rate() -> float:
+	return current_weapon.fire_rate
+
+func get_reload_time() -> float:
+	return current_weapon.reload_time
 
 func _update_idle_sway(delta: float) -> Vector3:  
 	if not current_weapon_model:
@@ -320,11 +466,8 @@ func _update_idle_sway(delta: float) -> Vector3:
 		delta
 	)
 	_idle_y = result_y.x
-	_idle_y_velocity = result_y.y
-	
-	var idle_offset = Vector3(_idle_x,_idle_y, 0.0)
-	
-	
+	_idle_y_velocity = result_y.y	
+	var idle_offset = Vector3(_idle_x,_idle_y, 0.0)	
 	return idle_offset
 	
 func _update_look_sway(delta: float) -> Vector3: 
@@ -332,7 +475,7 @@ func _update_look_sway(delta: float) -> Vector3:
 		return Vector3.ZERO
 	
 	#get current camera rotation	
-	var cam_rotation = camera.global_position
+	var cam_rotation: Vector3 = camera.global_rotation
 	var rotation_delta = cam_rotation - _previous_camera_rotation
 	_previous_camera_rotation = cam_rotation
 	
@@ -391,13 +534,17 @@ func _update_strafe_tilt(delta: float) -> float:
 	return _strafe_tilt
 	
 func apply_offsets(delta) -> void:
-	var idle_offset = _update_idle_sway(delta) if ide_sway else Vector3.ZERO
-	var look_offset = _update_look_sway(delta) if look_sway else Vector3.ZERO
-	
-	var strafe_tilt = Vector3(0.0, 0.0, _update_strafe_tilt(delta))
-	
-	current_weapon_model.position = base_weapon_position + idle_offset + look_offset
-	current_weapon_model.rotation = base_weapon_rotation  + strafe_tilt
+	if not current_weapon_model:
+		return
+
+	var sway_scale := lerpf(1.0, ads_sway_multiplier, _ads_blend)
+	var idle_offset := (_update_idle_sway(delta) if ide_sway else Vector3.ZERO) * sway_scale
+	var look_offset := (_update_look_sway(delta) if look_sway else Vector3.ZERO) * sway_scale
+	var strafe_tilt := Vector3(0.0, 0.0, _update_strafe_tilt(delta)) * sway_scale
+
+	var pos: Vector3 = base_weapon_position.lerp(_get_ads_position(), _ads_blend)
+	current_weapon_model.position = pos + idle_offset + look_offset
+	current_weapon_model.rotation = base_weapon_rotation + strafe_tilt
 
 func _play_sound(stream: AudioStream, pitch_variation: float = 0.05) -> void:
 	if not stream or not audio_player:
@@ -428,13 +575,7 @@ func play_animation(anim: StringName, speed: float = 1.0) -> bool:
 	if restart:
 		_anim_player.seek(0.0, true)
 	return true
-#tobe deleted: 
-#func _play_weapon_animation(anim_name: StringName) -> void:
-	#if not current_weapon_model:
-		#return
-	#var anim_player := current_weapon_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	#if anim_player and anim_player.has_animation(anim_name):
-		#anim_player.play(anim_name)
+
 
 func play_animation_fit(anim: StringName, duration: float, allow_slow: bool = true) -> bool:
 	if not _anim_player or anim == &"" or not _anim_player.has_animation(anim):
@@ -447,7 +588,7 @@ func play_animation_fit(anim: StringName, duration: float, allow_slow: bool = tr
 
 ## Starts the idle animation immediately (called when the delay has elapsed).
 func play_idle() -> void:
-	if not current_weapon:
+	if not current_weapon or is_aiming:
 		return
 	var anim := current_weapon.idle_animation
 	if play_animation(anim, current_weapon.idle_animation_speed):

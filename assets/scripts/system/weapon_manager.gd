@@ -9,8 +9,7 @@ signal ammo_changed(slot: int, mag: int, reserve: int)
 var current_slot: int = 1 
  
 func _ready() -> void:
-	Managers.weapon_manager = self
-	
+	Managers.weapon_manager = self	
 	add_to_group("weapon_manager")
 	
 	for i in range(1,10):
@@ -20,12 +19,6 @@ func _ready() -> void:
 			var event = InputEventKey.new()
 			event.keycode = KEY_1 + (i - 1)
 			InputMap.action_add_event(action_name, event)
-			
-	#if not InputMap.has_action("reload"):
-		#InputMap.add_action("reload")
-		#var r = InputEventKey.new()
-		#r.keycode = KEY_R
-		#InputMap.action_add_event("reload", r)
 			
 	call_deferred("initialize_starting_weapon")
 	#call_deferred("_connect_weapon_manager")
@@ -40,7 +33,7 @@ func switch_to_slot(slot: int) -> void:
 	if weapon_data and weapon_data.unlocked: 
 		current_slot = slot
 		player.weapon_controller.switch_weapon(weapon_data)
-		#weapon_changed.emit(weapon_data.weapon.weapon_name)
+		#weapon_changeweapon_data.emit(weapon_data.weapon.weapon_name)
 		_emit_ammo(slot)
 		
 func _init_ammo(data: weaponData) -> void:
@@ -74,36 +67,36 @@ func get_current_max_ammo() -> int:
 	return weapons[current_slot].weapon.max_ammo
 	
 func can_reload(slot: int = current_slot) -> bool:
-	var d: weaponData = weapons.get(slot)
-	if not d or not d.weapon:
+	var weapon_data: weaponData = weapons.get(slot)
+	if not weapon_data or not weapon_data.weapon:
 		return false
-	return d.ammo < d.weapon.max_ammo and d.reserve_ammo > 0
+	return weapon_data.ammo < weapon_data.weapon.max_ammo and weapon_data.reserve_ammo > 0
 
 ## CoD-style: top the mag up to full from reserve (partial if reserve is short).
 func finish_reload(slot: int = current_slot) -> void:
-	var d: weaponData = weapons.get(slot)
-	if not d or not d.weapon:
+	var weapon_data: weaponData = weapons.get(slot)
+	if not weapon_data or not weapon_data.weapon:
 		return
-	var needed := d.weapon.max_ammo - d.ammo
-	var taken := mini(needed, d.reserve_ammo)
-	d.ammo += taken
-	d.reserve_ammo -= taken
+	var needed := weapon_data.weapon.max_ammo - weapon_data.ammo
+	var taken := mini(needed, weapon_data.reserve_ammo)
+	weapon_data.ammo += taken
+	weapon_data.reserve_ammo -= taken
 	_emit_ammo(slot)
 
-## For pickups. Returns how much was actually added.
+## For pickups. Returns how much was actually addeweapon_data.
 func add_reserve_ammo(slot: int, amount: int) -> int:
-	var d: weaponData = weapons.get(slot)
-	if not d or not d.weapon:
+	var weapon_data: weaponData = weapons.get(slot)
+	if not weapon_data or not weapon_data.weapon:
 		return 0
-	var before := d.reserve_ammo
-	d.reserve_ammo = mini(d.reserve_ammo + amount, d.weapon.max_reserve_ammo)
+	var before := weapon_data.reserve_ammo
+	weapon_data.reserve_ammo = mini(weapon_data.reserve_ammo + amount, weapon_data.weapon.max_reserve_ammo)
 	_emit_ammo(slot)
-	return d.reserve_ammo - before
+	return weapon_data.reserve_ammo - before
 
 func _emit_ammo(slot: int) -> void:
-	var d: weaponData = weapons.get(slot)
-	if d:
-		ammo_changed.emit(slot, d.ammo, d.reserve_ammo)
+	var weapon_data: weaponData = weapons.get(slot)
+	if weapon_data:
+		ammo_changed.emit(slot, weapon_data.ammo, weapon_data.reserve_ammo)
 
 func initialize_starting_weapon() -> void:
 	for slot in weapons:
@@ -112,18 +105,12 @@ func initialize_starting_weapon() -> void:
 		if weapons.has(slot) and weapons[slot].unlocked:
 			switch_to_slot(slot)
 			return
-			
-#func refill_ammo(slot: int) -> void:
-	#if slot in weapons:
-		#weapons[slot].ammo = weapons[slot].weapon.max_ammo
-		#if slot == current_slot:
-			#_emit_ammo(slot)
 
 func unlock_weapon(slot: int, weapon: Weapon) -> void:
-	var d: weaponData = weapons[slot]
-	d.weapon = weapon
-	d.unlocked = true
-	d.ammo_initialized = false
-	_init_ammo(d)
+	var weapon_data: weaponData = weapons[slot]
+	weapon_data.weapon = weapon
+	weapon_data.unlocked = true
+	weapon_data.ammo_initialized = false
+	_init_ammo(weapon_data)
 	_emit_ammo(slot)
 	

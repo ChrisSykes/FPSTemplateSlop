@@ -7,9 +7,13 @@
 [ext_resource type="Script" uid="uid://d3sy3vlgijuoa" path="res://assets/scripts/system/weapon_manager.gd" id="2_i0w0i"]
 [ext_resource type="PackedScene" uid="uid://c4g0s565c0uc5" path="res://scenes/player/player_controller.tscn" id="3_qoi2i"]
 [ext_resource type="Script" uid="uid://dfwmgpgnpgrbt" path="res://assets/weapons/script/weapon_data.gd" id="3_w0y2p"]
+[ext_resource type="Script" uid="uid://dwi7u24viopqx" path="res://assets/scripts/player/exp/experience_bar.gd" id="4_24q0b"]
+[ext_resource type="Script" uid="uid://vx0t48yb5tu8" path="res://assets/scripts/player/damage_feedback.gd" id="4_64la1"]
 [ext_resource type="PackedScene" uid="uid://c36uhkbmleyx6" path="res://scenes/user_interface.tscn" id="4_bvk2m"]
 [ext_resource type="Resource" uid="uid://uj6ay43vaqtq" path="res://assets/weapons/resources/pistol_data.tres" id="4_rc0n7"]
+[ext_resource type="Script" uid="uid://bcgndkxl7jl55" path="res://scenes/system/progress_bar.gd" id="5_b0gx0"]
 [ext_resource type="Resource" uid="uid://djvwhwkftwx7u" path="res://assets/weapons/resources/shotgun_data.tres" id="5_w0y2p"]
+[ext_resource type="FontFile" uid="uid://bq0epxucl1y21" path="res://addons/fonts/UAV-OSD-Mono.ttf" id="6_3knv7"]
 [ext_resource type="Resource" uid="uid://cyl5otpusvfru" path="res://assets/weapons/resources/knife_data.tres" id="6_tpgha"]
 [ext_resource type="Script" uid="uid://ccg2f2vf4ww12" path="res://assets/scripts/system/respawn_manger.gd" id="7_tyrqu"]
 [ext_resource type="Script" uid="uid://b50o2cj82ypdd" path="res://assets/scripts/system/respawn_spot.gd" id="8_0qtr7"]
@@ -22,6 +26,7 @@
 [ext_resource type="Resource" uid="uid://cwt4gijjrxqnb" path="res://assets/weapons/resources/shotgun.tres" id="15_ntw5w"]
 [ext_resource type="PackedScene" uid="uid://baaavwnfq5t2u" path="res://addons/godot-fps-hands/fps-sawnoff/resources/sawnoff_animated.glb" id="16_m6y63"]
 [ext_resource type="PackedScene" uid="uid://y5dx0cawdcr7" path="res://scenes/box_template.tscn" id="20_501xk"]
+[ext_resource type="PackedScene" uid="uid://o1l4k13uqu7k" path="res://scenes/environment/pickups/health_pickup.tscn" id="22_dwqa6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
 
@@ -34,8 +39,8 @@ background_energy_multiplier = 3.25
 sky = SubResource("Sky_yf5fn")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
-vertices = PackedVector3Array(-8, -0.49368906, -15, -6.25, -0.49368906, -15.25, -6.5, -0.49368906, -124.5, -124.5, -0.49368906, -124.5, -124.5, -0.49368906, -13, -8, -0.49368906, -13, -4.5, -0.49368906, -15.25, -4.25, -0.49368906, -124.5, -3, -0.49368906, -8, -4.75, -0.49368906, -7.75, -4.5, -0.49368906, -6, 2.5, -0.49368906, -6, 2.75, -0.49368906, -5, 124.5, -0.49368906, -5, 124.5, -0.49368906, -124.5, -2.75, -0.49368906, -10.75, -2.75, -0.49368906, -15, -6.25, 9.506311, -31.25, -6.25, 9.256311, -30.5, -3, 9.256311, -30.5, -3, 9.506311, -31.25, -6.25, 8.756311, -29.5, -6.25, 8.506311, -28.75, -3, 8.506311, -28.75, -3, 8.756311, -29.5, -6.5, 8.006311, -27.75, -6.5, 7.756311, -27, -3.25, 7.756311, -27, -3.25, 8.006311, -27.75, -6.5, 7.256311, -26, -6.5, 7.006311, -25.25, -3.25, 7.006311, -25.25, -3.25, 7.256311, -26, -6.5, 6.506311, -24.25, -6.5, 6.256311, -23.5, -3.25, 6.256311, -23.5, -3.25, 6.506311, -24.25, -6.75, 5.756311, -22.5, -6.75, 5.506311, -21.75, -3.5, 5.506311, -21.75, -3.5, 5.756311, -22.5, -6.75, 5.006311, -20.75, -6.75, 4.756311, -20.25, -3.5, 4.756311, -20.25, -3.5, 5.006311, -20.75, -6.75, 4.256311, -19.25, -6.75, 4.006311, -18.5, -3.5, 4.006311, -18.5, -3.5, 4.256311, -19.25, -7, 3.506311, -17.25, -7, 3.256311, -16.75, -3.75, 3.256311, -16.75, -3.5, 3.506311, -17.25, -7, 2.756311, -15.75, -7, 2.506311, -15, -3.75, 2.506311, -15, -3.75, 2.756311, -15.75, -7, 2.006311, -14, -7, 1.7563109, -13.25, -3.75, 1.7563109, -13.25, -3.75, 2.006311, -14, -8.25, -0.49368906, -9.5, -124.5, -0.49368906, -9.25, -7, 1.2563109, -12.25, -7, 1.0063109, -11.5, -3.75, 1.0063109, -11.5, -3.75, 1.2563109, -12.25, -7.25, 0.50631094, -10.5, -7.25, 0.00631094, -8.75, -4, 0.00631094, -8.75, -4, 0.50631094, -10.5, -6, -0.49368906, -5.75, -8, -0.49368906, -7.75, -4.25, -0.49368906, -3.75, -6, -0.49368906, -4, -124.5, -0.49368906, 124.5, -4.5, -0.49368906, 124.5, 2.25, -0.49368906, -3.75, 1, -0.49368906, 124.5, 124.5, -0.49368906, 124.5, 0.75, -0.49368906, -3.75)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(0, 5, 4), PackedInt32Array(1, 2, 6), PackedInt32Array(6, 2, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 7, 12), PackedInt32Array(12, 7, 13), PackedInt32Array(13, 7, 14), PackedInt32Array(8, 15, 11), PackedInt32Array(15, 16, 11), PackedInt32Array(16, 6, 7), PackedInt32Array(7, 11, 16), PackedInt32Array(20, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(28, 27, 25), PackedInt32Array(25, 27, 26), PackedInt32Array(32, 31, 29), PackedInt32Array(29, 31, 30), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(40, 39, 37), PackedInt32Array(37, 39, 38), PackedInt32Array(44, 43, 41), PackedInt32Array(41, 43, 42), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 52), PackedInt32Array(56, 55, 53), PackedInt32Array(53, 55, 54), PackedInt32Array(60, 59, 57), PackedInt32Array(57, 59, 58), PackedInt32Array(62, 4, 61), PackedInt32Array(61, 4, 5), PackedInt32Array(66, 65, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(70, 69, 67), PackedInt32Array(67, 69, 68), PackedInt32Array(10, 71, 9), PackedInt32Array(9, 71, 72), PackedInt32Array(74, 73, 62), PackedInt32Array(62, 73, 76), PackedInt32Array(62, 76, 75), PackedInt32Array(71, 74, 72), PackedInt32Array(72, 74, 62), PackedInt32Array(62, 61, 72), PackedInt32Array(12, 13, 77), PackedInt32Array(77, 13, 79), PackedInt32Array(77, 79, 78), PackedInt32Array(78, 80, 77), PackedInt32Array(73, 80, 76), PackedInt32Array(76, 80, 78)]
+vertices = PackedVector3Array(-8, -0.49368906, -11, -5.5, -0.49368906, -11, -5.5, -0.49368906, -124.5, -8.25, -0.49368906, -9.25, -124.5, -0.49368906, -124.5, -124.5, -0.49368906, -9.25, -3, -0.49368906, -11, -2.75, -0.49368906, -9.75, 124.5, -0.49368906, -9.75, 124.5, -0.49368906, -124.5, -6.25, 20.006311, -32.5, -6.25, 19.756311, -31.5, -3, 19.756311, -31.5, -3, 20.006311, -32.5, -6.25, 19.256311, -30.5, -6.25, 19.006311, -29.75, -3, 19.006311, -29.75, -3, 19.256311, -30.5, -6.5, 18.506311, -28.75, -6.5, 18.256311, -28, -3.25, 18.256311, -28, -3.25, 18.506311, -28.75, -6.5, 17.756311, -27, -6.5, 17.506311, -26.25, -3.25, 17.506311, -26.25, -3.25, 17.756311, -27, -6.75, 16.506311, -23.5, -3.5, 16.506311, -23.5, -3.25, 16.756311, -24.25, -3.25, 17.006311, -25.25, -6.5, 17.006311, -25.25, -6.75, 16.756311, -24, -6.75, 16.006311, -22.5, -6.75, 15.756311, -21.75, -3.5, 15.756311, -21.75, -3.5, 16.006311, -22.5, -3.25, -0.49368906, -7.75, -4.5, -0.49368906, 124.5, 124.5, -0.49368906, 124.5, -4.75, -0.49368906, -7.75, -8, -0.49368906, -7.75, -124.5, -0.49368906, 124.5, -6.75, -0.49368906, 124.5, -6.5, -0.49368906, -7.75)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(6, 1, 2), PackedInt32Array(6, 2, 7), PackedInt32Array(7, 2, 8), PackedInt32Array(8, 2, 9), PackedInt32Array(13, 12, 10), PackedInt32Array(10, 12, 11), PackedInt32Array(17, 16, 14), PackedInt32Array(14, 16, 15), PackedInt32Array(21, 20, 18), PackedInt32Array(18, 20, 19), PackedInt32Array(25, 24, 22), PackedInt32Array(22, 24, 23), PackedInt32Array(31, 30, 26), PackedInt32Array(26, 30, 27), PackedInt32Array(27, 30, 28), PackedInt32Array(28, 30, 29), PackedInt32Array(35, 34, 32), PackedInt32Array(32, 34, 33), PackedInt32Array(7, 8, 36), PackedInt32Array(36, 8, 38), PackedInt32Array(36, 38, 37), PackedInt32Array(37, 39, 36), PackedInt32Array(3, 40, 5), PackedInt32Array(5, 40, 41), PackedInt32Array(41, 40, 42), PackedInt32Array(40, 43, 42), PackedInt32Array(43, 39, 42), PackedInt32Array(42, 39, 37)]
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"geometry"
 
@@ -44,45 +49,71 @@ script = ExtResource("1_tyrqu")
 
 [node name="Managers" type="Node" parent="." unique_id=136840592]
 
-[node name="GUIManager" type="Node" parent="Managers" unique_id=238243600]
+[node name="GUIManager" type="Node" parent="Managers" unique_id=238243600 node_paths=PackedStringArray("damage_feedback")]
 script = ExtResource("1_ej42f")
+damage_feedback = NodePath("DamageFeedback")
 
 [node name="UserInterface" parent="Managers/GUIManager" unique_id=1020789444 instance=ExtResource("4_bvk2m")]
 
-[node name="CrosshairDraw" parent="Managers/GUIManager/UserInterface/Reticle" parent_id_path=PackedInt32Array(1020789444, 1500590408) index="0" unique_id=1063525492]
-hit_color = null
-headshot_color = null
-hit_marker_length = null
-hit_marker_gap = null
-hit_marker_thickness = null
-hit_marker_duration = null
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1370632528]
+[node name="GeneralUI" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1370632528]
 layer = 2
 
-[node name="AmmoLabel" type="Label" parent="Managers/GUIManager/CanvasLayer" unique_id=2013603665]
-offset_left = 1589.0
-offset_top = 942.0
-offset_right = 1822.0
-offset_bottom = 1041.0
+[node name="AmmoLabel" type="Label" parent="Managers/GUIManager/GeneralUI" unique_id=2013603665]
+offset_left = 1515.0
+offset_top = 962.0
+offset_right = 1821.0
+offset_bottom = 1061.0
+theme_override_fonts/font = ExtResource("6_3knv7")
 theme_override_font_sizes/font_size = 50
-text = "HOLDER"
+text = "999/999"
 
-[node name="HPBar" type="ProgressBar" parent="Managers/GUIManager/CanvasLayer" unique_id=847646593]
+[node name="HPBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI" unique_id=847646593]
 unique_name_in_owner = true
-offset_left = 792.0
-offset_top = 934.0
-offset_right = 1107.0
-offset_bottom = 981.0
+offset_left = 70.0
+offset_top = 904.0
+offset_right = 385.0
+offset_bottom = 951.0
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 
-[node name="HPLabel" type="Label" parent="Managers/GUIManager/CanvasLayer" unique_id=1583272578]
-offset_left = 850.0
-offset_top = 984.0
-offset_right = 1052.0
-offset_bottom = 1053.0
+[node name="HPLabel" type="Label" parent="Managers/GUIManager/GeneralUI" unique_id=1583272578]
+offset_left = 72.0
+offset_top = 962.0
+offset_right = 378.0
+offset_bottom = 1031.0
+theme_override_fonts/font = ExtResource("6_3knv7")
 theme_override_font_sizes/font_size = 50
-text = "HOLDER"
+text = "100/100"
+
+[node name="ExpBar" type="Control" parent="Managers/GUIManager/GeneralUI" unique_id=774731787]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_24q0b")
+
+[node name="ProgressBar" type="ProgressBar" parent="Managers/GUIManager/GeneralUI/ExpBar" unique_id=2086701935]
+layout_mode = 0
+offset_left = 557.0
+offset_top = 1020.0
+offset_right = 1363.0
+offset_bottom = 1047.0
+script = ExtResource("5_b0gx0")
+
+[node name="LevelLabel" type="Label" parent="Managers/GUIManager/GeneralUI/ExpBar" unique_id=262883661]
+layout_mode = 0
+offset_left = 567.0
+offset_top = 962.0
+offset_right = 847.0
+offset_bottom = 1017.0
+theme_override_fonts/font = ExtResource("6_3knv7")
+theme_override_font_sizes/font_size = 40
+text = "Level:"
+
+[node name="DamageFeedback" type="CanvasLayer" parent="Managers/GUIManager" unique_id=1887798789 node_paths=PackedStringArray("health_component")]
+script = ExtResource("4_64la1")
+health_component = NodePath("../../../PlayerController/HealthComponent")
+blood_color = Color(0, 0, 0.99607843, 1)
+indicator_color = Color(1, 0, 0, 1)
 
 [node name="GameManager" type="Node" parent="Managers" unique_id=346189392]
 script = ExtResource("1_mgb3u")
@@ -121,17 +152,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.370801, 1.6480122, 2.49575
 script = ExtResource("8_0qtr7")
 metadata/_custom_type_script = "uid://b50o2cj82ypdd"
 
-[node name="Destructible_box" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1641466202 groups=["enemy"] instance=ExtResource("13_m6y63")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.027891636)
-collision_layer = 1
-
-[node name="HealthComponent" parent="Managers/RespawnManger/AmmoRespawnSpot/Destructible_box" index="0" unique_id=1433812669]
-max_health = 10.0
-
 [node name="WeaponPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=959797598 instance=ExtResource("11_tyrqu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8217387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7084498, 0, -3.4377856)
 weapon_slot = 2
 weapon_resource = ExtResource("12_0qtr7")
+ammo_amount = null
+rotation_speed = null
+float_height = null
+float_speed = null
 
 [node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup" index="1" unique_id=759259365]
 visible = false
@@ -143,9 +171,13 @@ transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0, -0.2574129)
 visible = false
 
 [node name="WeaponPickup2" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1703588363 instance=ExtResource("11_tyrqu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1634207, 0, -4.271194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3971906, -0.19270849, 1.578217)
 weapon_slot = 3
 weapon_resource = ExtResource("15_ntw5w")
+ammo_amount = null
+rotation_speed = null
+float_height = null
+float_speed = null
 
 [node name="MeshInstance3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2" index="1" unique_id=759259365]
 visible = false
@@ -156,12 +188,20 @@ transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
 [node name="Skeleton3D" parent="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/Sketchfab_Scene/Sketchfab_model/bd36959eb9f54254adda1d24204cd512_fbx/Object_2/RootNode/Object_4" parent_id_path=PackedInt32Array(1416844593, 301818357) index="0" unique_id=1587441720]
 visible = false
 
+[node name="HealthPickup" parent="Managers/RespawnManger/AmmoRespawnSpot" unique_id=1326059840 instance=ExtResource("22_dwqa6")]
+transform = Transform3D(0.14206494, 0, 0.9898573, 0, 1, 0, -0.9898573, 0, 0.14206494, 0.8678827, -0.27846575, -2.6334236)
+collision_layer = 3
+collision_mask = 3
+
 [node name="CurrentLevel" type="Node3D" parent="." unique_id=581324948]
 
 [node name="PrototypeLevel" parent="CurrentLevel" unique_id=1413944196 instance=ExtResource("1_rtgv3")]
 
+[node name="Destructible_box" parent="CurrentLevel/PrototypeLevel" unique_id=1641466202 instance=ExtResource("13_m6y63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9114809, 0.80929375, 7.2629137)
+
 [node name="BoxTemplate" parent="CurrentLevel" unique_id=1286728835 instance=ExtResource("20_501xk")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.07463, 0.646173, 1.2872429)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.847778, 0.646173, 1.2872429)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1655506247]
 environment = SubResource("Environment_g4v7s")
@@ -169,12 +209,23 @@ environment = SubResource("Environment_g4v7s")
 [node name="PlayerController" parent="." unique_id=357868362 instance=ExtResource("3_qoi2i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.241977, 0)
 
+[node name="StateChartDebugger" parent="PlayerController" index="3" unique_id=1867735325]
+visible = false
+
+[node name="StateChartDebugger2" parent="PlayerController" index="12" unique_id=791667453]
+visible = false
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=683949472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1178045, 0)
 visible = false
 navigation_mesh = SubResource("NavigationMesh_g4v7s")
 
 [node name="Node" type="Node" parent="." unique_id=533993224]
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Node" unique_id=992484017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.822996, 40.601322)
+light_energy = 16.0
+omni_range = 434.152
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Node" unique_id=263470762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6645575, 4.3928394, 0.34567642)
@@ -202,7 +253,7 @@ shadow_enabled = true
 omni_range = 11.65
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="Node" unique_id=667350329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.934072, 2.46281, 1.7666621)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6429768, 2.46281, 26.021992)
 light_indirect_energy = 1.695
 omni_range = 11.932
 omni_attenuation = -1.0
@@ -210,14 +261,9 @@ omni_attenuation = -1.0
 [node name="Box_Target_template" parent="." unique_id=2015068609 instance=ExtResource("15_ftai4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.863327, 46)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Box_Target_template" unique_id=992484017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.959669, -5.398678)
-light_energy = 16.0
-omni_range = 434.152
-
 [editable path="Managers/GUIManager/UserInterface"]
-[editable path="Managers/RespawnManger/AmmoRespawnSpot/Destructible_box"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup/Sketchfab_Scene"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2"]
 [editable path="Managers/RespawnManger/AmmoRespawnSpot/WeaponPickup2/Sketchfab_Scene"]
+[editable path="PlayerController"]

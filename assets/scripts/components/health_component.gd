@@ -13,6 +13,13 @@ var is_alive : bool = true
 
 func _ready() -> void:
 	current_health = max_health
+	
+func set_max_health(new_max: float, heal_amount: float = 0.0) -> void:
+	if not is_alive:
+		return
+	max_health = maxf(new_max, 1.0)
+	current_health = minf(current_health + heal_amount, max_health)
+	health_changed.emit(current_health, max_health)
 
 func take_damage(amount : float, source: Node3D = null) -> void: 
 	if not is_alive:
