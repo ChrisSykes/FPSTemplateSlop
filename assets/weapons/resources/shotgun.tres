@@ -17,6 +17,7 @@ starting_reserve_ammo = 6
 reload_time = 2.9
 auto_reload = false
 damage = 100.0
+is_automatic = true
 range = 100.0
 weapon_model = ExtResource("2_vdv7n")
 pellet_count = 8

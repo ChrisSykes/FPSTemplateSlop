@@ -209,16 +209,18 @@ func can_fire () -> bool:
 func fire_weapon() -> void: 
 	if can_fire(): 
 		Managers.weapon_manager.use_ammo(Managers.weapon_manager.current_slot)
-		_play_sound(current_weapon.fire_sound, 0.0, 0.0, 0.0)
+		
 		var interval := 1.0 / current_weapon.fire_rate
 		var played: bool
 		if current_weapon.fit_fire_animation:
+			_play_sound(current_weapon.fire_sound, 0.0, 0.0, 0.0)
 			# only speed up: a short fire animation shouldn't be stretched slow
 			played = play_animation_fit(current_weapon.fire_animation, interval, false)
 		else:
 			played = play_animation(current_weapon.fire_animation)
 		if not played:
 			queue_idle()
+
 
 		#fire cooldown
 		can_fire_next = false
@@ -229,9 +231,10 @@ func fire_weapon() -> void:
 		else: 
 			_spawn_projectile()
 		_apply_recoil()
-	elif not has_ammo():
-		_play_sound(current_weapon.fire_sound, 0.0, 0.0, 0.0)
-
+		
+func play_dry_fire() -> void:
+	_play_sound(current_weapon.empty_sound, 0.0, 0.0, 0.0)
+	
 func _apply_recoil() -> void:
 	print("apply_recoil | recoil: ", recoil, " | profile: ", current_weapon.recoil_profile)
 	if recoil == null or current_weapon.recoil_profile == null:

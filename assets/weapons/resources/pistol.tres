@@ -10,8 +10,9 @@
 [resource]
 script = ExtResource("1_580d7")
 weapon_name = "Pistol"
-max_ammo = 99
-starting_reserve_ammo = 99
+max_ammo = 8
+max_reserve_ammo = 80
+starting_reserve_ammo = 16
 reload_time = 2.167
 auto_reload = false
 fire_rate = 4.0
@@ -21,6 +22,7 @@ weapon_model = ExtResource("2_wt4ci")
 pellet_count = 1
 weapon_position = Vector3(0.2, -0.3, -0.3)
 recoil_profile = ExtResource("3_8xdnm")
+ads_sight_distance = 0.4
 fire_sound = ExtResource("4_8xdnm")
 empty_sound = ExtResource("1_q7sof")
 switching_sound = ExtResource("4_8xdnm")

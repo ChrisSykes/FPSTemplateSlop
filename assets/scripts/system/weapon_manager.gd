@@ -4,7 +4,6 @@ class_name WeaponManager extends Node
 @export var player: PlayerController
 
 signal ammo_changed(slot: int, mag: int, reserve: int)
-#signal weapon_changed(weapon_name: String)
 
 var current_slot: int = 1 
  

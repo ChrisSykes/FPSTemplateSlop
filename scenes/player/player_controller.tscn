@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://b03vh6lk3i1ru" path="res://scenes/ai_state_chart_debugger.tscn" id="26_4e2q6"]
 [ext_resource type="Script" uid="uid://ctu1h88hlvvli" path="res://assets/weapons/script/states/weapon_firing_state.gd" id="26_ii78e"]
 [ext_resource type="Script" uid="uid://cddsoegmbvwl3" path="res://assets/weapons/script/states/weapon_empty_state.gd" id="27_rue81"]
+[ext_resource type="Script" uid="uid://bbcuedanwh4pl" path="res://scenes/player/sliding_state.gd" id="31_k8a6x"]
 [ext_resource type="Script" uid="uid://b5e37whcbb60v" path="res://assets/weapons/script/states/reload_state.gd" id="32_ac7jt"]
 [ext_resource type="Script" uid="uid://c25kn5sldjy72" path="res://assets/weapons/script/states/melee_state.gd" id="33_4d3rl"]
 
@@ -85,14 +86,13 @@ propagate_maximum_size = false
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 17.0
-offset_top = 653.0
-offset_right = 512.0
-offset_bottom = 838.0
+offset_left = 46.0
+offset_top = 43.0
+offset_right = 541.0
+offset_bottom = 228.0
 grow_horizontal = 1
 grow_vertical = 1
 accessibility_region = true
-enabled = false
 initial_node_to_watch = NodePath("../StateChart")
 
 [node name="PlaceholderMesh" type="MeshInstance3D" parent="." unique_id=736019558]
@@ -116,6 +116,13 @@ script = ExtResource("1_iivv4")
 player_controller = NodePath("..")
 component_mouse_capture = NodePath("../Components/MouseCapture")
 recoil = NodePath("../Components/RecoilController")
+
+[node name="Flashlight" type="SpotLight3D" parent="CameraController" unique_id=246600901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.021591187, -0.58758163)
+light_energy = 7.562
+light_size = 0.506
+spot_range = 224.0856
+spot_angle = 44.479427
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=199343769 node_paths=PackedStringArray("player")]
 script = ExtResource("5_0l0yx")
@@ -156,6 +163,7 @@ look_lag_position_scale = 0.2
 metadata/_custom_type_script = "uid://bwad7dbpvxkbc"
 
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="Components/WeaponController" unique_id=2094394840]
+volume_db = -20.0
 
 [node name="StepHandler" type="Node" parent="Components" unique_id=573014307 node_paths=PackedStringArray("player")]
 script = ExtResource("9_rm031")
@@ -266,6 +274,15 @@ metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 script = ExtResource("7_nwn0c")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
+[node name="Sliding" type="Node" parent="StateChart/Root/Posture" unique_id=268019321]
+script = ExtResource("7_nwn0c")
+
+[node name="OnSliding" type="Node" parent="StateChart/Root/Posture" unique_id=1266882542]
+script = ExtResource("8_y4pjd")
+to = NodePath("../Sliding")
+event = &"onSliding"
+delay_in_seconds = "0.0"
+
 [node name="OnStanding" type="Node" parent="StateChart/Root/Posture" unique_id=2146040366]
 script = ExtResource("8_y4pjd")
 to = NodePath("../Standing")
@@ -306,20 +323,22 @@ script = ExtResource("15_m6lbn")
 [node name="AirborneState" type="Node" parent="StateMachine/MovementState" unique_id=1888130595]
 script = ExtResource("17_cv1cy")
 
-[node name="PostrureState" type="Node" parent="StateMachine" unique_id=997788266]
+[node name="PostureState" type="Node" parent="StateMachine" unique_id=997788266]
 
-[node name="StandingState" type="Node" parent="StateMachine/PostrureState" unique_id=1344344707]
+[node name="StandingState" type="Node" parent="StateMachine/PostureState" unique_id=1344344707]
 script = ExtResource("16_rgtnl")
 
-[node name="CrouchingState" type="Node" parent="StateMachine/PostrureState" unique_id=598562462]
+[node name="CrouchingState" type="Node" parent="StateMachine/PostureState" unique_id=598562462]
 script = ExtResource("17_ggkdx")
+
+[node name="SlidingState" type="Node" parent="StateMachine/PostureState" unique_id=2117326809]
+script = ExtResource("31_k8a6x")
 
 [node name="StateChartDebugger2" parent="." unique_id=791667453 instance=ExtResource("26_4e2q6")]
 offset_left = 1571.0
 offset_top = 658.0
 offset_right = -60.0
 offset_bottom = -196.0
-enabled = false
 initial_node_to_watch = NodePath("../WeaponStateChart")
 
 [node name="WeaponStateChart" type="Node" parent="." unique_id=1132727810]
@@ -413,10 +432,13 @@ script = ExtResource("33_4d3rl")
 [connection signal="state_entered" from="StateChart/Root/Movement/Grounded/Moving/Sprinting" to="StateMachine/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_entered"]
 [connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Moving/Sprinting" to="StateMachine/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Airborne" to="StateMachine/MovementState/AirborneState" method="_on_airborne_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Posture/Standing" to="StateMachine/PostrureState/StandingState" method="_on_standing_state_entered"]
-[connection signal="state_processing" from="StateChart/Root/Posture/Standing" to="StateMachine/PostrureState/StandingState" method="_on_standing_state_processing"]
-[connection signal="state_entered" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostrureState/CrouchingState" method="_on_crouching_state_entered"]
-[connection signal="state_processing" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostrureState/CrouchingState" method="_on_crouching_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Posture/Standing" to="StateMachine/PostureState/StandingState" method="_on_standing_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Posture/Standing" to="StateMachine/PostureState/StandingState" method="_on_standing_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostureState/CrouchingState" method="_on_crouching_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostureState/CrouchingState" method="_on_crouching_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Posture/Sliding" to="StateMachine/PostureState/SlidingState" method="_on_sliding_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Posture/Sliding" to="StateMachine/PostureState/SlidingState" method="_on_sliding_state_exited"]
+[connection signal="state_processing" from="StateChart/Root/Posture/Sliding" to="StateMachine/PostureState/SlidingState" method="_on_sliding_state_processing"]
 [connection signal="state_processing" from="WeaponStateChart/Root/IdleState" to="WeaponStateMachine/WeaponState/IdleState" method="_on_idle_state_state_processing"]
 [connection signal="state_entered" from="WeaponStateChart/Root/FiringState" to="WeaponStateMachine/WeaponState/FiringState" method="_on_firing_state_state_entered"]
 [connection signal="state_processing" from="WeaponStateChart/Root/FiringState" to="WeaponStateMachine/WeaponState/FiringState" method="_on_firing_state_state_processing"]

@@ -28,16 +28,16 @@ mesh = SubResource("BoxMesh_g4v7s")
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="stairs" parent="Geometry" unique_id=2016083968 groups=["geometry"] instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.605963, 0.12411547, -8.947673)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.605963, 0.7451725, -8.947673)
 
 [node name="BoxTemplate4" parent="Geometry/stairs" unique_id=1994098860 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10163593, 1.6703497, -0.8701105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018528461, 1.6703497, -1.1751432)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4" unique_id=1447045390 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 3, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 2, -3.5)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4" unique_id=1679054861 instance=ExtResource("3_yjhn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 2.5, -0.87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 2.5, -2)
 
 [node name="BoxTemplate4" parent="Geometry/stairs/BoxTemplate4/BoxTemplate4/BoxTemplate4" unique_id=967223862 instance=ExtResource("3_yjhn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 3, -2)
